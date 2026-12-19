@@ -1,0 +1,91 @@
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { Compass, Heart, Menu, Moon, Sun, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { useTheme } from "../context/ThemeContext";
+
+function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { t, i18n } = useTranslation();
+  const { resolvedTheme, toggleTheme } = useTheme();
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <header className="header">
+      <Link to="/" className="logo" onClick={closeMenu}>
+        <Compass size={26} />
+        <span>
+          voya<span className="logo-dot">.</span>
+        </span>
+      </Link>
+
+      <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label={t("nav.main")}>
+        <NavLink to="/" end onClick={closeMenu}>
+          {t("nav.home")}
+        </NavLink>
+        <a href="/#destinations" onClick={closeMenu}>
+          {t("nav.destinations")}
+        </a>
+        <NavLink to="/favorites" onClick={closeMenu}>
+          {t("nav.favorites")}
+        </NavLink>
+        <NavLink to="/about" onClick={closeMenu}>
+          {t("nav.about")}
+        </NavLink>
+
+        <div className="mobile-controls">
+          <select
+            value={i18n.language}
+            onChange={(event) => i18n.changeLanguage(event.target.value)}
+            aria-label={t("lang.label")}
+          >
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+            <option value="ky">KY</option>
+          </select>
+          <button type="button" className="icon-button" onClick={toggleTheme} aria-label={t("theme.toggle")}>
+            {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+          </button>
+        </div>
+      </nav>
+
+      <div className="header-actions">
+        <select
+          value={i18n.language}
+          onChange={(event) => i18n.changeLanguage(event.target.value)}
+          aria-label={t("lang.label")}
+        >
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+          <option value="ky">KY</option>
+        </select>
+
+        <button
+          type="button"
+          className="icon-button"
+          onClick={toggleTheme}
+          aria-label={t("theme.toggle")}
+        >
+          {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
+
+        <Link to="/favorites" className="header-button" onClick={closeMenu}>
+          <Heart size={16} />
+          {t("nav.favorites")}
+        </Link>
+      </div>
+
+      <button
+        type="button"
+        className="menu-button"
+        onClick={() => setMenuOpen((value) => !value)}
+        aria-label={menuOpen ? t("nav.close") : t("nav.menu")}
+      >
+        {menuOpen ? <X /> : <Menu />}
+      </button>
+    </header>
+  );
+}
+
+export default Header;
