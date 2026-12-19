@@ -20,34 +20,20 @@ function Header() {
         </span>
       </Link>
 
-      <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label={t("nav.main")}>
+      <nav id="site-nav" className={menuOpen ? "nav nav-open" : "nav"} aria-label={t("nav.main")}>
         <NavLink to="/" end onClick={closeMenu}>
           {t("nav.home")}
         </NavLink>
         <a href="/#destinations" onClick={closeMenu}>
           {t("nav.destinations")}
         </a>
-        <NavLink to="/favorites" onClick={closeMenu}>
+        <NavLink className="mobile-favorites" to="/favorites" onClick={closeMenu}>
           {t("nav.favorites")}
         </NavLink>
         <NavLink to="/about" onClick={closeMenu}>
           {t("nav.about")}
         </NavLink>
 
-        <div className="mobile-controls">
-          <select
-            value={i18n.language}
-            onChange={(event) => i18n.changeLanguage(event.target.value)}
-            aria-label={t("lang.label")}
-          >
-            <option value="en">EN</option>
-            <option value="ru">RU</option>
-            <option value="ky">KY</option>
-          </select>
-          <button type="button" className="icon-button" onClick={toggleTheme} aria-label={t("theme.toggle")}>
-            {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-        </div>
       </nav>
 
       <div className="header-actions">
@@ -79,6 +65,8 @@ function Header() {
       <button
         type="button"
         className="menu-button"
+        aria-controls="site-nav"
+        aria-expanded={menuOpen}
         onClick={() => setMenuOpen((value) => !value)}
         aria-label={menuOpen ? t("nav.close") : t("nav.menu")}
       >

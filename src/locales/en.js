@@ -68,9 +68,11 @@ export default {
   "currency.error": "Live rates are unavailable. Showing cached rates.",
   "currency.noRates": "Rates are unavailable. Amounts are shown in USD.",
 
-  "hero.label": "Curated journeys · 195 countries · 3 languages",
+  "hero.label": "Voya travel guide",
+  "hero.play": "Play slideshow",
+  "hero.pause": "Pause slideshow",
   "hero.title": "Find the place that *moves you.*",
-  "hero.subtitle": "From hidden mountain lakes to the world's great cities — discover, plan and budget your next journey in one beautiful place.",
+  "hero.subtitle": "Compare daily costs, discover the best time to visit and save your favourite places.",
   "hero.cta": "Explore destinations",
   "hero.plan": "Plan a trip",
   "hero.searchPlaceholder": "Search a city, country or feeling…",

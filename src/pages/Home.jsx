@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
-import { ArrowRight, ChevronDown, Search, Sparkles } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import Hero from "../components/Hero";
 import PlaceCard from "../components/PlaceCard";
 import { usePlaces } from "../lib/usePlaces";
 import { getLocalizedPlace } from "../lib/placeLocalization";
@@ -50,35 +51,7 @@ function Home() {
 
   return (
     <main>
-      <section className="hero" id="home">
-        <div className="hero-overlay" />
-
-        <motion.div
-          className="hero-content"
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
-          <span className="hero-label">
-            <Sparkles size={16} />
-            {t("hero.label")}
-          </span>
-
-          <h1>{emphasis(t("hero.title"))}</h1>
-
-          <p>{t("hero.subtitle")}</p>
-
-          <a href="#destinations" className="hero-button">
-            {t("hero.cta")}
-            <ArrowRight size={19} />
-          </a>
-        </motion.div>
-
-        <div className="hero-bottom">
-          <span>{t("hero.scroll")}</span>
-          <span>01 / {t("nav.destinations")}</span>
-        </div>
-      </section>
+      <Hero places={localizedPlaces} />
 
       <section className="destinations section" id="destinations">
         <div className="section-heading">
