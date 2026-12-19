@@ -25,6 +25,8 @@ i18n.use(initReactI18next).init({
   },
 });
 
+document.documentElement.lang = i18n.language;
+
 i18n.on("languageChanged", (language) => {
   try {
     localStorage.setItem("voya-language", language);

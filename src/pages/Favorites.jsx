@@ -12,7 +12,7 @@ import { emphasis } from "../lib/text";
 function Favorites() {
   const { t, i18n } = useTranslation();
   const { ids } = useFavorites();
-  const { places, loading } = usePlaces();
+  const { places } = usePlaces();
 
   const favoritePlaces = useMemo(() => {
     const localized = places.map((place) => getLocalizedPlace(place, i18n.language));
@@ -30,25 +30,18 @@ function Favorites() {
           <p>{t("fav.subtitle")}</p>
         </div>
 
-        {loading && (
-          <p className="place-loading">
-            <span className="place-spinner" aria-hidden="true" />
-            {t("common.loading")}
-          </p>
-        )}
-
-        {!loading && favoritePlaces.length === 0 && (
+        {favoritePlaces.length === 0 && (
           <div className="place-state-card">
             <Heart size={34} />
             <h1>{t("fav.emptyTitle")}</h1>
             <p>{t("fav.emptyText")}</p>
-            <Link to="/" className="place-button">
+            <Link to="/destinations" className="place-button">
               {t("fav.explore")}
             </Link>
           </div>
         )}
 
-        {!loading && favoritePlaces.length > 0 && (
+        {favoritePlaces.length > 0 && (
           <motion.div
             className="destination-grid"
             initial={{ opacity: 0 }}

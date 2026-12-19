@@ -24,12 +24,11 @@ export function FavoritesProvider({ children }) {
   const isFavorite = (id) => ids.includes(id);
 
   const toggleFavorite = (id) => {
-    let added = false;
+    const added = !ids.includes(id);
     setIds((prev) => {
       if (prev.includes(id)) {
         return prev.filter((item) => item !== id);
       }
-      added = true;
       return [...prev, id];
     });
     return added;

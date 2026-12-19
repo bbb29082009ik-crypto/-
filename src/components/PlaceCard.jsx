@@ -3,12 +3,14 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Heart, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useFavorites } from "../context/FavoritesContext";
+import { getPriceEstimate } from "../lib/pricing";
 import { useToast } from "../context/ToastContext";
 
 function PlaceCard({ place, index }) {
   const { t } = useTranslation();
   const { isFavorite, toggleFavorite } = useFavorites();
   const { showToast } = useToast();
+  const price = getPriceEstimate(place.id);
   const favorite = isFavorite(place.id);
 
   const handleFavorite = (event) => {
@@ -17,7 +19,7 @@ function PlaceCard({ place, index }) {
     const added = toggleFavorite(place.id);
     showToast(
       added ? t("fav.added") : t("fav.removed"),
-      added ? "success" : "info"
+      added ? "success" : "info",
     );
   };
 
@@ -39,20 +41,16 @@ function PlaceCard({ place, index }) {
           <span className="place-category">
             {t(`place.category${place.category}`, place.category)}
           </span>
-          <button
-            type="button"
-            className={`favorite-button ${favorite ? "is-active" : ""}`}
-            onClick={handleFavorite}
-            aria-label={favorite ? t("fav.remove") : t("common.favorite")}
-            aria-pressed={favorite}
-          >
-            <Heart size={18} fill={favorite ? "currentColor" : "none"} />
-          </button>
         </div>
 
         <div className="destination-info">
           <div>
             <h3>{place.name}</h3>
+            {price && (
+              <b className="daily">
+                ≈ ${price.economy} {t("common.perDay")}
+              </b>
+            )}
             <span>
               <MapPin size={14} />
               {place.country}
@@ -64,6 +62,15 @@ function PlaceCard({ place, index }) {
           </span>
         </div>
       </Link>
+      <button
+        type="button"
+        className={`favorite-button ${favorite ? "is-active" : ""}`}
+        onClick={handleFavorite}
+        aria-label={favorite ? t("fav.remove") : t("common.favorite")}
+        aria-pressed={favorite}
+      >
+        <Heart size={18} fill={favorite ? "currentColor" : "none"} />
+      </button>
     </motion.article>
   );
 }

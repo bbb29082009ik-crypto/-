@@ -1,8 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import {
-  AlertCircle,
   ArrowLeft,
   CalendarDays,
   Clock,
@@ -14,7 +13,9 @@ import {
   Wallet,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { supabase } from "../supabase";
+import { usePlaces } from "../lib/usePlaces";
+import { placeMeta } from "../data/placeMeta";
+import Weather from "../travel/Weather";
 import { useFavorites } from "../context/FavoritesContext";
 import { useToast } from "../context/ToastContext";
 import { getLocalizedPlace } from "../lib/placeLocalization";
@@ -28,47 +29,8 @@ function PlaceDetails() {
   const { isFavorite, toggleFavorite } = useFavorites();
   const { showToast } = useToast();
 
-  const [place, setPlace] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function fetchPlace() {
-      setLoading(true);
-      setError(null);
-      setPlace(null);
-
-      if (!/^\\d+$/.test(id)) {
-        if (!cancelled) setLoading(false);
-        return;
-      }
-
-      const { data, error: fetchError } = await supabase
-        .from("places")
-        .select("*")
-        .eq("id", id)
-        .maybeSingle();
-
-      if (cancelled) return;
-
-      if (fetchError) {
-        setError(fetchError.message);
-      } else {
-        setPlace(data);
-      }
-
-      setLoading(false);
-    }
-
-    fetchPlace();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [id, attempt]);
+  const { places } = usePlaces();
+  const place = places.find(item => String(item.id) === id);
 
   const localizedPlace = useMemo(
     () => getLocalizedPlace(place, i18n.language),
@@ -88,51 +50,6 @@ function PlaceDetails() {
     showToast(added ? t("fav.added") : t("fav.removed"), added ? "success" : "info");
   };
 
-  if (loading) {
-    return (
-      <main className="place-page">
-        <section className="place-hero place-hero-skeleton" aria-busy="true">
-          <div className="place-hero-overlay" />
-        </section>
-
-        <section className="place-body section">
-          <p className="place-loading">
-            <span className="place-spinner" aria-hidden="true" />
-            {t("common.loading")}
-          </p>
-        </section>
-      </main>
-    );
-  }
-
-  if (error) {
-    return (
-      <main className="place-page">
-        <section className="place-state">
-          <motion.div
-            className="place-state-card"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <AlertCircle size={34} />
-            <h1>{t("common.error")}</h1>
-            <p>{t("place.loadError")}</p>
-            <div className="place-state-actions">
-              <button type="button" className="place-button" onClick={() => setAttempt((value) => value + 1)}>
-                {t("common.retry")}
-              </button>
-              <Link to="/" className="place-back place-back-inline">
-                <ArrowLeft size={18} />
-                {t("place.back")}
-              </Link>
-            </div>
-          </motion.div>
-        </section>
-      </main>
-    );
-  }
-
   if (!localizedPlace) {
     return (
       <main className="place-page">
@@ -147,7 +64,7 @@ function PlaceDetails() {
             <h1>{t("place.notFound")}</h1>
             <p>{t("place.notFoundText")}</p>
             <div className="place-state-actions">
-              <Link to="/" className="place-button">
+              <Link to="/destinations" className="place-button">
                 <ArrowLeft size={18} />
                 {t("place.back")}
               </Link>
@@ -188,7 +105,7 @@ function PlaceDetails() {
 
         <div className="place-hero-overlay" />
 
-        <Link to="/" className="place-back">
+        <Link to="/destinations" className="place-back">
           <ArrowLeft size={18} />
           {t("place.back")}
         </Link>
@@ -222,6 +139,16 @@ function PlaceDetails() {
           </span>
         </motion.div>
       </motion.section>
+
+      <div className="guide-tools">
+        {placeMeta[id] && <Weather key={id} coords={placeMeta[id].coords} />}
+        <div className="tool-links">
+          {placeMeta[id] && <Link to={"/countries/" + placeMeta[id].code}>{placeData.country}</Link>}
+          <Link to={"/map?place=" + id}>{t("nav.map")}</Link>
+          <Link to={"/budget?place=" + id}>{t("nav.budget")}</Link>
+          <Link to={"/planner?place=" + id}>{t("common.addToPlan")}</Link>
+        </div>
+      </div>
 
       <section className="place-body section">
         <motion.div

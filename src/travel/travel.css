@@ -1,0 +1,455 @@
+.travel,
+.section.catalog {
+  width: min(90%, 1440px);
+  margin: 0 auto;
+  padding: clamp(36px, 5vw, 80px) 0 88px;
+  min-height: 70svh;
+  overflow-wrap: anywhere;
+}
+.travel h1,
+.catalog h1 {
+  font:
+    500 clamp(36px, 4.5vw, 72px)/1.12 "Playfair Display",
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  max-width: 22ch;
+  margin: 14px 0 30px;
+  text-wrap: balance;
+}
+.catalog h1 {
+  margin-bottom: 0;
+}
+.travel h1 span,
+.catalog h1 span {
+  color: var(--accent);
+  font-style: italic;
+}
+.travel h2 {
+  font:
+    500 clamp(24px, 2vw, 34px)/1.2 "Playfair Display",
+    Georgia,
+    serif;
+  margin: 22px 0 12px;
+}
+.travel p,
+.travel small,
+.travel dt {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.travel small {
+  display: block;
+  margin: 20px 0;
+}
+.travel .eyebrow,
+.conditions,
+.catalog-tools,
+.tool-links,
+.bar,
+.guide-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.travel .eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.travel
+  a:not(.place-button, .destination-card-link, .leaflet-container a):hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.travel input:not([type="checkbox"]),
+.travel select,
+.travel textarea,
+.catalog-tools select {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 13px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.travel input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.travel button:not(.leaflet-container button, .favorite-button),
+.tool-links a {
+  font-weight: 650;
+  font-size: 14px;
+  border-radius: 24px;
+  padding: 11px 16px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.travel button.chosen,
+.travel button.active,
+.tool-links a:hover,
+.travel button:not(.leaflet-container button, .favorite-button):hover {
+  background: var(--accent);
+  color: var(--surface);
+}
+.travel .tool-links a:hover {
+  color: var(--surface) !important;
+}
+.travel :focus-visible,
+.catalog-tools :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.catalog-tools,
+.tool-links {
+  margin: 18px 0 28px;
+}
+.catalog-tools strong {
+  font-size: 14px;
+  color: var(--accent);
+}
+.catalog-tools input {
+  flex: 1 1 220px;
+}
+.catalog-tools select {
+  flex: 1 1 168px;
+}
+.catalog .search-box {
+  max-width: none;
+}
+.daily {
+  display: block;
+  margin: 4px 0 7px;
+  font-size: 14px;
+  color: var(--accent);
+}
+.destination-card {
+  position: relative;
+}
+.destination-card-link {
+  display: block;
+}
+.destination-info {
+  gap: 8px;
+}
+.destination-info .card-arrow {
+  justify-content: center;
+  flex: none;
+  color: var(--accent);
+}
+.destination-info span:not(.card-arrow) {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.destination-card:hover .card-arrow {
+  color: var(--surface);
+}
+.destination-card > .favorite-button {
+  top: 22px;
+  right: 22px;
+}
+.guide-tools {
+  margin: 24px 8% 0;
+  justify-content: space-between;
+}
+.guide-tools .tool-links {
+  margin: 0;
+}
+.conditions {
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  font-size: 14px;
+}
+.conditions a {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+.guide-tools + .place-body {
+  padding-top: 44px;
+}
+.atlas-grid,
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 16px;
+  margin: 22px 0 32px;
+}
+.atlas-grid article,
+.facts > div,
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(18px, 2vw, 28px);
+  min-width: 0;
+}
+.atlas-grid article {
+  transition: 0.25s;
+}
+.atlas-grid article:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+  border-color: var(--accent);
+}
+.atlas-grid a {
+  display: block;
+}
+.atlas-grid img {
+  object-fit: contain;
+  object-position: left;
+}
+.atlas-grid svg {
+  float: right;
+  color: var(--accent);
+}
+.atlas-grid h3,
+.facts dd {
+  font-size: 19px;
+  margin: 14px 0 5px;
+  font-weight: 650;
+}
+.atlas-grid label,
+.task label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  cursor: pointer;
+}
+.atlas-grid label {
+  margin-top: 16px;
+  color: var(--text-muted);
+}
+.workspace,
+.map-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.workspace > * {
+  min-width: 0;
+}
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-soft);
+}
+.panel h2,
+.panel small {
+  margin: 0;
+}
+.bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+.bar > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.bar input:not([type="checkbox"]),
+.bar label {
+  flex: 1 1 120px;
+}
+form.panel.bar {
+  margin-top: 24px;
+  align-items: end;
+}
+.panel label:not(.task label) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  justify-content: end;
+}
+.panel label input,
+.panel label select {
+  width: 100%;
+  font-weight: 400;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 16px;
+}
+.panel textarea {
+  resize: vertical;
+}
+.day {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  background: var(--bg-soft);
+  border-radius: 14px;
+  font-size: 14px;
+}
+.day a {
+  color: var(--accent);
+  font-weight: 700;
+}
+.bill {
+  background: linear-gradient(140deg, #173e33, #255745);
+  color: white;
+  border: none;
+}
+.bill strong {
+  font-size: clamp(28px, 3vw, 50px);
+  letter-spacing: -0.035em;
+}
+.bill p {
+  color: #dfebdf;
+}
+.bill .place-button {
+  background: #d4eda7;
+  color: #173329;
+}
+.map-grid {
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+}
+.world {
+  height: clamp(410px, 67svh, 760px);
+  border-radius: 20px;
+  isolation: isolate;
+  z-index: 0;
+}
+.map-list {
+  display: grid;
+  gap: 7px;
+  max-height: 44svh;
+  overflow: auto;
+  padding: 4px;
+}
+.travel .map-list button {
+  text-align: left;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--text);
+}
+.travel .map-list button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--surface);
+}
+@media (min-width: 1261px) {
+  .nav {
+    gap: clamp(14px, 1.55vw, 30px);
+  }
+}
+@media (max-width: 1260px) {
+  .nav.nav-open {
+    max-height: calc(100svh - 72px);
+    overflow: auto;
+  }
+}
+@media (max-width: 900px) {
+  .workspace,
+  .map-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .world {
+    height: 45svh;
+    min-height: 300px;
+  }
+  .guide-tools {
+    margin: 20px 5% 0;
+  }
+  .travel input:not([type="checkbox"]),
+  .travel select,
+  .travel textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 520px) {
+  .catalog-tools,
+  .tool-links {
+    gap: 8px;
+  }
+  .tool-links a,
+  .travel button:not(.leaflet-container button, .favorite-button) {
+    font-size: 13px;
+    padding: 11px 13px;
+  }
+  .travel .panel,
+  .day {
+    padding: 14px;
+  }
+  .catalog-tools select {
+    flex-basis: 100%;
+  }
+  .travel h1 img {
+    width: 40px;
+  }
+  .header .logo {
+    font-size: 22px;
+  }
+  .conditions {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (min-width: 1000px) and (max-width: 1260px) {
+  .header {
+    gap: 12px;
+    padding: 0 3%;
+  }
+  .header-actions .header-button {
+    display: inline-flex;
+    font-size: 0;
+    gap: 0;
+    padding: 12px;
+  }
+  .header .nav {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    box-shadow: none;
+    border: 0;
+    background: none;
+    gap: 16px;
+    margin: auto;
+  }
+  .header .nav a {
+    font-size: 13px;
+  }
+  .nav .mobile-favorites,
+  .header .menu-button {
+    display: none;
+  }
+  .header-actions {
+    margin-left: 0;
+  }
+}
+@media (max-width: 999px) {
+  .nav.nav-open {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .nav.nav-open a {
+    padding: 11px 8px;
+    overflow-wrap: anywhere;
+  }
+  .nav.nav-open a.active {
+    background: var(--accent-soft);
+    border-radius: 10px;
+  }
+}

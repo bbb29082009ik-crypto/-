@@ -43,9 +43,9 @@ export default function Hero({ places }) {
         <span className="hero-label">{t("hero.label")}</span>
         <h1>{emphasis(t("hero.title"))}</h1>
         <p>{t("hero.subtitle")}</p>
-        <a href="#destinations" className="hero-button">
+        <Link to="/destinations" className="hero-button">
           {t("hero.cta")} <ArrowRight size={18} />
-        </a>
+        </Link>
       </motion.div>
       {place && (
         <div className="hero-feature" onMouseEnter={() => setHovered(true)}

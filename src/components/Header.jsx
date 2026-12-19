@@ -20,20 +20,39 @@ function Header() {
         </span>
       </Link>
 
-      <nav id="site-nav" className={menuOpen ? "nav nav-open" : "nav"} aria-label={t("nav.main")}>
+      <nav
+        id="site-nav"
+        className={menuOpen ? "nav nav-open" : "nav"}
+        aria-label={t("nav.main")}
+      >
         <NavLink to="/" end onClick={closeMenu}>
           {t("nav.home")}
         </NavLink>
-        <a href="/#destinations" onClick={closeMenu}>
+        <NavLink to="/destinations" onClick={closeMenu}>
           {t("nav.destinations")}
-        </a>
-        <NavLink className="mobile-favorites" to="/favorites" onClick={closeMenu}>
+        </NavLink>
+        <NavLink to="/countries" onClick={closeMenu}>
+          {t("nav.countries")}
+        </NavLink>
+        <NavLink to="/map" onClick={closeMenu}>
+          {t("nav.map")}
+        </NavLink>
+        <NavLink to="/planner" onClick={closeMenu}>
+          {t("nav.planner")}
+        </NavLink>
+        <NavLink to="/budget" onClick={closeMenu}>
+          {t("nav.budget")}
+        </NavLink>
+        <NavLink
+          className="mobile-favorites"
+          to="/favorites"
+          onClick={closeMenu}
+        >
           {t("nav.favorites")}
         </NavLink>
         <NavLink to="/about" onClick={closeMenu}>
           {t("nav.about")}
         </NavLink>
-
       </nav>
 
       <div className="header-actions">
@@ -56,7 +75,12 @@ function Header() {
           {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
         </button>
 
-        <Link to="/favorites" className="header-button" onClick={closeMenu}>
+        <Link
+          to="/favorites"
+          className="header-button"
+          aria-label={t("nav.favorites")}
+          onClick={closeMenu}
+        >
           <Heart size={16} />
           {t("nav.favorites")}
         </Link>
