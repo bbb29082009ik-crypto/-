@@ -1,0 +1,139 @@
+/* Keep the navigation on the same canvas as the active destination. */
+#root:has(.escape) .header {
+  position:absolute; width:100%; top:0; padding-inline:5%;
+  background:transparent; border:0; backdrop-filter:none;
+}
+#root:has(.escape) .header :is(.logo,.logo-dot,.logo svg,.menu-button,.icon-button,.header-actions select,.header-button) {color:white}
+#root:has(.escape) .header-actions>* {background:#ffffff10;border:1px solid #ffffff69}
+#root:has(.escape) .header-actions option{background:var(--surface);color:var(--text)}
+#root:has(.escape) .header-actions>*:hover {background:#ffffff32}
+.header .logo {font-size:29px;font-weight:800;letter-spacing:-2px}
+@media(min-width:1000px){
+  #root:has(.escape) .header .nav a {color:#fff;font-size:clamp(12px,.96vw,16px);font-weight:600}
+  #root:has(.escape) .nav a:is(.active,:hover){text-decoration:underline;text-underline-offset:7px}
+  #root:has(.escape) .header .nav {gap:clamp(14px,1.65vw,34px)}
+}
+.escape{
+  --edge:#740731;--middle:#d30c54;--light:#ff8dac;
+  --big:9.7vw;
+  display:flex;flex-direction:column;isolation:isolate;position:relative;overflow:hidden;
+  min-height:clamp(660px,100svh,1050px);
+  padding:92px 5% 36px;color:white;
+  background:radial-gradient(ellipse 67% 100% at 66% 42%,var(--light),var(--middle) 56%,var(--edge) 116%);
+}
+.escape[data-art="1"]{--edge:#003b40;--middle:#007868;--light:#7be6bd}
+.escape[data-art="2"]{--edge:#7d180d;--middle:#d44408;--light:#ffbc53;--big:5.05vw}
+.escape[data-art="3"]{--edge:#0d205d;--middle:#265bb5;--light:#8cdfff;--big:5.45vw}
+.escape-stage,.escape-controls{width:min(100%,1700px);margin:auto;position:relative}
+.escape-stage{display:grid;grid-template-columns:44% 51% 5%;flex:1;align-items:center}
+.escape-copy{z-index:1;min-width:0}
+.escape-country,.escape-meta,.escape-meta span,.escape-actions,.escape-actions a,.escape-controls,.escape-arrows,.escape-picks,.escape-picks button,.escape-controls a{display:flex;align-items:center}
+.escape-country{gap:9px;font-size:clamp(12px,1vw,17px);font-weight:700;text-transform:uppercase;letter-spacing:.2em}
+.escape-copy h1{
+  font:900 min(var(--big),178px)/1.13 "Unbounded","Arial Black",Arial,sans-serif;
+  letter-spacing:-.075em;text-transform:uppercase;
+  margin:18px 0 20px -.045em;white-space:nowrap;
+}
+.escape-copy p{font-size:clamp(15px,1.25vw,21px);max-width:38ch;line-height:1.64;font-weight:500;text-wrap:pretty}
+.escape-meta{gap:18px;margin:24px 0 32px;font-size:clamp(13px,1vw,17px);font-weight:650}
+.escape-meta span{gap:9px}
+.escape-meta span+span{border-left:1px solid #ffffff70;padding-left:18px}
+.escape-actions,.escape-arrows{gap:12px}
+.escape button{color:inherit;background:none}
+.escape-actions a,.escape-actions button,.escape-arrows button,.escape-rail button{
+  border:1px solid #ffffff90;min-width:50px;height:50px;display:flex;align-items:center;justify-content:center;border-radius:50px;transition:.25s;
+}
+.escape-actions a{padding:0 26px;gap:26px;background:white;color:var(--edge);font-size:15px;font-weight:800}
+.escape button:hover,.escape-actions button[aria-pressed=true]{background:#ffffff29}
+.escape-actions a:hover{transform:translateY(-3px);box-shadow:0 10px 32px #370a212e}
+.escape :focus-visible{outline:3px solid #fff;outline-offset:4px}
+.island{position:relative;display:grid;place-items:center;min-width:0;padding:12px 0 28px;pointer-events:none}
+.arrive{width:min(100%,70svh,760px);min-width: min(100%,440px);animation:arrive .74s cubic-bezier(.2,.78,.25,1) both;z-index:1}
+.arrive img{display:block;width:100%;aspect-ratio:1;object-fit:contain;animation:float 6.5s ease-in-out infinite;filter:drop-shadow(0 22px 18px #30032435)}
+.island-shadow{position:absolute;bottom:3%;width:54%;height:6%;border-radius:100%;background:#24081b5c;filter:blur(17px)}
+.island:before,.island:after{content:"";position:absolute;inset:1% -2%;border:1px solid #ffffff21;border-radius:50%;aspect-ratio:1;margin:auto}
+.island:after{inset:-7% -10%;border-color:#ffffff14}
+@keyframes arrive{from{opacity:0;transform:translate(12%,4%) scale(.84) rotate(8deg)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-2%)}}
+.reveal{animation:reveal .55s ease both}
+@keyframes reveal{from{opacity:0;transform:translateY(18px)}}
+.escape-rail{display:flex;flex-direction:column;gap:16px;align-items:center;justify-self:end;font-variant-numeric:tabular-nums;font-size:13px;letter-spacing:.08em}
+.escape-rail b{font-size:18px}
+.escape-rail div{width:2px;height:132px;background:#ffffff45}
+.escape-rail span{display:block;background:white;transition:height .5s}
+.escape-rail button{min-width:38px;height:38px}
+.escape-controls{gap:clamp(16px,3vw,60px);padding-top:20px}
+.escape-controls a{margin-left:auto;gap:10px;font-size:14px;font-weight:700}
+.escape-controls a:hover{text-decoration:underline}
+.escape-picks{gap:clamp(10px,1.3vw,22px)}
+.escape-picks button{transition:.3s;gap:9px;min-height:56px;background:#44001216;border:1px solid #ffffff44;padding:0 16px 0 6px;border-radius:18px;font-size:clamp(12px,1vw,16px);font-weight:700}
+.escape-picks button[aria-pressed=true]{background:#ffffff30;border-color:white}
+.escape-picks img{width:clamp(48px,4.4vw,80px);margin-top:-12px;aspect-ratio:1;object-fit:contain;transition:transform .35s}
+.escape-picks button:hover img{transform:translateY(-4px) rotate(-6deg)}
+.section-heading h2,.catalog h1,.travel h1,.about-section h2,.about-hero h1,.destination-info h3{font-weight:800;letter-spacing:-.045em}
+.destination-info h3{font-size:23px}
+.destination-card{border-radius:22px}
+.destination-image{border-radius:16px}
+@media(max-width:1150px){
+ .escape-picks button{padding:3px 9px}
+ .escape-picks span{display:none}
+ .escape-controls{gap:20px}
+ .escape-copy p{font-size:15px}
+}
+@media(max-width:999px){
+ .escape{min-height:630px}
+ .escape-stage{grid-template-columns:45% 51% 4%}
+ .escape-meta{gap:10px}
+ .escape-meta span+span{padding-left:10px}
+ .escape-rail button{min-width:32px;height:32px}
+ .escape-rail div{height:80px}
+ .escape-actions a{padding:0 18px;gap:14px}
+ .escape-arrows button{min-width:44px;height:44px}
+}
+@media(max-width:740px){
+ .escape{
+  --big:15vw;padding:76px 5% 22px;
+  min-height:0;background:radial-gradient(ellipse 90% 60% at 52% 27%,var(--light),var(--middle) 57%,var(--edge) 121%)
+ }
+ .escape[data-art="2"]{--big:9.4vw}
+ .escape[data-art="3"]{--big:9.7vw}
+ .escape-stage{display:flex;flex-direction:column}
+ .island{order:-1;width:min(75vw,38svh,345px);min-width:210px;padding:7px 0 15px}
+ .escape-rail{position:absolute;right:0;top:7%;gap:9px;font-size:11px}
+ .escape-rail b{font-size:14px}
+ .escape-rail div{height:55px}
+ .escape-copy{text-align:center;width:100%}
+ .escape-country,.escape-meta,.escape-actions{justify-content:center}
+ .escape-country{font-size:11px}
+ .escape-country svg{width:14px}
+ .escape-copy h1{margin:8px 0 12px}
+ .escape-copy p{font-size:14px;line-height:1.48;margin:auto;max-width:42ch}
+ .escape-meta{margin:15px 0 19px;flex-wrap:wrap;font-size:12px}
+ .escape-meta span{gap:5px}
+ .escape-meta svg{width:15px}
+ .escape-controls{flex-wrap:wrap;justify-content:center;gap:18px;padding-top:28px}
+ .escape-controls a{margin:0 auto;font-size:13px}
+ .escape-picks{order:-1;width:100%;justify-content:center;gap:9px}
+ .escape-picks button{min-height:44px;padding:0 7px;border-radius:12px}
+ .escape-picks img{width:clamp(38px,11vw,55px);margin-top:-7px}
+ .escape-arrows{position:absolute;width:100%;justify-content:space-between;top:28px;pointer-events:none}
+ .escape-arrows button{min-width:36px;height:44px;pointer-events:auto;border:none}
+ .header .logo{font-size:23px}
+}
+@media(max-width:365px){
+ .escape-picks{gap:5px}
+ .escape-picks button{padding:0 4px}
+}
+@media(prefers-reduced-motion:reduce){
+ .arrive,.arrive img,.reveal{animation:none}
+}
+.arrive img {
+  mask-image:linear-gradient(to bottom,transparent,#000 4%,#000 95%,transparent),linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);
+  mask-composite:intersect;
+}
+.escape-copy h1 {font-family:"Manrope",Arial,sans-serif;font-weight:800;letter-spacing:-.065em}
+.escape[data-art="2"] {--big:4.9vw}
+@media(max-width:740px){
+  .escape[data-art="2"] {--big:9.4vw}
+  .escape-copy {min-height:260px}
+}

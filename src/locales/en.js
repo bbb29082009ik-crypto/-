@@ -1,4 +1,10 @@
 export default {
+  "escape.prev": "Previous destination",
+  "escape.next": "Next destination",
+  "escape.2": "Walk beneath pink cherry blossoms, explore hillside temples and linger over matcha in the quiet lanes of Gion.",
+  "escape.1": "Wake up above the rice terraces of Ubud and watch the sun sink into the ocean from the cliffs of Uluwatu.",
+  "escape.12": "Rise above the valleys in a hot air balloon at dawn, then follow a trail through the rock houses of Göreme.",
+  "escape.3": "Follow alpine trails past turquoise lakes and mountain huts as the last light turns the peaks rose gold.",
   "area.Asia": "Asia",
   "area.Europe": "Europe",
   "area.North America": "North America",

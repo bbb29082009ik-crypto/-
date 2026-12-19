@@ -9,8 +9,8 @@
 .travel h1,
 .catalog h1 {
   font:
-    500 clamp(36px, 4.5vw, 72px)/1.12 "Playfair Display",
-    Georgia,
+    500 clamp(36px, 4.5vw, 72px)/1.12 "Manrope",
+    Arial,
     serif;
   letter-spacing: -0.035em;
   max-width: 22ch;
@@ -23,12 +23,12 @@
 .travel h1 span,
 .catalog h1 span {
   color: var(--accent);
-  font-style: italic;
+  font-style: normal;
 }
 .travel h2 {
   font:
-    500 clamp(24px, 2vw, 34px)/1.2 "Playfair Display",
-    Georgia,
+    500 clamp(24px, 2vw, 34px)/1.2 "Manrope",
+    Arial,
     serif;
   margin: 22px 0 12px;
 }
@@ -306,7 +306,7 @@ form.panel.bar {
   font-weight: 700;
 }
 .bill {
-  background: linear-gradient(140deg, #173e33, #255745);
+  background: linear-gradient(140deg, #831044, #3d102f);
   color: white;
   border: none;
 }
@@ -315,11 +315,11 @@ form.panel.bar {
   letter-spacing: -0.035em;
 }
 .bill p {
-  color: #dfebdf;
+  color: #ffe1ed;
 }
 .bill .place-button {
-  background: #d4eda7;
-  color: #173329;
+  background: #ffddec;
+  color: #531430;
 }
 .map-grid {
   grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);

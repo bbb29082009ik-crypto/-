@@ -1,83 +1,93 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, ArrowUpRight, Pause, Play, MapPin } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { ArrowLeft, ArrowRight, ArrowDown, ArrowUpRight, CalendarDays, Heart, MapPin, Pause, Play, Wallet } from "lucide-react";
+import { useReducedMotion } from "motion/react";
+import { useFavorites } from "../context/FavoritesContext";
+import { useToast } from "../context/ToastContext";
 import { getPriceEstimate } from "../lib/pricing";
-import { emphasis } from "../lib/text";
 
-const featuredIds = [3, 1, 2, 4];
+const featured = [2,1,12,3];
+const pad = n => String(n).padStart(2,"0");
 
-export default function Hero({ places }) {
-  const { t } = useTranslation();
-  const reduced = useReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const slides = featuredIds
-    .map(id => places.find(place => place.id === id))
-    .filter(place => place?.image?.trim());
-  const count = slides.length;
-  const active = index < count ? index : 0;
-  const place = slides[active];
-  const price = place && getPriceEstimate(place.id);
-
-  useEffect(() => {
-    if (count < 2 || reduced || paused || hovered) return;
-    const timer = setInterval(() => setIndex(i => (i + 1) % count), 8500);
-    return () => clearInterval(timer);
-  }, [count, reduced, paused, hovered]);
-
-  return (
-    <section className="hero" id="home">
-      {slides.map((slide, i) => (
-        <img key={slide.id} className="hero-photo" alt=""
-          src={slide.image.trim()} data-active={i === active}
-          fetchPriority={i === 0 ? "high" : "low"}
-          onError={event => { event.currentTarget.hidden = true; }} />
-      ))}
-      <div className="hero-overlay" />
-      <motion.div className="hero-content"
-        initial={reduced ? false : { opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
-        <span className="hero-label">{t("hero.label")}</span>
-        <h1>{emphasis(t("hero.title"))}</h1>
-        <p>{t("hero.subtitle")}</p>
-        <Link to="/destinations" className="hero-button">
-          {t("hero.cta")} <ArrowRight size={18} />
-        </Link>
-      </motion.div>
-      {place && (
-        <div className="hero-feature" onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => setHovered(false)}
-          onFocus={event => {
-            if (event.target.matches(":focus-visible")) setPaused(true);
-          }}>
-          <Link className="hero-place" to={`/places/${place.id}`}>
-            <span>
-              <small><MapPin size={14} /> {place.country}</small>
-              <strong>{place.name}</strong>
-              {price && <small>≈ ${price.economy} {t("common.perDay")}</small>}
-            </span>
-            <ArrowUpRight />
-          </Link>
-          {count > 1 && (
-            <div className="hero-switch">
-              {slides.map((slide, i) => (
-                <button key={slide.id} type="button" aria-label={slide.name}
-                  aria-pressed={active === i}
-                  onClick={() => { setIndex(i); setPaused(true); }} />
-              ))}
-              {!reduced && (
-                <button type="button" aria-label={t(paused ? "hero.play" : "hero.pause")}
-                  onClick={() => setPaused(value => !value)}>
-                  {paused ? <Play size={15} /> : <Pause size={15} />}
-                </button>
-              )}
-            </div>
-          )}
+export default function Hero({places}) {
+  const {t}=useTranslation();
+  const {isFavorite,toggleFavorite}=useFavorites();
+  const {showToast}=useToast();
+  const reduced=useReducedMotion();
+  const [index,setIndex]=useState(0);
+  const [paused,setPaused]=useState(false);
+  const [hover,setHover]=useState(false);
+  const start=useRef(null);
+  const slides=featured.map((id,art)=>({place:places.find(p=>p.id===id),art})).filter(s=>s.place);
+  const count=slides.length;
+  const active=index<count?index:0;
+  useEffect(()=>{
+    if(count<2||paused||hover||reduced)return;
+    const timer=setInterval(()=>{if(!document.hidden)setIndex(i=>(i+1)%count)},10000);
+    return ()=>clearInterval(timer);
+  },[count,paused,hover,reduced]);
+  if(!count)return null;
+  const {place,art}=slides[active];
+  const favorite=isFavorite(place.id);
+  const price=getPriceEstimate(place.id);
+  function select(i){
+    setIndex((i+count)%count);
+    setPaused(true);
+  }
+  function save(){
+    const added=toggleFavorite(place.id);
+    showToast(t(added?"fav.added":"fav.removed"),added?"success":"info");
+  }
+  return <section className="escape" data-art={art} aria-label={t("nav.destinations")}
+    onFocus={e=>{if(e.target.matches(":focus-visible"))setPaused(true)}}
+    onTouchStart={e=>{start.current=e.touches[0]}}
+    onTouchEnd={e=>{
+      if(!start.current)return;
+      const dx=e.changedTouches[0].clientX-start.current.clientX;
+      const dy=e.changedTouches[0].clientY-start.current.clientY;
+      if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.3)select(active+(dx<0?1:-1));
+      start.current=null;
+    }}>
+    <div className="escape-stage">
+      <div className="escape-copy" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}>
+        <div key={art} className="reveal">
+          <div className="escape-country"><MapPin size={17}/>{place.country}</div>
+          <h1>{place.name}</h1>
+          <p>{t("escape."+place.id)}</p>
+          <div className="escape-meta">
+            <span><CalendarDays size={18}/>{place.recommended_duration?.split(".")[0]}</span>
+            <span><Wallet size={18}/> ≈ ${price.economy} {t("common.perDay")}</span>
+          </div>
         </div>
-      )}
-    </section>
-  );
+        <div className="escape-actions">
+          <Link to={"/places/"+place.id}>{t("common.explore")} <ArrowUpRight size={20}/></Link>
+          <button onClick={save} aria-pressed={favorite} aria-label={t(favorite?"fav.remove":"common.favorite")}><Heart fill={favorite?"currentColor":"none"} size={21}/></button>
+        </div>
+      </div>
+      <div className="island" aria-hidden="true">
+        <div className="island-shadow"/>
+        <div key={art} className="arrive"><img fetchPriority="high" src={"/escape-"+art+".webp"} alt=""/></div>
+      </div>
+      <div className="escape-rail">
+        <b>{pad(active+1)}</b>
+        <div><span style={{height:(active+1)*100/count+"%"}}/></div>
+        {pad(count)}
+        {!reduced&&<button aria-label={t(paused?"hero.play":"hero.pause")} onClick={()=>setPaused(!paused)}>{paused?<Play size={15}/>:<Pause size={15}/>}</button>}
+      </div>
+    </div>
+    <div className="escape-controls">
+      <div className="escape-arrows">
+        <button aria-label={t("escape.prev")} onClick={()=>select(active-1)}><ArrowLeft/></button>
+        <button aria-label={t("escape.next")} onClick={()=>select(active+1)}><ArrowRight/></button>
+      </div>
+      <div className="escape-picks">
+        {slides.map((s,i)=><button key={s.art} onClick={()=>select(i)} aria-label={s.place.name} aria-pressed={active===i}>
+          <img src={"/escape-"+s.art+".webp"} alt=""/>
+          <span>{s.place.name}</span>
+        </button>)}
+      </div>
+      <a href="#destinations">{t("nav.destinations")} <ArrowDown size={17}/></a>
+    </div>
+  </section>;
 }
