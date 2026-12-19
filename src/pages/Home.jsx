@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Search, SlidersHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Hero from "../components/Hero";
 import { Link } from "react-router-dom";
@@ -18,6 +18,7 @@ const CATEGORIES = ["All", "Beach", "Nature", "Culture", "City"];
 function Home({ catalog = false }) {
   const { t, i18n } = useTranslation();
   const { places } = usePlaces();
+  const [expanded, setExpanded] = useState(false);
   const [sort, setSort] = useState("sortRecommended");
   const [limit, setLimit] = useState("");
   const [duration, setDuration] = useState("");
@@ -77,6 +78,7 @@ function Home({ catalog = false }) {
       a.name.localeCompare(b.name, i18n.language),
     );
 
+  const filterCount = [region, limit, duration, sort !== "sortRecommended"].filter(Boolean).length;
   const visibleDestinations = filteredDestinations.slice(0, visibleCount);
   const hasMore = filteredDestinations.length > visibleCount;
 
@@ -106,7 +108,7 @@ function Home({ catalog = false }) {
         <div className="search-box">
           <Search size={20} />
           <input
-            type="text"
+            type="search"
             placeholder={t("hero.searchPlaceholder")}
             aria-label={t("hero.searchLabel")}
             value={search}
@@ -130,7 +132,15 @@ function Home({ catalog = false }) {
         </div>
 
         {catalog ? (
-          <div className="catalog-tools">
+          <>
+          <div className="phone-filter-bar">
+            <span aria-live="polite">{t("dest.results", { count: filteredDestinations.length })}</span>
+            <button type="button" aria-expanded={expanded} aria-controls="catalog-options"
+              onClick={() => setExpanded(value => !value)}>
+              <SlidersHorizontal size={17}/> {t("dest.filterPanel")} {filterCount || ""}
+            </button>
+          </div>
+          <div id="catalog-options" className={"catalog-tools" + (expanded ? " expanded" : "")}>
             <select
               aria-label={t("dest.allContinents")}
               value={region}
@@ -200,6 +210,7 @@ function Home({ catalog = false }) {
               {t("dest.results", { count: filteredDestinations.length })}
             </strong>
           </div>
+          </>
         ) : (
           <div className="tool-links">
             <Link to="/destinations">

@@ -1,4 +1,6 @@
 export default {
+  "tabs.plan": "Trips",
+  "tabs.saved": "Saved",
   "escape.prev": "Previous destination",
   "escape.next": "Next destination",
   "escape.2": "Walk beneath pink cherry blossoms, explore hillside temples and linger over matcha in the quiet lanes of Gion.",

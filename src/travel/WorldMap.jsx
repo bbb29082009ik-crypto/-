@@ -88,7 +88,7 @@ export default function WorldMap() {
       const label = document.createElement("span");
       label.textContent = p.name;
       L.circleMarker(p.pos, {
-        radius: p.id === selected ? 10 : 6,
+        radius: p.id === selected ? 12 : (L.Browser.touch ? 9 : 6),
         fillColor: p.fav
           ? "#c84656"
           : p.id === selected

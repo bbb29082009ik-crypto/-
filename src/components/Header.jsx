@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Compass, Heart, Menu, Moon, Sun, X } from "lucide-react";
+import { Compass, Heart, Menu, Moon, Sun, X, House, Map, CalendarDays, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useTheme } from "../context/ThemeContext";
 
@@ -11,7 +11,23 @@ function Header() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const dismiss = (event) => {
+      if (event.key === "Escape" || (event.type === "pointerdown" && !event.target.closest(".header"))) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", dismiss);
+    };
+  }, [menuOpen]);
+
   return (
+    <>
     <header className="header">
       <Link to="/" className="logo" onClick={closeMenu}>
         <Compass size={26} />
@@ -97,6 +113,21 @@ function Header() {
         {menuOpen ? <X /> : <Menu />}
       </button>
     </header>
+    <nav className="phone-tabs" aria-label={t("nav.mobile")}>
+      {[
+        ["/", House, "nav.home"],
+        ["/destinations", Search, "common.search"],
+        ["/map", Map, "nav.map"],
+        ["/planner", CalendarDays, "tabs.plan"],
+        ["/favorites", Heart, "tabs.saved"]
+      ].map(([path, Icon, label]) => (
+        <NavLink key={path} end to={path} onClick={closeMenu}>
+          <Icon size={22} strokeWidth={1.9} />
+          {t(label)}
+        </NavLink>
+      ))}
+    </nav>
+    </>
   );
 }
 

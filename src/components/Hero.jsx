@@ -18,15 +18,22 @@ export default function Hero({places}) {
   const [index,setIndex]=useState(0);
   const [paused,setPaused]=useState(false);
   const [hover,setHover]=useState(false);
+  const [phone,setPhone]=useState(()=>window.matchMedia("(max-width: 740px)").matches);
+  useEffect(()=>{
+    const mq=window.matchMedia("(max-width: 740px)");
+    const update=()=>setPhone(mq.matches);
+    mq.addEventListener("change",update);
+    return ()=>mq.removeEventListener("change",update);
+  },[]);
   const start=useRef(null);
   const slides=featured.map((id,art)=>({place:places.find(p=>p.id===id),art})).filter(s=>s.place);
   const count=slides.length;
   const active=index<count?index:0;
   useEffect(()=>{
-    if(count<2||paused||hover||reduced)return;
+    if(count<2||paused||hover||phone||reduced)return;
     const timer=setInterval(()=>{if(!document.hidden)setIndex(i=>(i+1)%count)},10000);
     return ()=>clearInterval(timer);
-  },[count,paused,hover,reduced]);
+  },[count,paused,hover,phone,reduced]);
   if(!count)return null;
   const {place,art}=slides[active];
   const favorite=isFavorite(place.id);
@@ -41,7 +48,8 @@ export default function Hero({places}) {
   }
   return <section className="escape" data-art={art} aria-label={t("nav.destinations")}
     onFocus={e=>{if(e.target.matches(":focus-visible"))setPaused(true)}}
-    onTouchStart={e=>{start.current=e.touches[0]}}
+    onTouchCancel={()=>{start.current=null}}
+    onTouchStart={e=>{start.current=e.touches.length===1?e.touches[0]:null}}
     onTouchEnd={e=>{
       if(!start.current)return;
       const dx=e.changedTouches[0].clientX-start.current.clientX;
@@ -51,7 +59,7 @@ export default function Hero({places}) {
     }}>
     <div className="escape-stage">
       <div className="escape-copy" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}>
-        <div key={art} className="reveal">
+        <div key={art} className="reveal" aria-live={phone?"polite":"off"}>
           <div className="escape-country"><MapPin size={17}/>{place.country}</div>
           <h1>{place.name}</h1>
           <p>{t("escape."+place.id)}</p>
@@ -68,6 +76,9 @@ export default function Hero({places}) {
       <div className="island" aria-hidden="true">
         <div className="island-shadow"/>
         <div key={art} className="arrive"><img fetchPriority="high" src={"/escape-"+art+".webp"} alt=""/></div>
+      </div>
+      <div className="phone-dots" aria-hidden="true">
+        {slides.map((s,i)=><i key={s.art} className={active===i?"current":""}/>)}
       </div>
       <div className="escape-rail">
         <b>{pad(active+1)}</b>

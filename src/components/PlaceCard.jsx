@@ -1,6 +1,6 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Heart, MapPin } from "lucide-react";
+import { ArrowRight, Heart, MapPin, MountainSnow } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useFavorites } from "../context/FavoritesContext";
 import { getPriceEstimate } from "../lib/pricing";
@@ -10,6 +10,7 @@ function PlaceCard({ place, index }) {
   const { t } = useTranslation();
   const { isFavorite, toggleFavorite } = useFavorites();
   const { showToast } = useToast();
+  const reduceMotion = useReducedMotion();
   const price = getPriceEstimate(place.id);
   const favorite = isFavorite(place.id);
 
@@ -26,10 +27,10 @@ function PlaceCard({ place, index }) {
   return (
     <motion.article
       className="destination-card"
-      initial={{ opacity: 0, y: 30 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: Math.min(index, 7) * 0.08 }}
+      transition={{ duration: 0.32, delay: Math.min(index, 3) * 0.055 }}
     >
       <Link
         to={`/places/${place.id}`}
@@ -37,7 +38,10 @@ function PlaceCard({ place, index }) {
         aria-label={`${t("common.explore")} ${place.name}`}
       >
         <div className="destination-image">
-          <img src={place.image?.trim()} alt={place.name} loading="lazy" />
+          <MountainSnow aria-hidden="true" className="photo-icon" size={32} />
+          <img key={place.image} src={place.image?.trim()} alt={place.name}
+            loading={index < 2 ? "eager" : "lazy"} decoding="async"
+            onError={event => {event.currentTarget.hidden = true;}} />
           <span className="place-category">
             {t(`place.category${place.category}`, place.category)}
           </span>
