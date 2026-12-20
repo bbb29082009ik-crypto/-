@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Heart, MapPin, MountainSnow } from "lucide-react";
+import { Heart, MapPin, MountainSnow } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useFavorites } from "../context/FavoritesContext";
 import { getPriceEstimate } from "../lib/pricing";
@@ -54,9 +54,6 @@ function PlaceCard({ place, index }) {
               event.currentTarget.hidden = true;
             }}
           />
-          <span className="place-category">
-            {t(`place.category${place.category}`, place.category)}
-          </span>
         </div>
 
         <div className="destination-info">
@@ -72,10 +69,6 @@ function PlaceCard({ place, index }) {
               {place.country}
             </span>
           </div>
-
-          <span className="card-arrow" aria-hidden="true">
-            <ArrowRight size={20} />
-          </span>
         </div>
       </Link>
       <button

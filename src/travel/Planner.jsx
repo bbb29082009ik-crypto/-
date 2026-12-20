@@ -149,9 +149,8 @@ export default function Planner() {
   ));
   return (
     <main className="travel trip-book">
-      <span className="eyebrow">{t("planner.eyebrow")}</span>
       <h1>{emphasis(t("planner.title"))}</h1>
-      <p>{warning ? t("trip.warning") : t("planner.subtitle")}</p>
+      {warning && <p role="alert">{t("trip.warning")}</p>}
       {trip && (
         <button
           className="new-toggle"

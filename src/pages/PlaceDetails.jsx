@@ -9,7 +9,6 @@ import {
   Compass,
   Heart,
   MapPin,
-  Sparkles,
   UtensilsCrossed,
   Wallet,
 } from "lucide-react";
@@ -139,16 +138,17 @@ function PlaceDetails() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15 }}
         >
-          <span className="place-hero-category">
-            <Sparkles size={14} />
-            {t(`place.category${placeData.category}`, placeData.category)}
-          </span>
-
           <h1>{placeData.name}</h1>
 
           <span className="place-hero-country">
             <MapPin size={16} />
-            {placeData.country}
+            {placeMeta[id] ? (
+              <Link to={"/countries/" + placeMeta[id].code}>
+                {placeData.country} ↗
+              </Link>
+            ) : (
+              placeData.country
+            )}
           </span>
         </motion.div>
       </motion.section>
@@ -156,11 +156,6 @@ function PlaceDetails() {
       <div className="guide-tools">
         {placeMeta[id] && <Weather key={id} coords={placeMeta[id].coords} />}
         <div className="tool-links">
-          {placeMeta[id] && (
-            <Link to={"/countries/" + placeMeta[id].code}>
-              {placeData.country}
-            </Link>
-          )}
           <Link to={"/map?place=" + id}>{t("nav.map")}</Link>
           <Link to={"/budget?place=" + id}>{t("nav.budget")}</Link>
           {attractions.length ? (
@@ -179,7 +174,6 @@ function PlaceDetails() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="eyebrow">{t("place.about")}</span>
           <h2>{emphasis(t("place.whyVisit", { name: placeData.name }))}</h2>
 
           {description ? (
@@ -199,7 +193,6 @@ function PlaceDetails() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          <span className="eyebrow">{t("place.attractions")}</span>
           <h2>{emphasis(t("place.attractionsTitle"))}</h2>
 
           {attractions.length > 0 ? (
@@ -221,8 +214,7 @@ function PlaceDetails() {
           transition={{ duration: 0.65, ease: "easeOut" }}
         >
           <div className="place-section-head">
-            <span className="eyebrow">{t("place.goodToKnow")}</span>
-            <h2>{emphasis(t("place.planJourney"))}</h2>
+            <h2>{t("place.goodToKnow")}</h2>
           </div>
 
           <div className="place-essentials-grid">
@@ -286,8 +278,7 @@ function PlaceDetails() {
           transition={{ duration: 0.65, ease: "easeOut" }}
         >
           <div className="place-section-head">
-            <span className="eyebrow">{t("place.tips")}</span>
-            <h2>{emphasis(t("place.tipsTitle", { name: placeData.name }))}</h2>
+            <h2>{t("place.tips")}</h2>
           </div>
 
           <ul className="place-tips-grid">
@@ -323,9 +314,7 @@ function PlaceDetails() {
           transition={{ duration: 0.65, ease: "easeOut" }}
         >
           <div className="place-section-head">
-            <span className="eyebrow">{t("place.prices")}</span>
-            <h2>{emphasis(t("place.pricesTitle"))}</h2>
-            <p>{t("place.pricesSub")}</p>
+            <h2>{t("place.prices")}</h2>
           </div>
 
           <div className="price-grid">

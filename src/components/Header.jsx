@@ -75,19 +75,24 @@ function Header() {
           className={menuOpen ? "nav nav-open" : "nav"}
           aria-label={t("nav.main")}
         >
-          <NavLink to="/" end onClick={closeMenu}>
-            {t("nav.home")}
-          </NavLink>
-          <NavLink to="/destinations" onClick={closeMenu}>
+          <NavLink
+            className="compact-only"
+            to="/destinations"
+            onClick={closeMenu}
+          >
             {t("nav.destinations")}
           </NavLink>
-          <NavLink to="/countries" onClick={closeMenu}>
+          <NavLink
+            className="secondary-country"
+            to="/countries"
+            onClick={closeMenu}
+          >
             {t("nav.countries")}
           </NavLink>
           <NavLink to="/map" onClick={closeMenu}>
             {t("nav.map")}
           </NavLink>
-          <NavLink to="/planner" onClick={closeMenu}>
+          <NavLink className="compact-only" to="/planner" onClick={closeMenu}>
             {t("nav.planner")}
           </NavLink>
           <NavLink to="/budget" onClick={closeMenu}>
@@ -103,28 +108,35 @@ function Header() {
           <NavLink to="/about" onClick={closeMenu}>
             {t("nav.about")}
           </NavLink>
+          <div className="preferences">
+            <label>
+              {t("lang.label")}{" "}
+              <select
+                value={i18n.language}
+                onChange={(event) => i18n.changeLanguage(event.target.value)}
+                aria-label={t("lang.label")}
+              >
+                <option value="en">EN</option>
+                <option value="ru">RU</option>
+                <option value="ky">KY</option>
+              </select>
+            </label>
+
+            <button
+              type="button"
+              className="icon-button"
+              onClick={toggleTheme}
+              aria-label={t("theme.toggle")}
+            >
+              {resolvedTheme === "dark" ? (
+                <Sun size={18} />
+              ) : (
+                <Moon size={18} />
+              )}
+            </button>
+          </div>
         </nav>
-
         <div className="header-actions">
-          <select
-            value={i18n.language}
-            onChange={(event) => i18n.changeLanguage(event.target.value)}
-            aria-label={t("lang.label")}
-          >
-            <option value="en">EN</option>
-            <option value="ru">RU</option>
-            <option value="ky">KY</option>
-          </select>
-
-          <button
-            type="button"
-            className="icon-button"
-            onClick={toggleTheme}
-            aria-label={t("theme.toggle")}
-          >
-            {resolvedTheme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-
           <Link
             to="/favorites"
             className="header-button"

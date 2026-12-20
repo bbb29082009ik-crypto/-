@@ -49,8 +49,7 @@ body
     .tool-links a,
     .travel button:not(.leaflet-container button, .favorite-button),
     .place-button,
-    .filter,
-    .load-more-button
+    .filter
   ) {
   border-radius: 7px;
 }
@@ -257,10 +256,6 @@ body
   .destination-grid .destination-info h3 {
     font-size: clamp(30px, 3vw, 56px);
   }
-  .destination-grid .destination-info .card-arrow {
-    width: 44px;
-    height: 44px;
-  }
   .place-page .place-hero {
     margin: 12px 5% 0;
     min-height: 380px;
@@ -335,9 +330,6 @@ body
   }
   .destination-grid .destination-card .destination-info {
     padding: 14px;
-  }
-  .destination-grid .place-category {
-    display: none;
   }
   .travel .atlas-grid {
     column-gap: 12px;
@@ -596,14 +588,6 @@ body
   color: var(--accent);
 }
 @media (max-width: 740px) {
-  .hand-note {
-    max-width: 36ch;
-    font-size: 14px;
-    line-height: 1.45;
-    margin: 10px 0 14px;
-    text-wrap: pretty;
-    color: #fff;
-  }
   .postcard .caption p {
     font-weight: 650;
   }
@@ -620,11 +604,6 @@ body
   }
   .trip-book .trip-cover {
     min-height: 230px;
-  }
-}
-@media (max-height: 700px) {
-  .hand-note {
-    display: none;
   }
 }
 
@@ -768,5 +747,97 @@ body
   }
   .discover .finder {
     padding-block: 1px;
+  }
+}
+
+/* Secondary navigation only shows links missing from the current layout. */
+.header .nav.nav-open {
+  grid-template-columns: 1fr;
+}
+.header .nav.nav-open .mobile-favorites {
+  display: none;
+}
+.header .preferences {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 8px 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+.header .preferences label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1;
+  font-size: 14px;
+}
+.header .preferences select {
+  min-height: 44px;
+  border: 0;
+  background: var(--surface);
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+#root .header .preferences .icon-button {
+  color: var(--text);
+  background: var(--surface-2);
+}
+#root .header .preferences select option {
+  color: var(--text);
+  background: var(--surface);
+}
+@media (min-width: 1021px) {
+  .header .nav.nav-open :is(.compact-only, .secondary-country) {
+    display: none;
+  }
+}
+@media (max-width: 740px) and (min-height: 481px),
+  (max-width: 740px) and (orientation: portrait) {
+  .header .nav.nav-open .compact-only,
+  .header .header-actions {
+    display: none;
+  }
+}
+@media (max-width: 740px) and (max-height: 480px) and (orientation: landscape) {
+  .header .nav.nav-open .mobile-favorites {
+    display: flex;
+  }
+}
+.section.catalog .phone-filter-bar {
+  grid-column: 1/-1;
+  justify-content: space-between;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.section.catalog #catalog-options .filters {
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.section.catalog #catalog-options.expanded {
+  margin: 0 0 22px;
+}
+.section.catalog #catalog-options .filter {
+  min-height: 42px;
+}
+.place-hero-country a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 740px) {
+  .guide-tools .tool-links {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .guide-tools .tool-links a {
+    flex: 1 0 auto;
+  }
+  .section.catalog .phone-filter-bar {
+    margin: 0 0 14px;
   }
 }

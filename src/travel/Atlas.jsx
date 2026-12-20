@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowUpRight, Globe2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import countries from "../data/countries.json";
 import { placeMeta } from "../data/placeMeta";
 import { useGuides } from "../lib/usePlaces";
@@ -104,9 +104,6 @@ export default function Atlas() {
     .sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang));
   return (
     <main className="travel">
-      <span className="eyebrow">
-        <Globe2 size={16} /> {t("countries.eyebrow")}
-      </span>
       <h1>{emphasis(t("countries.title"))}</h1>
       <div className="catalog-tools">
         <input

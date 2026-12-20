@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Generated caches and local configuration
+.country-cache/
+.vercel/
+.vite/
+coverage/
+.env
+.env.*
+!.env.example

@@ -143,7 +143,6 @@ export default function Budget() {
   );
   return (
     <main className="travel money-page">
-      <span className="eyebrow">{t("budget.eyebrow")}</span>
       <h1>{emphasis(t("budget.title"))}</h1>
       {warning && <p>{t("trip.warning")}</p>}
       <div className="workspace">

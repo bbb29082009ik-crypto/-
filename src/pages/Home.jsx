@@ -70,6 +70,7 @@ function Home({ catalog = false }) {
     );
 
   const filterCount = [
+    category !== "All",
     region,
     limit,
     duration,
@@ -93,22 +94,6 @@ function Home({ catalog = false }) {
           />
         </div>
 
-        <div className="filters">
-          {CATEGORIES.map((item) => (
-            <button
-              key={item}
-              type="button"
-              className={category === item ? "filter active" : "filter"}
-              aria-pressed={category === item}
-              onClick={() => setCategory(item)}
-            >
-              {item === "All"
-                ? t("dest.allCategories")
-                : t(`place.category${item}`)}
-            </button>
-          ))}
-        </div>
-
         <div className="phone-filter-bar">
           <span aria-live="polite">
             {t("dest.results", { count: filteredDestinations.length })}
@@ -127,6 +112,22 @@ function Home({ catalog = false }) {
           id="catalog-options"
           className={"catalog-tools" + (expanded ? " expanded" : "")}
         >
+          <div className="filters">
+            {CATEGORIES.map((item) => (
+              <button
+                key={item}
+                type="button"
+                className={category === item ? "filter active" : "filter"}
+                aria-pressed={category === item}
+                onClick={() => setCategory(item)}
+              >
+                {item === "All"
+                  ? t("dest.allCategories")
+                  : t(`place.category${item}`)}
+              </button>
+            ))}
+          </div>
+
           <select
             aria-label={t("dest.allContinents")}
             value={region}
@@ -192,9 +193,6 @@ function Home({ catalog = false }) {
           >
             {t("dest.reset")}
           </button>
-          <strong>
-            {t("dest.results", { count: filteredDestinations.length })}
-          </strong>
         </div>
         {query.length >= 2 && (
           <Suspense fallback={null}>

@@ -141,17 +141,9 @@
 .destination-info {
   gap: 8px;
 }
-.destination-info .card-arrow {
-  justify-content: center;
-  flex: none;
-  color: var(--accent);
-}
-.destination-info span:not(.card-arrow) {
+.destination-info span {
   font-size: 13px;
   color: var(--text-muted);
-}
-.destination-card:hover .card-arrow {
-  color: var(--surface);
 }
 .destination-card > .favorite-button {
   top: 22px;
