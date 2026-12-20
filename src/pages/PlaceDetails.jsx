@@ -1,3 +1,4 @@
+import RouteBuilder from "../travel/RouteBuilder";
 import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
@@ -30,16 +31,16 @@ function PlaceDetails() {
   const { showToast } = useToast();
 
   const { places } = usePlaces();
-  const place = places.find(item => String(item.id) === id);
+  const place = places.find((item) => String(item.id) === id);
 
   const localizedPlace = useMemo(
     () => getLocalizedPlace(place, i18n.language),
-    [place, i18n.language]
+    [place, i18n.language],
   );
 
   const priceEstimate = useMemo(
     () => (place ? getPriceEstimate(place.id) : null),
-    [place]
+    [place],
   );
 
   const favorite = place ? isFavorite(place.id) : false;
@@ -47,7 +48,10 @@ function PlaceDetails() {
   const handleFavorite = () => {
     if (!place) return;
     const added = toggleFavorite(place.id);
-    showToast(added ? t("fav.added") : t("fav.removed"), added ? "success" : "info");
+    showToast(
+      added ? t("fav.added") : t("fav.removed"),
+      added ? "success" : "info",
+    );
   };
 
   if (!localizedPlace) {
@@ -76,13 +80,19 @@ function PlaceDetails() {
   }
 
   const placeData = localizedPlace;
-  const image = placeData.image?.trim();
+  const image = [12, 19, 2, 3].includes(place.id)
+    ? "/post" + id + ".webp"
+    : placeData.image?.trim();
   const description = placeData.description?.trim();
-  const attractions = Array.isArray(placeData.attractions) ? placeData.attractions.filter(Boolean) : [];
+  const attractions = Array.isArray(placeData.attractions)
+    ? placeData.attractions.filter(Boolean)
+    : [];
   const bestTime = placeData.best_time?.trim();
   const recommendedDuration = placeData.recommended_duration?.trim();
   const cuisine = placeData.cuisine?.trim();
-  const tips = Array.isArray(placeData.tips) ? placeData.tips.filter(Boolean) : [];
+  const tips = Array.isArray(placeData.tips)
+    ? placeData.tips.filter(Boolean)
+    : [];
 
   return (
     <main className="place-page">
@@ -96,6 +106,9 @@ function PlaceDetails() {
           <motion.img
             className="place-hero-image"
             src={image}
+            onError={(e) => {
+              e.currentTarget.hidden = true;
+            }}
             alt={placeData.name}
             initial={{ scale: 1.08 }}
             animate={{ scale: 1 }}
@@ -143,10 +156,18 @@ function PlaceDetails() {
       <div className="guide-tools">
         {placeMeta[id] && <Weather key={id} coords={placeMeta[id].coords} />}
         <div className="tool-links">
-          {placeMeta[id] && <Link to={"/countries/" + placeMeta[id].code}>{placeData.country}</Link>}
+          {placeMeta[id] && (
+            <Link to={"/countries/" + placeMeta[id].code}>
+              {placeData.country}
+            </Link>
+          )}
           <Link to={"/map?place=" + id}>{t("nav.map")}</Link>
           <Link to={"/budget?place=" + id}>{t("nav.budget")}</Link>
-          <Link to={"/planner?place=" + id}>{t("common.addToPlan")}</Link>
+          {attractions.length ? (
+            <a href="#itinerary">{t("common.addToPlan")} ↓</a>
+          ) : (
+            <Link to={"/planner?place=" + id}>{t("common.addToPlan")}</Link>
+          )}
         </div>
       </div>
 
@@ -164,12 +185,15 @@ function PlaceDetails() {
           {description ? (
             <p className="place-description">{description}</p>
           ) : (
-            <p className="place-description place-description-muted">{t("place.noDescription")}</p>
+            <p className="place-description place-description-muted">
+              {t("place.noDescription")}
+            </p>
           )}
         </motion.div>
 
         <motion.div
           className="place-attractions-block"
+          id="itinerary"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -179,23 +203,11 @@ function PlaceDetails() {
           <h2>{emphasis(t("place.attractionsTitle"))}</h2>
 
           {attractions.length > 0 ? (
-            <ul className="place-attractions">
-              {attractions.map((item, index) => (
-                <motion.li
-                  key={item}
-                  className="place-attraction"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.45, delay: index * 0.08 }}
-                >
-                  <span className="place-attraction-number">{String(index + 1).padStart(2, "0")}</span>
-                  <span>{item}</span>
-                </motion.li>
-              ))}
-            </ul>
+            <RouteBuilder key={id} place={placeData} stops={attractions} />
           ) : (
-            <p className="place-description place-description-muted">{t("place.noAttractions")}</p>
+            <p className="place-description place-description-muted">
+              {t("place.noAttractions")}
+            </p>
           )}
         </motion.div>
       </section>
@@ -286,7 +298,11 @@ function PlaceDetails() {
                 initial={reduceMotion ? false : { opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: index * 0.08, ease: "easeOut" }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.08,
+                  ease: "easeOut",
+                }}
               >
                 <span className="place-tip-number" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
@@ -314,9 +330,21 @@ function PlaceDetails() {
 
           <div className="price-grid">
             {[
-              { key: "economy", label: t("place.economy"), text: t("place.economyText") },
-              { key: "comfort", label: t("place.comfort"), text: t("place.comfortText") },
-              { key: "luxury", label: t("place.luxury"), text: t("place.luxuryText") },
+              {
+                key: "economy",
+                label: t("place.economy"),
+                text: t("place.economyText"),
+              },
+              {
+                key: "comfort",
+                label: t("place.comfort"),
+                text: t("place.comfortText"),
+              },
+              {
+                key: "luxury",
+                label: t("place.luxury"),
+                text: t("place.luxuryText"),
+              },
             ].map((tier) => (
               <article key={tier.key} className="price-card">
                 <div className="price-card-head">
@@ -336,7 +364,9 @@ function PlaceDetails() {
           </div>
 
           <p className="price-note">
-            {t("common.estimatedNote")} {t("common.source")}: {priceEstimate.source}. {t("common.updated")}: {priceEstimate.updated}.
+            {t("common.estimatedNote")} {t("common.source")}:{" "}
+            {priceEstimate.source}. {t("common.updated")}:{" "}
+            {priceEstimate.updated}.
           </p>
         </motion.section>
       )}

@@ -16,7 +16,7 @@ function NotFound() {
           <p>{t("notFound.text")}</p>
           <div className="place-state-actions">
             <Link to="/" className="place-button">{t("notFound.home")}</Link>
-            <Link to="/#destinations" className="place-back place-back-inline">{t("notFound.explore")}</Link>
+            <Link to="/destinations" className="place-back place-back-inline">{t("notFound.explore")}</Link>
           </div>
         </div>
       </section>

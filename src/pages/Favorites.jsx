@@ -1,3 +1,4 @@
+import Journal from "../travel/Journal";
 import { useMemo } from "react";
 import { motion } from "motion/react";
 import { Heart } from "lucide-react";
@@ -15,19 +16,20 @@ function Favorites() {
   const { places } = usePlaces();
 
   const favoritePlaces = useMemo(() => {
-    const localized = places.map((place) => getLocalizedPlace(place, i18n.language));
+    const localized = places.map((place) =>
+      getLocalizedPlace(place, i18n.language),
+    );
     return localized.filter((place) => ids.includes(place.id));
   }, [places, ids, i18n.language]);
 
   return (
     <main className="favorites-page">
       <section className="section">
+        <Journal places={places} />
         <div className="section-heading">
           <div>
-            <span className="eyebrow">{t("fav.eyebrow")}</span>
             <h2>{emphasis(t("fav.title"))}</h2>
           </div>
-          <p>{t("fav.subtitle")}</p>
         </div>
 
         {favoritePlaces.length === 0 && (

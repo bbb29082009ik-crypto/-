@@ -39,9 +39,21 @@ function PlaceCard({ place, index }) {
       >
         <div className="destination-image">
           <MountainSnow aria-hidden="true" className="photo-icon" size={32} />
-          <img key={place.image} src={place.image?.trim()} alt={place.name}
-            loading={index < 2 ? "eager" : "lazy"} decoding="async"
-            onError={event => {event.currentTarget.hidden = true;}} />
+          <img
+            key={place.image}
+            src={
+              [1, 2, 3, 12, 19].includes(place.id)
+                ? "/place" + place.id + ".webp"
+                : place.image?.trim()
+            }
+            alt={place.name}
+            loading={index < 2 ? "eager" : "lazy"}
+            decoding="async"
+            onLoad={(e) => e.currentTarget.classList.add("photo-ready")}
+            onError={(event) => {
+              event.currentTarget.hidden = true;
+            }}
+          />
           <span className="place-category">
             {t(`place.category${place.category}`, place.category)}
           </span>

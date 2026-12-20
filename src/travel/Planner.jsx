@@ -1,3 +1,4 @@
+import { placeMeta } from "../data/placeMeta";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -98,8 +99,21 @@ export default function Planner() {
   const incoming = options.find((o) => o.key === params.toString());
   const [target, choose] = useState(incoming?.key || options[0]?.key);
   const [trips, save, warning] = useSaved("voya-trips-v1", []);
-  const [id, select] = useState(trips[0]?.id);
+  const [id, select] = useState(
+    trips.find((x) => x.id === params.get("trip"))?.id ?? trips[0]?.id,
+  );
   const trip = trips.find((item) => item.id === id);
+  const prices =
+    trip?.days.map(
+      (day) => placeMeta[day.target.split("=")[1]]?.prices.economy,
+    ) ?? [];
+  const estimate =
+    prices.length && prices.every(Number.isFinite)
+      ? prices.reduce((a, b) => a + b, 0)
+      : null;
+  const single = trip?.days.every((day) => day.target === trip.days[0].target);
+  const cover = guides.find((p) => "place=" + p.id === trip?.days[0].target);
+  const [creating, setCreating] = useState(!trip || !!incoming);
   function create(e) {
     e.preventDefault();
     const title =
@@ -116,6 +130,8 @@ export default function Planner() {
     };
     save([next, ...trips]);
     select(next.id);
+    setCreating(false);
+    choose(next.days[0].target);
     e.currentTarget.elements.namedItem("title").value = "";
   }
   function change(patch) {
@@ -132,37 +148,98 @@ export default function Planner() {
     </option>
   ));
   return (
-    <main className="travel">
+    <main className="travel trip-book">
       <span className="eyebrow">{t("planner.eyebrow")}</span>
       <h1>{emphasis(t("planner.title"))}</h1>
       <p>{warning ? t("trip.warning") : t("planner.subtitle")}</p>
-      <form className="panel bar" onSubmit={create}>
-        <label>
+      {trip && (
+        <button
+          className="new-toggle"
+          aria-expanded={creating}
+          onClick={() => setCreating(!creating)}
+        >
+          {creating ? "− " : "+ "}
           {t("planner.newTrip")}
-          <input name="title" placeholder={t("planner.tripTitlePlaceholder")} />
-        </label>
-        <label>
-          {t("nav.destinations")}
-          <select value={target} onChange={(e) => choose(e.target.value)}>
-            {choices}
-          </select>
-        </label>
-        <button className="chosen">{t("planner.create")}</button>
-      </form>
+        </button>
+      )}
+      {(creating || !trip) && (
+        <form className="panel bar" onSubmit={create}>
+          <label>
+            {t("planner.newTrip")}
+            <input
+              name="title"
+              placeholder={t("planner.tripTitlePlaceholder")}
+            />
+          </label>
+          <label>
+            {t("nav.destinations")}
+            <select value={target} onChange={(e) => choose(e.target.value)}>
+              {choices}
+            </select>
+          </label>
+          <button className="chosen">{t("planner.create")}</button>
+        </form>
+      )}
       {!trip ? (
         <p>{t("planner.noTripsText")}</p>
       ) : (
         <>
-          <div className="tool-links">
-            {trips.map((item) => (
-              <button
-                key={item.id}
-                className={item.id === id ? "chosen" : ""}
-                onClick={() => select(item.id)}
-              >
-                {item.title || t("planner.newTrip")}
-              </button>
-            ))}
+          {trips.length > 1 && (
+            <div className="tool-links">
+              {trips.map((item) => (
+                <button
+                  key={item.id}
+                  className={item.id === id ? "chosen" : ""}
+                  onClick={() => {
+                    select(item.id);
+                    choose(item.days[0].target);
+                    setCreating(false);
+                  }}
+                >
+                  {item.title || t("planner.newTrip")}
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="trip-cover">
+            {cover && (
+              <img
+                src={cover.image}
+                alt=""
+                onError={(e) => {
+                  e.currentTarget.hidden = true;
+                }}
+              />
+            )}
+            <div>
+              <small>
+                {trip.start && trip.start + " · "}
+                {t("planner.days")} · {trip.days.length}
+              </small>
+              <h2>{trip.title || t("planner.newTrip")}</h2>
+            </div>
+            <div>
+              {estimate !== null && (
+                <>
+                  <small>{t("route.cost")}</small>
+                  <strong>≈ ${estimate}</strong>
+                </>
+              )}
+              {single && (
+                <Link
+                  to={
+                    "/budget?" +
+                    trip.days[0].target +
+                    "&days=" +
+                    trip.days.length +
+                    "&trip=" +
+                    trip.id
+                  }
+                >
+                  {t("nav.budget")} ↗
+                </Link>
+              )}
+            </div>
           </div>
           <div className="workspace">
             <section className="panel">
@@ -194,7 +271,10 @@ export default function Planner() {
                     <div className="bar">
                       <b>
                         {t("planner.day", { number: i + 1 })}{" "}
-                        {date && "· " + date.toLocaleDateString(lang)}
+                        {date && "· " + date.toLocaleDateString(lang)}{" "}
+                        {prices[i] && (
+                          <span className="day-rate"> · ≈ ${prices[i]}</span>
+                        )}
                       </b>
                       {trip.days.length > 1 && (
                         <button
@@ -241,11 +321,16 @@ export default function Planner() {
               <button
                 className="chosen"
                 onClick={() =>
-                  change({ days: [...trip.days, { target, note: "" }] })
+                  change({
+                    days: [
+                      ...trip.days,
+                      { target: trip.days.at(-1).target, note: "" },
+                    ],
+                  })
                 }
               >
                 {t("planner.addDay")} ·{" "}
-                {options.find((o) => o.key === target)?.name}
+                {options.find((o) => o.key === trip.days.at(-1).target)?.name}
               </button>
               <button
                 onClick={() => {

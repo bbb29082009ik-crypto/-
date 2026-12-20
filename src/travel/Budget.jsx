@@ -78,9 +78,20 @@ export default function Budget() {
     countries.some((c) => c.code === candidate)
       ? candidate
       : "1";
+  const requestedDays = Number(params.get("days"));
+  const linked =
+    Number.isInteger(requestedDays) &&
+    requestedDays > 0 &&
+    requestedDays <= 10000;
+  const trip = params.get("trip");
   const [form, save, warning] = useSaved(
-    "voya-budget-" + target,
-    defaults(target, "economy"),
+    "voya-budget-" +
+      target +
+      (linked ? "-" + (trip || "guide") + "-" + requestedDays : ""),
+    {
+      ...defaults(target, "economy"),
+      ...(linked ? { days: requestedDays } : {}),
+    },
   );
   const { key, tier } = form;
   const { rates, date, stale, error } = useRates();
@@ -117,6 +128,7 @@ export default function Budget() {
         step={min ? 1 : "0.01"}
         min={min}
         value={form[field]}
+        readOnly={linked && !!trip && field === "days"}
         placeholder={min ? "1" : "0"}
         onChange={(e) =>
           update(
@@ -130,7 +142,7 @@ export default function Budget() {
     </label>
   );
   return (
-    <main className="travel">
+    <main className="travel money-page">
       <span className="eyebrow">{t("budget.eyebrow")}</span>
       <h1>{emphasis(t("budget.title"))}</h1>
       {warning && <p>{t("trip.warning")}</p>}
@@ -144,6 +156,7 @@ export default function Budget() {
             {t("nav.destinations")}
             <select
               value={key}
+              disabled={linked && !!trip}
               onChange={(e) =>
                 save({
                   ...form,
@@ -224,7 +237,12 @@ export default function Budget() {
           <Link
             className="place-button"
             to={
-              "/planner?" + (placeMeta[key] ? "place" : "country") + "=" + key
+              trip
+                ? "/planner?trip=" + encodeURIComponent(trip)
+                : "/planner?" +
+                  (placeMeta[key] ? "place" : "country") +
+                  "=" +
+                  key
             }
           >
             {t("nav.planner")} ↗

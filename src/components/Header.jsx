@@ -128,6 +128,7 @@ function Header() {
           <Link
             to="/favorites"
             className="header-button"
+            title={t("journal.title")}
             aria-label={t("nav.favorites")}
             onClick={closeMenu}
           >

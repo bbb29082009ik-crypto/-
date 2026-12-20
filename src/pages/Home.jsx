@@ -99,6 +99,7 @@ function Home({ catalog = false }) {
               key={item}
               type="button"
               className={category === item ? "filter active" : "filter"}
+              aria-pressed={category === item}
               onClick={() => setCategory(item)}
             >
               {item === "All"

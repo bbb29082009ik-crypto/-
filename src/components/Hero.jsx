@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useFavorites } from "../context/FavoritesContext";
 import { getPriceEstimate } from "../lib/pricing";
+import { placeMeta } from "../data/placeMeta";
 import Globe from "./Globe";
 
 const phone = window.matchMedia("(max-width:740px)");
@@ -34,11 +35,21 @@ function Postcards({ places, small }) {
   const current = cards.indexOf(place);
   const step = (delta) =>
     setIndex((current + delta + cards.length) % cards.length);
+  const next = cards[(current + 1) % cards.length];
+  const [lat, lon] = placeMeta[place.id].coords;
   const price = getPriceEstimate(place.id);
   const liked = isFavorite(place.id);
   return (
     <article
       className="postcard"
+      tabIndex={0}
+      aria-label={t("nav.destinations")}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          step(event.key === "ArrowRight" ? 1 : -1);
+        }
+      }}
       onTouchStart={(e) => {
         start.current = e.touches[0];
       }}
@@ -69,11 +80,19 @@ function Postcards({ places, small }) {
       >
         <Heart size={22} fill={liked ? "currentColor" : "none"} />
       </button>
-      <div className="caption" aria-live="polite">
+      <div className="caption" key={"copy" + place.id} aria-live="polite">
         <span>
           {place.country === place.name ? t("area.Europe") : place.country}
+          {!small && (
+            <small>
+              {Math.abs(lat).toFixed(2)}° {lat > 0 ? "N" : "S"} ·{" "}
+              {Math.abs(lon).toFixed(2)}° {lon > 0 ? "E" : "W"}
+            </small>
+          )}
         </span>
         <h1 style={{ "--letters": place.name.length }}>{place.name}</h1>
+        {!small && <div className="field-note">{t("escape." + place.id)}</div>}
+        {small && <div className="hand-note">{t("escape." + place.id)}</div>}
         {price && (
           <p>
             ≈ ${price.economy} {t("common.perDay")}
@@ -85,6 +104,15 @@ function Postcards({ places, small }) {
       </div>
       {!small ? (
         <div className="advance">
+          <button
+            className="next-shot"
+            onClick={() => step(1)}
+            aria-label={next.name}
+          >
+            <img src={"/place" + next.id + ".webp"} alt="" />
+            <b>{next.name}</b>
+            <ArrowUpRight size={17} />
+          </button>
           <button aria-label={t("escape.prev")} onClick={() => step(-1)}>
             <ArrowLeft />
           </button>
