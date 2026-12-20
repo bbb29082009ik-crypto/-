@@ -122,7 +122,7 @@ body
 .travel .atlas-grid img {
   border-radius: 3px;
 }
-#root > main:not(.orbit-home) {
+#root > main:not(.landing) {
   animation: enter-page 0.34s ease-out;
 }
 @keyframes enter-page {
@@ -151,71 +151,8 @@ body
 .caption h1 {
   margin-top: 12px;
 }
-.caption span small {
-  margin-left: 18px;
-  padding-left: 18px;
-  opacity: 0.83;
-  letter-spacing: 0.08em;
-  font:
-    500 12px/1.5 Manrope,
-    sans-serif;
-  font-variant-numeric: tabular-nums;
-  border-left: 1px solid #ffffff70;
-}
-.field-note {
-  font-size: clamp(15px, 1.15vw, 19px);
-  line-height: 1.55;
-  max-width: min(49ch, 52vw);
-  margin-bottom: 32px;
-  text-wrap: pretty;
-}
-.postcard .save-view,
-.advance button,
-.world-toggle,
-.quick-find .finder {
-  transition:
-    background 0.2s,
-    transform 0.25s,
-    border-color 0.2s;
-}
 .advance button:hover {
   transform: translateY(-3px);
-}
-.advance .next-shot {
-  position: absolute;
-  bottom: 74px;
-  right: 0;
-  width: 100%;
-  height: 122px;
-  border-radius: 9px;
-  overflow: hidden;
-  isolation: isolate;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  padding: 14px;
-  text-align: left;
-}
-.next-shot b {
-  font: 400 21px/1 var(--display);
-}
-.next-shot img,
-.next-shot:after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-  transition: transform 0.55s;
-}
-.next-shot:after {
-  content: "";
-  background: linear-gradient(transparent 18%, #000b);
-  z-index: -1;
-}
-.next-shot:hover img {
-  transform: scale(1.07);
 }
 .header .primary-nav a {
   position: relative;
@@ -271,17 +208,12 @@ body
     --accent: var(--text);
   }
   .postcard {
-    height: max(645px, 100svh);
+    height: clamp(460px, 81svh, 1100px);
   }
   .postcard:after {
     background:
       linear-gradient(#08100da8, transparent 34%, transparent 47%, #050c0abf),
       linear-gradient(60deg, #040b09bc, transparent 63%);
-  }
-  .orbit-home .postcard .save-view,
-  .orbit-home:has(.postcard) .world-toggle,
-  .quick-find {
-    top: calc(var(--bar-height) + 12px);
   }
   .postcard .caption {
     left: 5%;
@@ -290,7 +222,7 @@ body
     text-shadow: 0 2px 16px #0002;
   }
   .postcard .caption h1 {
-    font-size: min(10vw, 16vh, calc(113vw / var(--letters)));
+    font-size: min(8.1vw, 13vh, calc(105vw / var(--letters)));
     margin: 14px 0 16px;
   }
   .postcard .caption a {
@@ -299,27 +231,6 @@ body
   }
   .advance {
     bottom: 8%;
-  }
-  .quick-find .finder {
-    border-radius: 30px;
-    background: #070d0b55;
-    backdrop-filter: blur(18px);
-  }
-  .quick-find .finder:focus-within {
-    background: #0b120fcc;
-    border-color: var(--paper);
-  }
-  .world-toggle {
-    border-radius: 30px;
-  }
-  .orbit-home:has(.postcard) .world-toggle {
-    border: none;
-    background: transparent;
-    backdrop-filter: none;
-    padding: 0;
-  }
-  .orbit-home:has(.postcard) .world-toggle:hover {
-    color: var(--paper);
   }
   .section.catalog .section-heading h1 {
     font-size: clamp(40px, 4.4vw, 72px);
@@ -375,11 +286,8 @@ body
   }
 }
 @media (min-width: 741px) and (max-width: 960px) {
-  .advance .next-shot {
-    display: none;
-  }
   .postcard .caption h1 {
-    font-size: 9.7vw;
+    font-size: 8.5vw;
   }
   .catalog .destination-card:nth-child(n) {
     grid-column: span 6;
@@ -717,5 +625,148 @@ body
 @media (max-height: 700px) {
   .hand-note {
     display: none;
+  }
+}
+
+.landing .orbit-home:focus {
+  outline: none;
+}
+.landing .advance {
+  gap: 10px;
+}
+.landing .advance button {
+  background: transparent;
+  border-color: #ffffff80;
+}
+.landing .advance button:hover {
+  background: #ffffff25;
+}
+.landing .caption h1 {
+  margin-bottom: 24px;
+}
+.discover {
+  width: 90%;
+  margin: auto;
+  padding: clamp(32px, 5svh, 70px) 0 64px;
+}
+.discover-top,
+.discover-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+.discover-top {
+  margin-bottom: 30px;
+}
+.discover-top h2 {
+  font: 400 clamp(34px, 3.7vw, 72px)/1.1 var(--display);
+  letter-spacing: -0.04em;
+}
+.discover .finder {
+  width: min(42%, 440px);
+  padding: 4px 4px 4px 19px;
+  z-index: 4;
+}
+.discover .finder input {
+  font-size: 16px;
+}
+.discover .finder button {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  color: var(--text);
+}
+.discover .destination-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.discover-links {
+  margin-top: 20px;
+}
+.discover-links :is(button, a) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--text);
+  background: transparent;
+  font-weight: 600;
+}
+.discover-links :is(button, a):hover {
+  color: var(--accent);
+}
+@media (max-width: 740px) {
+  .discover {
+    padding: 20px 0 35px;
+  }
+  .discover-top {
+    align-items: stretch;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+  .discover .finder {
+    width: 100%;
+  }
+  .discover .destination-grid {
+    grid-template-columns: 1fr;
+  }
+  .discover .destination-grid .destination-info h3 {
+    font-size: 30px;
+  }
+  .discover .destination-grid .destination-card .destination-info {
+    padding: 21px;
+  }
+  .discover .destination-card .destination-card-link {
+    min-height: 255px;
+  }
+  .landing .caption h1 {
+    margin: 8px 0 14px;
+  }
+  .landing .caption a {
+    margin: 0;
+  }
+}
+
+.landing-end {
+  margin: 0 5%;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 14px;
+}
+.landing-end span {
+  margin-right: auto;
+}
+.landing-end a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+}
+.landing-end a:last-child {
+  width: 44px;
+  font-size: 24px;
+}
+.landing-end a:hover {
+  color: var(--accent);
+}
+.landing .discover .destination-card-link:focus-visible {
+  outline-offset: -4px;
+}
+.landing .discover .finder:focus-within {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+@media (max-width: 740px) {
+  .landing-end {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .discover-top {
+    gap: 12px;
+  }
+  .discover .finder {
+    padding-block: 1px;
   }
 }

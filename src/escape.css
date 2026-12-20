@@ -93,9 +93,6 @@
 .header .nav.nav-open a:hover {
   background: var(--surface-2);
 }
-#root:has(.orbit-home) .footer {
-  display: none;
-}
 #root:has(.orbit-home) .header {
   background: var(--bg);
   border: 0;
@@ -309,7 +306,7 @@
   .postcard {
     height: max(
       380px,
-      calc(100dvh - var(--bar-height) - var(--tabs-height) - 5px)
+      calc(100svh - var(--bar-height) - var(--tabs-height) - 144px)
     );
     overflow: hidden;
     position: relative;
@@ -699,38 +696,6 @@
 .world-toggle:hover {
   background: #181813;
   color: #fff;
-}
-.quick-find {
-  position: absolute;
-  top: 5%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(40vw, 420px);
-  z-index: 3;
-}
-.quick-find .finder {
-  width: 100%;
-  padding: 0 0 0 18px;
-  height: 46px;
-  border-radius: 5px;
-  background: #10141685;
-  color: white;
-  border-color: #ffffff60;
-  gap: 12px;
-}
-.quick-find input,
-.quick-find input::placeholder {
-  color: white;
-  font-size: 15px;
-}
-.quick-find button {
-  width: 46px;
-  height: 44px;
-  color: white;
-  background: transparent;
-}
-.quick-find .suggestions {
-  border-radius: 6px;
 }
 .advance,
 .advance span {

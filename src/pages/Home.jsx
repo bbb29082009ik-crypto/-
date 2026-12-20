@@ -30,7 +30,7 @@ function Home({ catalog = false }) {
 
   if (!catalog)
     return (
-      <main className="orbit-home">
+      <main className="landing" id="top">
         <Hero places={localizedPlaces} />
       </main>
     );
