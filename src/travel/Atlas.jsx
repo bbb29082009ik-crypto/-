@@ -33,7 +33,7 @@ function Country({ country }) {
   return (
     <main className="travel">
       <Link to="/countries">← {t("country.back")}</Link>
-      <h1>
+      <h1 data-guide={country.name[lang]}>
         <img width="68" src={country.flagSmall} alt="" /> {country.name[lang]}
       </h1>
       <div className="tool-links">

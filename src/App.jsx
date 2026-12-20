@@ -6,6 +6,7 @@ import {
   useNavigationType,
 } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { metadata } from "./lib/metadata";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -23,30 +24,35 @@ const positions = new Map();
 if ("scrollRestoration" in window.history)
   window.history.scrollRestoration = "manual";
 
+function PageHead() {
+  const { pathname } = useLocation();
+  const { t, i18n } = useTranslation();
+  useLayoutEffect(() => {
+    const path = pathname.replace(/\/$/, "") || "/";
+    const section = path.slice(1);
+    const fallback = ["planner", "favorites"].includes(section) ? t("nav." + section) : "404";
+    const name = document.querySelector("main h1[data-guide]")?.dataset.guide;
+    const page = metadata(path, i18n.language, name, fallback);
+    document.title = page.title;
+    for (const key of ["description", "robots"]) {
+      const tag = document.querySelector('meta[name="'+key+'"]') || document.createElement("meta");
+      tag.name = key;
+      tag.content = page[key];
+      if (!tag.isConnected) document.head.append(tag);
+    }
+    const link = document.querySelector('link[rel="canonical"]') || document.createElement("link");
+    if (page.canonical) {
+      link.rel = "canonical";
+      link.href = page.canonical;
+      if (!link.isConnected) document.head.append(link);
+    } else link.remove();
+  }, [pathname, t, i18n.language]);
+  return null;
+}
+
 function ScrollManager() {
   const action = useNavigationType();
-  const { t } = useTranslation();
   const { key, pathname, hash } = useLocation();
-
-  useLayoutEffect(() => {
-    const section = pathname.split("/")[1];
-    const labels = {
-      places: "destinations",
-      destinations: "destinations",
-      countries: "countries",
-      favorites: "favorites",
-      planner: "planner",
-      budget: "budget",
-      map: "map",
-      about: "about",
-    };
-    const label = section
-      ? labels[section]
-        ? t("nav." + labels[section])
-        : "404"
-      : t("cover.title");
-    document.title = label + " · Voya";
-  }, [pathname, t]);
 
   useLayoutEffect(() => {
     if (hash) {
@@ -106,6 +112,7 @@ function App() {
           <Route path="/404" element={<NotFound />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <PageHead />
       </Suspense>
       <Footer />
     </>

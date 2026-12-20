@@ -151,7 +151,7 @@ function PlaceDetails() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.28 }}
         >
-          <h1>{placeData.name}</h1>
+          <h1 data-guide={placeData.name}>{placeData.name}</h1>
 
           <span className="place-hero-country">
             <MapPin size={16} />

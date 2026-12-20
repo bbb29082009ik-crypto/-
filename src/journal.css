@@ -969,3 +969,57 @@ button.place-back {
 @media (max-width:740px) and (max-height:640px) {
   .landing .postcard .caption p { display:none; }
 }
+
+/* The action colour echoes the photograph, with dark ink on every slide. */
+.postcard[data-place="2"] { --mint: #ffc4aa; }
+.postcard[data-place="3"] { --mint: #d6d5ff; }
+.postcard[data-place="19"] { --mint: #bbe8fa; }
+.postcard[data-place="1"] { --mint: #cae8ae; }
+.guide-actions { display:flex; align-items:center; gap:clamp(14px,1.6vw,28px); flex-wrap:wrap; }
+.landing .postcard .caption .guide-actions a { margin:0; width:auto; min-height:46px; }
+.landing .postcard .caption .guide-actions .guide-rate {
+  background:transparent;
+  color:inherit;
+  padding:0;
+  font:600 15px/1.3 Manrope,Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
+  text-decoration:underline;
+  text-decoration-color:color-mix(in srgb,currentColor 46%,transparent);
+  text-underline-offset:5px;
+  white-space:nowrap;
+}
+.finder .suggestions a { gap:10px; align-items:center; }
+.finder .suggestions a span { flex:1; }
+.finder .suggestions img { border-radius:8px; object-fit:cover; }
+.finder .suggestions a:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
+@media (prefers-reduced-motion:no-preference) {
+  .postcard .cover-frame img { transition:opacity 260ms ease-out, translate 260ms ease-out; }
+  .postcard .cover-frame .next-shot:not(.ready) { opacity:0; }
+  .postcard .cover-frame .last-shot { animation:none; }
+  .postcard .caption h1, .postcard .caption p { animation:guide-enter 250ms cubic-bezier(.2,.75,.3,1) both; }
+  @keyframes guide-enter { from {opacity:0; transform:translateY(6px)} }
+  .destination-card .favorite-button[aria-pressed="true"] svg { animation:save-place 260ms ease-out; }
+  @keyframes save-place { 45% { transform:scale(1.22) rotate(-7deg); } }
+  .landing .advance button, .guide-actions a { transition:background-color 180ms ease-out,transform 160ms ease-out; }
+  .landing .advance button:active { transform:scale(.94); }
+}
+@media (min-width:741px) and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .postcard .cover-frame img { translate:var(--pan,0%) 0; scale:1.02; }
+}
+@media (max-width:960px) {
+  .guide-actions { gap:12px; }
+  .landing .postcard .caption .guide-actions a:first-child { padding-inline:16px; font-size:14px; gap:8px; }
+  .landing .postcard .caption .guide-actions .guide-rate { font-size:13px; }
+}
+@media (max-width:740px) {
+  .guide-actions { display:grid; grid-template-columns:1fr auto; }
+  .landing .postcard .caption .guide-actions a:first-child { padding-inline:8px; }
+  .landing .postcard .caption .guide-actions .guide-rate { color:white; }
+}
+@media (max-width:740px) and (orientation:landscape) and (max-height:480px) {
+  .landing .orbit-home .postcard { height:max(225px,calc(100svh - var(--bar-height) - 14px)); min-height:0; }
+  .landing .postcard .caption { bottom:46px; inset-inline:5%; }
+  .landing .postcard .caption h1 { font-size:clamp(26px,6vw,40px); margin:7px 0 12px; }
+  .postcard .guide-actions { max-width:320px; }
+  .landing .postcard:after { background:linear-gradient(90deg,#041511dd,transparent),linear-gradient(0deg,#041511b3,transparent 55%); }
+}

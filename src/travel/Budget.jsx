@@ -89,7 +89,7 @@ export default function Budget() {
   const [form, save, warning] = useSaved(
     linked
       ? tripBudgetKey(target, trip || "guide", requestedDays)
-      : "voya-budget-" + target,
+      : "voya-budget-" + target + (state?.fromCover ? "-cover" : ""),
     {
       ...defaults(target, "economy"),
       ...(linked ? { days: requestedDays } : {}),
@@ -150,7 +150,7 @@ export default function Budget() {
             {t("nav.destinations")}
             <select
               value={key}
-              disabled={linked && !!trip}
+              disabled={(linked && !!trip) || !!state?.fromCover}
               onChange={(e) =>
                 save({
                   ...form,

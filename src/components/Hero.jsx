@@ -9,6 +9,7 @@ import {
   Search,
   ArrowUpRight,
 } from "lucide-react";
+import { getPriceEstimate } from "../lib/pricing";
 import PlaceCard from "./PlaceCard";
 
 import { matchesPlace, normalizeQuery } from "../lib/placeLocalization";
@@ -25,6 +26,8 @@ function Postcards({ places, small }) {
 
   const [index, setIndex] = useState(0);
   const start = useRef(null);
+  const decoded = useRef(null);
+  const [previous, setPrevious] = useState(null);
   const cards = (small ? [19, 1, 2, 3, 12] : [12, 2, 19, 3])
     .map((id) => places.find((p) => p.id === id))
     .filter(Boolean);
@@ -32,11 +35,18 @@ function Postcards({ places, small }) {
     return <Link to="/destinations">{t("nav.destinations")}</Link>;
   const place = cards[index % cards.length];
   const current = cards.indexOf(place);
-  const step = (delta) =>
-    setIndex((current + delta + cards.length) % cards.length);
+  const price = getPriceEstimate(place.id)?.economy;
+  const photo = (small ? "/place" : "/post") + place.id + ".webp";
+  function selectCard(next) {
+    if (next === current) return;
+    setPrevious(decoded.current);
+    setIndex(next);
+  }
+  const step = (delta) => selectCard((current + delta + cards.length) % cards.length);
   return (
     <article
       className="postcard"
+      data-place={place.id}
       tabIndex={0}
       aria-label={t("nav.destinations")}
       onKeyDown={(event) => {
@@ -59,11 +69,22 @@ function Postcards({ places, small }) {
         start.current = null;
       }}
     >
-      <div className="cover-frame">
+      <div className="cover-frame" onPointerMove={(event) => {
+        if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const frame = event.currentTarget;
+        const box = frame.getBoundingClientRect();
+        frame.style.setProperty("--pan", (0.5-(event.clientX-box.left)/box.width)*1.6 + "%");
+      }} onPointerLeave={event => event.currentTarget.style.removeProperty("--pan")}>
+        {previous && previous !== photo && <img className="last-shot" src={previous} alt="" />}
         <img
-          key={place.id}
+          key={photo}
           alt=""
-          src={(small ? "/place" : "/post") + place.id + ".webp"}
+          className={previous ? "next-shot" : ""}
+          onLoad={event => {
+            decoded.current = photo;
+            event.currentTarget.classList.add("ready");
+          }}
+          src={photo}
           fetchPriority="high"
         />
       </div>
@@ -73,9 +94,15 @@ function Postcards({ places, small }) {
         </span>
         <h1 style={{ "--letters": place.name.length }}>{place.name}</h1>
         <p>{t("cover." + place.id)}</p>
-        <Link to={"/places/" + place.id}>
-          {t("cover.open")} <ArrowUpRight size={21} />
-        </Link>
+        <div className="guide-actions">
+          <Link to={"/places/" + place.id}>
+            {t("cover.open")} <ArrowUpRight size={21} />
+          </Link>
+          {price && <Link className="guide-rate" to={"/budget?place="+place.id} state={{fromCover:true}}
+            aria-label={t("nav.budget")+" · "+place.name+" ≈ $"+price+" "+t("common.perDay")}>
+            ≈ ${price} {t("common.perDay")}
+          </Link>}
+        </div>
       </div>
       {!small ? (
         <div className="advance">
@@ -96,7 +123,7 @@ function Postcards({ places, small }) {
               key={p.id}
               aria-label={p.name}
               aria-current={p === place}
-              onClick={() => setIndex(i)}
+              onClick={() => selectCard(i)}
             />
           ))}
         </div>
@@ -117,6 +144,20 @@ function Finder({ places }) {
     <form
       className="finder"
       role="search"
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setDismissed(true);
+      }}
+      onKeyDown={event => {
+        if (event.key === "Escape") {
+          event.currentTarget.querySelector("input").focus();
+          setDismissed(true);
+        }
+        if (!matches.length || !["ArrowUp","ArrowDown"].includes(event.key)) return;
+        event.preventDefault();
+        const items = Array.from(event.currentTarget.querySelectorAll("input,a"));
+        const next = items.indexOf(event.target) + (event.key === "ArrowDown" ? 1 : -1);
+        items[(next + items.length) % items.length].focus();
+      }}
       action="/destinations"
       onSubmit={(event) => {
         event.preventDefault();
@@ -148,7 +189,8 @@ function Finder({ places }) {
         <div className="suggestions">
           {matches.map((p) => (
             <Link key={p.id} to={"/places/" + p.id}>
-              {p.name} · {p.country} <ArrowUpRight size={16} />
+              {[1, 2, 3, 12, 19].includes(p.id) && <img src={"/place"+p.id+".webp"} width="42" height="42" alt="" />}
+              <span>{p.name} · {p.country}</span> <ArrowUpRight size={16} />
             </Link>
           ))}
         </div>
