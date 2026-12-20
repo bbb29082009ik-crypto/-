@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
-  Sparkle,
   Heart,
   Menu,
   Moon,
@@ -45,7 +44,16 @@ function Header() {
     <>
       <header className="header">
         <Link to="/" className="logo" onClick={closeMenu}>
-          <Sparkle fill="currentColor" size={28} />
+          <svg
+            aria-hidden="true"
+            width="34"
+            height="34"
+            viewBox="0 0 36 36"
+            fill="currentColor"
+          >
+            <path d="M1 7 12 10 18 23 23 14 35 3 19 34 15 34Z" />
+            <path d="M15 8 30 2 19 16Z" />
+          </svg>
           <span>
             voya<span className="logo-dot">.</span>
           </span>

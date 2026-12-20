@@ -1,4 +1,5 @@
 export default {
+  "orbit.world": "Глобус",
   "orbit.first": "Эми",
   "orbit.second": "кайда",
   "orbit.pause": "Айланууну токтотуу",

@@ -1,4 +1,5 @@
 export default {
+  "orbit.world": "Глобус",
   "orbit.first": "Куда",
   "orbit.second": "дальше",
   "orbit.pause": "Остановить вращение",
@@ -237,7 +238,7 @@ export default {
 
   "place.back": "Все направления",
   "place.about": "Об этом месте",
-  "place.whyVisit": "Почему стоит поехать в *{{name}}.*",
+  "place.whyVisit": "Чем интересно это место",
   "place.attractions": "Главные достопримечательности",
   "place.attractionsTitle": "Что *увидеть.*",
   "place.noDescription": "Мы всё ещё готовим описание этого направления. Загляните позже.",

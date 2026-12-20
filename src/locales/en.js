@@ -1,4 +1,5 @@
 export default {
+  "orbit.world": "Globe",
   "orbit.first": "Where",
   "orbit.second": "next",
   "orbit.pause": "Pause rotation",

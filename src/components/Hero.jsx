@@ -1,7 +1,15 @@
 import { useState, useSyncExternalStore, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, Search, Heart, ArrowUpRight } from "lucide-react";
+import {
+  ArrowLeft,
+  Globe2,
+  Images,
+  ArrowRight,
+  Search,
+  Heart,
+  ArrowUpRight,
+} from "lucide-react";
 import { useFavorites } from "../context/FavoritesContext";
 import { getPriceEstimate } from "../lib/pricing";
 import Globe from "./Globe";
@@ -12,17 +20,20 @@ function subscribe(callback) {
   return () => phone.removeEventListener("change", callback);
 }
 
-function Postcards({ places }) {
+function Postcards({ places, small }) {
   const { t } = useTranslation();
   const { toggleFavorite, isFavorite } = useFavorites();
   const [index, setIndex] = useState(0);
   const start = useRef(null);
-  const cards = [19, 1, 2, 3, 12]
+  const cards = (small ? [19, 1, 2, 3, 12] : [12, 2, 19, 3])
     .map((id) => places.find((p) => p.id === id))
     .filter(Boolean);
   if (!cards.length)
     return <Link to="/destinations">{t("nav.destinations")}</Link>;
   const place = cards[index % cards.length];
+  const current = cards.indexOf(place);
+  const step = (delta) =>
+    setIndex((current + delta + cards.length) % cards.length);
   const price = getPriceEstimate(place.id);
   const liked = isFavorite(place.id);
   return (
@@ -35,17 +46,21 @@ function Postcards({ places }) {
         if (!start.current) return;
         const dx = e.changedTouches[0].clientX - start.current.clientX;
         const dy = e.changedTouches[0].clientY - start.current.clientY;
-        if (Math.abs(dx) > Math.max(40, Math.abs(dy)))
-          setIndex((index + cards.length + (dx < 0 ? 1 : -1)) % cards.length);
+        if (Math.abs(dx) > Math.max(40, Math.abs(dy))) step(dx < 0 ? 1 : -1);
         start.current = null;
       }}
     >
       <img
         key={place.id}
         alt=""
-        src={"/place" + place.id + ".webp"}
+        src={(small ? "/place" : "/post") + place.id + ".webp"}
         fetchPriority="high"
       />
+      <div className="exposure" key={"fx" + place.id} aria-hidden="true">
+        {Array.from({ length: 18 }, (_, i) => (
+          <i key={i} style={{ animationDelay: ((i * 13) % 19) * 12 + "ms" }} />
+        ))}
+      </div>
       <button
         className="save-view"
         aria-pressed={liked}
@@ -55,8 +70,10 @@ function Postcards({ places }) {
         <Heart size={22} fill={liked ? "currentColor" : "none"} />
       </button>
       <div className="caption" aria-live="polite">
-        <span>{place.country}</span>
-        <h1>{place.name}</h1>
+        <span>
+          {place.country === place.name ? t("area.Europe") : place.country}
+        </span>
+        <h1 style={{ "--letters": place.name.length }}>{place.name}</h1>
         {price && (
           <p>
             ≈ ${price.economy} {t("common.perDay")}
@@ -66,16 +83,30 @@ function Postcards({ places }) {
           {t("common.explore")} <ArrowUpRight size={21} />
         </Link>
       </div>
-      <div className="pages">
-        {cards.map((p, i) => (
-          <button
-            key={p.id}
-            aria-label={p.name}
-            aria-current={p === place}
-            onClick={() => setIndex(i)}
-          />
-        ))}
-      </div>
+      {!small ? (
+        <div className="advance">
+          <button aria-label={t("escape.prev")} onClick={() => step(-1)}>
+            <ArrowLeft />
+          </button>
+          <span>
+            0{current + 1} <i /> 0{cards.length}
+          </span>
+          <button aria-label={t("escape.next")} onClick={() => step(1)}>
+            <ArrowRight />
+          </button>
+        </div>
+      ) : (
+        <div className="pages">
+          {cards.map((p, i) => (
+            <button
+              key={p.id}
+              aria-label={p.name}
+              aria-current={p === place}
+              onClick={() => setIndex(i)}
+            />
+          ))}
+        </div>
+      )}
     </article>
   );
 }
@@ -84,6 +115,7 @@ export default function Hero({ places }) {
   const navigate = useNavigate();
   const small = useSyncExternalStore(subscribe, () => phone.matches);
   const { t } = useTranslation();
+  const [world, setWorld] = useState(false);
   const [value, setValue] = useState("");
   const q = value.trim().toLowerCase();
   const matches = q
@@ -91,17 +123,27 @@ export default function Hero({ places }) {
         .filter((p) => (p.name + " " + p.country).toLowerCase().includes(q))
         .slice(0, 3)
     : [];
-  if (small) return <Postcards places={places} />;
+  if (small) return <Postcards key="mobile" small places={places} />;
   return (
     <>
-      <Globe />
-      <div className="orbit-copy">
-        <h1>
-          {t("orbit.first")}
-          <br />
-          {t("orbit.second")}
-          <span>?</span>
-        </h1>
+      {world ? <Globe /> : <Postcards key="desktop" places={places} />}
+      <button
+        className="world-toggle"
+        aria-pressed={world}
+        onClick={() => setWorld(!world)}
+      >
+        {world ? <Images size={19} /> : <Globe2 size={19} />}{" "}
+        {t(world ? "nav.destinations" : "orbit.world")}
+      </button>
+      <div className={world ? "orbit-copy" : "quick-find"}>
+        {world && (
+          <h1>
+            {t("orbit.first")}
+            <br />
+            {t("orbit.second")}
+            <span>?</span>
+          </h1>
+        )}
         <form
           className="finder"
           role="search"
