@@ -18,7 +18,7 @@ i18n.use(initReactI18next).init({
     ru: { translation: ru },
     ky: { translation: ky },
   },
-  lng: storedLanguage || "en",
+  lng: storedLanguage || ({ru:"ru",ky:"ky"}[navigator.language.slice(0,2)] ?? "en"),
   fallbackLng: "en",
   interpolation: {
     escapeValue: false,

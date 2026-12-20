@@ -1,104 +1,138 @@
-import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useSyncExternalStore, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, ArrowRight, ArrowDown, ArrowUpRight, CalendarDays, Heart, MapPin, Pause, Play, Wallet } from "lucide-react";
-import { useReducedMotion } from "motion/react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowRight, Search, Heart, ArrowUpRight } from "lucide-react";
 import { useFavorites } from "../context/FavoritesContext";
-import { useToast } from "../context/ToastContext";
 import { getPriceEstimate } from "../lib/pricing";
+import Globe from "./Globe";
 
-const featured = [2,1,12,3];
-const pad = n => String(n).padStart(2,"0");
+const phone = window.matchMedia("(max-width:740px)");
+function subscribe(callback) {
+  phone.addEventListener("change", callback);
+  return () => phone.removeEventListener("change", callback);
+}
 
-export default function Hero({places}) {
-  const {t}=useTranslation();
-  const {isFavorite,toggleFavorite}=useFavorites();
-  const {showToast}=useToast();
-  const reduced=useReducedMotion();
-  const [index,setIndex]=useState(0);
-  const [paused,setPaused]=useState(false);
-  const [hover,setHover]=useState(false);
-  const [phone,setPhone]=useState(()=>window.matchMedia("(max-width: 740px)").matches);
-  useEffect(()=>{
-    const mq=window.matchMedia("(max-width: 740px)");
-    const update=()=>setPhone(mq.matches);
-    mq.addEventListener("change",update);
-    return ()=>mq.removeEventListener("change",update);
-  },[]);
-  const start=useRef(null);
-  const slides=featured.map((id,art)=>({place:places.find(p=>p.id===id),art})).filter(s=>s.place);
-  const count=slides.length;
-  const active=index<count?index:0;
-  useEffect(()=>{
-    if(count<2||paused||hover||phone||reduced)return;
-    const timer=setInterval(()=>{if(!document.hidden)setIndex(i=>(i+1)%count)},10000);
-    return ()=>clearInterval(timer);
-  },[count,paused,hover,phone,reduced]);
-  if(!count)return null;
-  const {place,art}=slides[active];
-  const favorite=isFavorite(place.id);
-  const price=getPriceEstimate(place.id);
-  function select(i){
-    setIndex((i+count)%count);
-    setPaused(true);
-  }
-  function save(){
-    const added=toggleFavorite(place.id);
-    showToast(t(added?"fav.added":"fav.removed"),added?"success":"info");
-  }
-  return <section className="escape" data-art={art} aria-label={t("nav.destinations")}
-    onFocus={e=>{if(e.target.matches(":focus-visible"))setPaused(true)}}
-    onTouchCancel={()=>{start.current=null}}
-    onTouchStart={e=>{start.current=e.touches.length===1?e.touches[0]:null}}
-    onTouchEnd={e=>{
-      if(!start.current)return;
-      const dx=e.changedTouches[0].clientX-start.current.clientX;
-      const dy=e.changedTouches[0].clientY-start.current.clientY;
-      if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.3)select(active+(dx<0?1:-1));
-      start.current=null;
-    }}>
-    <div className="escape-stage">
-      <div className="escape-copy" onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}>
-        <div key={art} className="reveal" aria-live={phone?"polite":"off"}>
-          <div className="escape-country"><MapPin size={17}/>{place.country}</div>
-          <h1>{place.name}</h1>
-          <p>{t("escape."+place.id)}</p>
-          <div className="escape-meta">
-            <span><CalendarDays size={18}/>{place.recommended_duration?.split(".")[0]}</span>
-            <span><Wallet size={18}/> ≈ ${price.economy} {t("common.perDay")}</span>
-          </div>
-        </div>
-        <div className="escape-actions">
-          <Link to={"/places/"+place.id}>{t("common.explore")} <ArrowUpRight size={20}/></Link>
-          <button onClick={save} aria-pressed={favorite} aria-label={t(favorite?"fav.remove":"common.favorite")}><Heart fill={favorite?"currentColor":"none"} size={21}/></button>
-        </div>
+function Postcards({ places }) {
+  const { t } = useTranslation();
+  const { toggleFavorite, isFavorite } = useFavorites();
+  const [index, setIndex] = useState(0);
+  const start = useRef(null);
+  const cards = [19, 1, 2, 3, 12]
+    .map((id) => places.find((p) => p.id === id))
+    .filter(Boolean);
+  if (!cards.length)
+    return <Link to="/destinations">{t("nav.destinations")}</Link>;
+  const place = cards[index % cards.length];
+  const price = getPriceEstimate(place.id);
+  const liked = isFavorite(place.id);
+  return (
+    <article
+      className="postcard"
+      onTouchStart={(e) => {
+        start.current = e.touches[0];
+      }}
+      onTouchEnd={(e) => {
+        if (!start.current) return;
+        const dx = e.changedTouches[0].clientX - start.current.clientX;
+        const dy = e.changedTouches[0].clientY - start.current.clientY;
+        if (Math.abs(dx) > Math.max(40, Math.abs(dy)))
+          setIndex((index + cards.length + (dx < 0 ? 1 : -1)) % cards.length);
+        start.current = null;
+      }}
+    >
+      <img
+        key={place.id}
+        alt=""
+        src={"/place" + place.id + ".webp"}
+        fetchPriority="high"
+      />
+      <button
+        className="save-view"
+        aria-pressed={liked}
+        aria-label={t(liked ? "fav.remove" : "common.favorite")}
+        onClick={() => toggleFavorite(place.id)}
+      >
+        <Heart size={22} fill={liked ? "currentColor" : "none"} />
+      </button>
+      <div className="caption" aria-live="polite">
+        <span>{place.country}</span>
+        <h1>{place.name}</h1>
+        {price && (
+          <p>
+            ≈ ${price.economy} {t("common.perDay")}
+          </p>
+        )}
+        <Link to={"/places/" + place.id}>
+          {t("common.explore")} <ArrowUpRight size={21} />
+        </Link>
       </div>
-      <div className="island" aria-hidden="true">
-        <div className="island-shadow"/>
-        <div key={art} className="arrive"><img fetchPriority="high" src={"/escape-"+art+".webp"} alt=""/></div>
+      <div className="pages">
+        {cards.map((p, i) => (
+          <button
+            key={p.id}
+            aria-label={p.name}
+            aria-current={p === place}
+            onClick={() => setIndex(i)}
+          />
+        ))}
       </div>
-      <div className="phone-dots" aria-hidden="true">
-        {slides.map((s,i)=><i key={s.art} className={active===i?"current":""}/>)}
+    </article>
+  );
+}
+
+export default function Hero({ places }) {
+  const navigate = useNavigate();
+  const small = useSyncExternalStore(subscribe, () => phone.matches);
+  const { t } = useTranslation();
+  const [value, setValue] = useState("");
+  const q = value.trim().toLowerCase();
+  const matches = q
+    ? places
+        .filter((p) => (p.name + " " + p.country).toLowerCase().includes(q))
+        .slice(0, 3)
+    : [];
+  if (small) return <Postcards places={places} />;
+  return (
+    <>
+      <Globe />
+      <div className="orbit-copy">
+        <h1>
+          {t("orbit.first")}
+          <br />
+          {t("orbit.second")}
+          <span>?</span>
+        </h1>
+        <form
+          className="finder"
+          role="search"
+          action="/destinations"
+          onSubmit={(event) => {
+            event.preventDefault();
+            navigate("/destinations?q=" + encodeURIComponent(value.trim()));
+          }}
+        >
+          <Search size={22} />
+          <input
+            type="search"
+            aria-label={t("hero.searchLabel")}
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            placeholder={t("hero.searchPlaceholder")}
+          />
+          <button aria-label={t("common.search")}>
+            <ArrowRight />
+          </button>
+          {matches.length > 0 && (
+            <div className="suggestions">
+              {matches.map((p) => (
+                <Link key={p.id} to={"/places/" + p.id}>
+                  {p.name} · {p.country} <ArrowUpRight size={16} />
+                </Link>
+              ))}
+            </div>
+          )}
+        </form>
       </div>
-      <div className="escape-rail">
-        <b>{pad(active+1)}</b>
-        <div><span style={{height:(active+1)*100/count+"%"}}/></div>
-        {pad(count)}
-        {!reduced&&<button aria-label={t(paused?"hero.play":"hero.pause")} onClick={()=>setPaused(!paused)}>{paused?<Play size={15}/>:<Pause size={15}/>}</button>}
-      </div>
-    </div>
-    <div className="escape-controls">
-      <div className="escape-arrows">
-        <button aria-label={t("escape.prev")} onClick={()=>select(active-1)}><ArrowLeft/></button>
-        <button aria-label={t("escape.next")} onClick={()=>select(active+1)}><ArrowRight/></button>
-      </div>
-      <div className="escape-picks">
-        {slides.map((s,i)=><button key={s.art} onClick={()=>select(i)} aria-label={s.place.name} aria-pressed={active===i}>
-          <img src={"/escape-"+s.art+".webp"} alt=""/>
-          <span>{s.place.name}</span>
-        </button>)}
-      </div>
-      <a href="#destinations">{t("nav.destinations")} <ArrowDown size={17}/></a>
-    </div>
-  </section>;
+    </>
+  );
 }

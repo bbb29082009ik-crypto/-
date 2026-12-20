@@ -1,4 +1,8 @@
 export default {
+  "orbit.first": "Where",
+  "orbit.second": "next",
+  "orbit.pause": "Pause rotation",
+  "orbit.play": "Spin globe",
   "tabs.plan": "Trips",
   "tabs.saved": "Saved",
   "escape.prev": "Previous destination",
@@ -97,7 +101,7 @@ export default {
   "hero.subtitle": "Compare daily costs, discover the best time to visit and save your favourite places.",
   "hero.cta": "Explore destinations",
   "hero.plan": "Plan a trip",
-  "hero.searchPlaceholder": "Search a city, country or feeling…",
+  "hero.searchPlaceholder": "City or country",
   "hero.searchLabel": "Search destinations",
   "hero.scroll": "Scroll to discover",
   "hero.statDestinations": "curated destinations",

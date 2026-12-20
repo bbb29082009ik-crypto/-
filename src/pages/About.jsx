@@ -24,6 +24,7 @@ function About() {
           <p>{t("about.dataDestinations")}</p>
           <p>{t("about.dataCountries")}</p>
           <p>{t("about.dataPhotos")}</p>
+          <p><a href="https://science.nasa.gov/svs/black-marble-2016/">Black Marble 2016 · NASA Earth Observatory / Joshua Stevens · Suomi NPP VIIRS</a></p>
           <p>{t("about.dataMoney")}</p>
         </motion.article>
         <motion.article className="about-card" initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}>

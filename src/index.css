@@ -1,36 +1,36 @@
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
 
 :root {
-  --bg: #fff8f9;
-  --bg-soft: #ffeaf1;
+  --bg: #f4f8f7;
+  --bg-soft: #e6f2ef;
   --surface: #ffffff;
-  --surface-2: #fceaf0;
-  --text: #341227;
-  --text-muted: #69495c;
-  --text-soft: #876079;
-  --accent: #b50948;
-  --accent-hover: #940335;
-  --accent-soft: #ffdfeb;
-  --border: #f0d5e1;
+  --surface-2: #edf4f1;
+  --text: #081719;
+  --text-muted: #405658;
+  --text-soft: #54686a;
+  --accent: #006957;
+  --accent-hover: #004737;
+  --accent-soft: #d3f6e8;
+  --border: #d6e4df;
   --shadow: 0 18px 40px rgba(35, 65, 43, 0.08);
   --shadow-soft: 0 10px 24px rgba(35, 65, 43, 0.06);
-  --hero-overlay: linear-gradient(90deg, rgba(45, 11, 31, 0.82), rgba(45, 11, 31, 0.52) 56%, rgba(45, 11, 31, 0.1));
+  --hero-overlay: linear-gradient(90deg, rgba(3, 10, 18, 0.82), rgba(3, 10, 18, 0.52) 56%, rgba(3, 10, 18, 0.1));
   --radius: 18px;
   --radius-sm: 12px;
 }
 
 [data-theme="dark"] {
-  --bg: #1a0b18;
-  --bg-soft: #281326;
-  --surface: #31182c;
-  --surface-2: #41223a;
-  --text: #fff6fa;
-  --text-muted: #ebc2d5;
-  --text-soft: #d9a8c1;
-  --accent: #ff88b6;
-  --accent-hover: #ffacca;
-  --accent-soft: #54223d;
-  --border: #59324b;
+  --bg: #05080c;
+  --bg-soft: #0e171c;
+  --surface: #10171e;
+  --surface-2: #18242c;
+  --text: #f6fafb;
+  --text-muted: #b3c2cb;
+  --text-soft: #96a7b3;
+  --accent: #85f4d0;
+  --accent-hover: #b6ffe2;
+  --accent-soft: #153630;
+  --border: #26323a;
   --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
   --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.25);
   --hero-overlay: linear-gradient(90deg, rgba(5, 12, 9, 0.88), rgba(5, 12, 9, 0.56) 56%, rgba(5, 12, 9, 0.15));
@@ -337,7 +337,7 @@ img {
   top: 13px;
   left: 13px;
   background: rgba(255, 255, 255, 0.92);
-  color: #611a38;
+  color: #10252d;
   border-radius: 999px;
   padding: 7px 12px;
   font-size: 10px;
@@ -345,7 +345,7 @@ img {
 }
 
 [data-theme="dark"] .place-category {
-  background: rgba(48, 18, 40, 0.92);
+  background: rgba(7, 14, 24, 0.92);
   color: var(--text);
 }
 
@@ -357,7 +357,7 @@ img {
   height: 38px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
-  color: #611a38;
+  color: #10252d;
   display: grid;
   place-items: center;
   transition: 0.25s;
@@ -366,7 +366,7 @@ img {
 }
 
 [data-theme="dark"] .favorite-button {
-  background: rgba(48, 18, 40, 0.92);
+  background: rgba(7, 14, 24, 0.92);
   color: var(--text);
 }
 
@@ -557,7 +557,7 @@ img {
   overflow: hidden;
   display: flex;
   align-items: flex-end;
-  background: linear-gradient(135deg, #501032, #c3285e);
+  background: linear-gradient(135deg, #09161c, #193c46);
 }
 
 .place-hero-image {
@@ -572,7 +572,7 @@ img {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(45, 11, 31, 0.25) 0%, rgba(45, 11, 31, 0.15) 35%, rgba(45, 11, 31, 0.85) 100%);
+  background: linear-gradient(180deg, rgba(3, 10, 18, 0.25) 0%, rgba(3, 10, 18, 0.15) 35%, rgba(3, 10, 18, 0.85) 100%);
 }
 
 .place-back {
@@ -586,7 +586,7 @@ img {
   padding: 11px 18px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
-  color: #521431;
+  color: #0a2627;
   font-size: 12px;
   font-weight: 700;
   transition: 0.3s;
@@ -622,8 +622,8 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 219, 232, 0.95);
-  color: #54112e;
+  background: rgba(163, 248, 222, 0.95);
+  color: #072125;
   border-radius: 999px;
   padding: 7px 14px;
   font-size: 11px;

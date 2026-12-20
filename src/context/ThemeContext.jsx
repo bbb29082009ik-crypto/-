@@ -6,9 +6,9 @@ const ThemeContext = createContext(null);
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem("voya-theme") || "system";
+      return localStorage.getItem("voya-theme") === "light" ? "light" : "dark";
     } catch {
-      return "system";
+      return "dark";
     }
   });
 

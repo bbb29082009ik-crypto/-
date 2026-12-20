@@ -1,4 +1,8 @@
 export default {
+  "orbit.first": "Эми",
+  "orbit.second": "кайда",
+  "orbit.pause": "Айланууну токтотуу",
+  "orbit.play": "Глобусту айлантуу",
   "tabs.plan": "Пландар",
   "tabs.saved": "Тандалган",
   "escape.prev": "Мурунку багыт",
@@ -97,7 +101,7 @@ export default {
   "hero.subtitle": "Күнүмдүк чыгымдарды салыштырып, саякатка ылайыктуу мезгилди тандаңыз жана жаккан жерлерди сактаңыз.",
   "hero.cta": "Багыттарды көрүү",
   "hero.plan": "Саякатты пландаштыруу",
-  "hero.searchPlaceholder": "Шаар, өлкө же маанай…",
+  "hero.searchPlaceholder": "Шаар же өлкө",
   "hero.searchLabel": "Багыттарды издөө",
   "hero.scroll": "Төмөн жылдырыңыз",
   "hero.statDestinations": "багыт",

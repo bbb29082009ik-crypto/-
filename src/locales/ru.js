@@ -1,4 +1,8 @@
 export default {
+  "orbit.first": "Куда",
+  "orbit.second": "дальше",
+  "orbit.pause": "Остановить вращение",
+  "orbit.play": "Вращать глобус",
   "tabs.plan": "Планы",
   "tabs.saved": "Избранное",
   "escape.prev": "Предыдущее направление",
@@ -97,7 +101,7 @@ export default {
   "hero.subtitle": "Сравните расходы на день, узнайте, когда лучше ехать, и сохраните любимые места.",
   "hero.cta": "Смотреть направления",
   "hero.plan": "Спланировать поездку",
-  "hero.searchPlaceholder": "Город, страна или настроение…",
+  "hero.searchPlaceholder": "Город или страна",
   "hero.searchLabel": "Поиск направлений",
   "hero.scroll": "Листайте вниз",
   "hero.statDestinations": "направлений",

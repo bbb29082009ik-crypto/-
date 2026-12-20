@@ -306,7 +306,7 @@ form.panel.bar {
   font-weight: 700;
 }
 .bill {
-  background: linear-gradient(140deg, #831044, #3d102f);
+  background: linear-gradient(140deg, #15534d, #0a242e);
   color: white;
   border: none;
 }
@@ -315,11 +315,11 @@ form.panel.bar {
   letter-spacing: -0.035em;
 }
 .bill p {
-  color: #ffe1ed;
+  color: #d4f4ef;
 }
 .bill .place-button {
-  background: #ffddec;
-  color: #531430;
+  background: #9ef4d8;
+  color: #102222;
 }
 .map-grid {
   grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);

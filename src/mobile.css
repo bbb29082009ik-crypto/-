@@ -10,7 +10,7 @@
   }
   body {padding-bottom:var(--tabs-height)}
   body :is(button,a,input,select,textarea) {touch-action:manipulation}
-  .header,#root:has(.escape) .header {
+  .header {
     height:var(--bar-height);padding:var(--top-inset) var(--side) 0;
   }
   .header .nav.nav-open {
@@ -24,7 +24,7 @@
   .header .menu-button {margin-right:-8px}
   .phone-tabs {
     position:fixed;z-index:50;bottom:0;left:0;right:0;height:var(--tabs-height);
-    display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;
     background:var(--surface);color:var(--text-muted);border-top:1px solid var(--border);
     padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     box-shadow:0 -6px 24px #26031709;
@@ -35,40 +35,6 @@
   .toast-stack {left:var(--side);right:var(--side);bottom:calc(var(--tabs-height) + 10px);pointer-events:none}
   .toast {margin:auto;min-height:50px;pointer-events:auto}
   .toast button {width:40px;height:40px}
-
-  /* One screen, with the title and primary action in fixed positions. */
-  .escape {
-    --art-size:min(73vw,37svh,348px);
-    --big:min(15vw,70px);
-    min-height:calc(100svh - var(--tabs-height));padding:calc(var(--bar-height) + 10px) var(--side) 24px;
-    background:radial-gradient(ellipse 90% 51% at 51% 49%,var(--light),var(--middle) 68%,var(--edge) 149%);
-    touch-action:pan-y pinch-zoom;
-  }
-  .escape[data-art="2"]{--big:min(9.3vw,54px)}
-  .escape[data-art="3"]{--big:min(10.5vw,57px)}
-  .escape-stage {width:100%;justify-content:space-evenly;gap:6px}
-  .escape-copy,.escape .reveal,.escape-controls {display:contents}
-  .escape-country {order:1;font-weight:700;letter-spacing:.18em;font-size:12px}
-  .escape-copy h1 {
-    order:2;font-size:var(--big);margin:0;text-align:center;
-    display:grid;place-items:center;min-height:min(17vw,80px);color:white;
-  }
-  .island {order:3;width:var(--art-size);min-width:0;padding:4px 0 8px}
-  .escape .arrive {width:100%;min-width:0}
-  .island:after {inset:-5%}
-  .escape-rail,.escape-picks,.escape-controls>a {display:none}
-  .escape-arrows {inset:48% 10px auto;width:auto;transform:translateY(-50%);z-index:2}
-  .escape-arrows button {background:#38062128;min-width:44px;height:44px;border:1px solid #ffffff70;backdrop-filter:blur(8px)}
-  .phone-dots{display:flex;align-items:center;gap:6px;order:4;height:12px}
-  .phone-dots i{width:6px;height:6px;background:#ffffff65;border-radius:9px;transition:width .3s}
-  .phone-dots i.current{width:22px;background:white}
-  .escape-copy p {order:5;text-align:center;font-size:clamp(14px,3.65vw,16px);line-height:1.45;max-width:38ch;margin:6px auto;text-wrap:balance}
-  .escape-meta{order:6;font-size:13px;gap:14px;margin:3px 0 8px}
-  .escape-meta span+span{padding-left:14px}
-  .escape-actions{order:7;width:min(100%,420px)}
-  .escape-actions a{flex:1;height:52px;font-size:16px;gap:14px}
-  .escape-actions button{width:52px;height:52px}
-  .escape-actions button[aria-pressed=true]{background:#fff;color:var(--edge)}
 
   .travel,.section.catalog,.section,.footer,.about-section {padding:28px var(--side);width:100%;margin:0}
   .section-heading {gap:12px;margin-bottom:20px}
@@ -131,9 +97,6 @@
   .footer-links a {min-height:44px;display:flex;align-items:center}
 }
 @media(max-width:740px) and (max-height:720px){
-  .escape{--art-size:min(68vw,34svh);padding-block:calc(var(--bar-height) + 6px) 16px}
-  .escape-copy p{display:none}
-  .escape-arrows{top:51%}
 }
 @media(max-width:355px){
   .destination-grid,.atlas-grid {gap:8px}
@@ -141,12 +104,10 @@
   .phone-tabs a {font-size:9.5px}
   .header .logo {gap:5px;font-size:21px}
   .header {gap:5px}
-  .escape-meta {gap:8px;font-size:12px}
 }
 @media(max-height:480px) and (orientation:landscape){
   .phone-tabs{display:none}
   :root{--tabs-height:0px}
-  .escape{min-height:460px}
 }
 @media(max-width:740px) {
   .destination-image {background:linear-gradient(155deg,var(--accent-soft),var(--surface-2));display:grid;place-items:center}
@@ -164,5 +125,4 @@
 }
 @media(min-width:741px){.destination-image .photo-icon{display:none}}
 @media(max-width:740px) and (max-height:620px) {
-  .escape{--art-size:min(65vw,32svh)}
 }
