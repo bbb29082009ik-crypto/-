@@ -29,7 +29,7 @@ export default function Journal({ places }) {
       <div>
         <div className="shelf-head">
           <h2>{t("nav.planner")}</h2>
-          <Link to="/planner">+ {t("planner.newTrip")}</Link>
+          <Link to="/planner?new=1">+ {t("planner.newTrip")}</Link>
         </div>
         {trips.length === 0 && <p>{t("planner.noTripsText")}</p>}
         {trips.map((trip) => {

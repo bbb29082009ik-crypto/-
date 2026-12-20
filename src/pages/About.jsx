@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -13,22 +12,11 @@ function About() {
       </section>
 
       <section className="section about-grid">
-        <motion.article
-          className="about-card"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
+        <article className="about-card">
           <h2>{t("about.missionTitle")}</h2>
           <p>{t("about.missionText")}</p>
-        </motion.article>
-        <motion.article
-          className="about-card"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.1 }}
-        >
+        </article>
+        <article className="about-card">
           <h2>{t("about.dataTitle")}</h2>
           <p>{t("about.dataDestinations")}</p>
           <p>{t("about.dataCountries")}</p>
@@ -40,31 +28,19 @@ function About() {
             </a>
           </p>
           <p>{t("about.dataMoney")}</p>
-        </motion.article>
-        <motion.article
-          className="about-card"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2 }}
-        >
+        </article>
+        <article className="about-card">
           <h2>{t("about.privacyTitle")}</h2>
           <p>{t("about.privacyText")}</p>
-        </motion.article>
-        <motion.article
-          className="about-card"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-        >
+        </article>
+        <article className="about-card">
           <h2>{t("about.limitTitle")}</h2>
           <p>{t("about.limitText")}</p>
-        </motion.article>
+        </article>
       </section>
 
       <section className="section about-cta">
-        <Link to="/" className="place-button">
+        <Link to="/destinations" className="place-button">
           {t("about.cta")}
         </Link>
       </section>

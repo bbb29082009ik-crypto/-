@@ -563,7 +563,7 @@
   background: #17231e;
   color: #fff;
 }
-.postcard > img,
+.cover-frame img,
 .postcard:after {
   position: absolute;
   inset: 0;
@@ -571,10 +571,10 @@
   height: 100%;
   pointer-events: none;
 }
-.postcard > img {
+.cover-frame img {
   object-fit: cover;
   z-index: -2;
-  animation: focus-photo 0.95s ease-out both;
+  animation: focus-photo 480ms ease-out both;
 }
 .postcard:after {
   content: "";
@@ -586,7 +586,7 @@
 @keyframes focus-photo {
   from {
     transform: scale(1.035);
-    opacity: 0.4;
+    opacity: 0.65;
   }
   to {
     transform: scale(1);

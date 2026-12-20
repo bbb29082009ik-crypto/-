@@ -45,8 +45,11 @@ function Postcards({ places, small }) {
           step(event.key === "ArrowRight" ? 1 : -1);
         }
       }}
+      onTouchCancel={() => {
+        start.current = null;
+      }}
       onTouchStart={(e) => {
-        start.current = e.touches[0];
+        start.current = e.touches.length === 1 ? e.touches[0] : null;
       }}
       onTouchEnd={(e) => {
         if (!start.current) return;
@@ -56,19 +59,22 @@ function Postcards({ places, small }) {
         start.current = null;
       }}
     >
-      <img
-        key={place.id}
-        alt=""
-        src={(small ? "/place" : "/post") + place.id + ".webp"}
-        fetchPriority="high"
-      />
+      <div className="cover-frame">
+        <img
+          key={place.id}
+          alt=""
+          src={(small ? "/place" : "/post") + place.id + ".webp"}
+          fetchPriority="high"
+        />
+      </div>
       <div className="caption" key={"copy" + place.id} aria-live="polite">
         <span>
           {place.country === place.name ? t("area.Europe") : place.country}
         </span>
         <h1 style={{ "--letters": place.name.length }}>{place.name}</h1>
+        <p>{t("cover." + place.id)}</p>
         <Link to={"/places/" + place.id}>
-          {t("common.explore")} <ArrowUpRight size={21} />
+          {t("cover.open")} <ArrowUpRight size={21} />
         </Link>
       </div>
       {!small ? (
@@ -76,6 +82,9 @@ function Postcards({ places, small }) {
           <button aria-label={t("escape.prev")} onClick={() => step(-1)}>
             <ArrowLeft />
           </button>
+          <span aria-hidden="true">
+            0{current + 1} / 0{cards.length}
+          </span>
           <button aria-label={t("escape.next")} onClick={() => step(1)}>
             <ArrowRight />
           </button>

@@ -1,3 +1,4 @@
+import { buildDays } from "../lib/pricing";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
@@ -17,17 +18,9 @@ export default function RouteBuilder({ place, stops }) {
       order.includes(i) ? order.filter((x) => x !== i) : [...order, i],
     );
   }
+  const selectedStops = picked.map((i) => stops[i]);
   function create() {
-    const days = Array.from({ length }, (_, i) => ({
-      target: "place=" + place.id,
-      note: picked
-        .slice(
-          Math.ceil((i * picked.length) / length),
-          Math.ceil(((i + 1) * picked.length) / length),
-        )
-        .map((k) => stops[k])
-        .join("\n"),
-    }));
+    const days = buildDays("place=" + place.id, length, selectedStops);
     const trip = {
       id: crypto.randomUUID(),
       title: place.name,
@@ -78,7 +71,10 @@ export default function RouteBuilder({ place, stops }) {
           </select>
         </label>
         {daily && (
-          <Link to={"/budget?place=" + place.id + "&days=" + length}>
+          <Link
+            state={{ stops: selectedStops }}
+            to={"/budget?place=" + place.id + "&days=" + length}
+          >
             {t("nav.budget")} ≈ ${daily * length} ↗
           </Link>
         )}

@@ -5,6 +5,7 @@ import {
   useLocation,
   useNavigationType,
 } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -19,17 +20,44 @@ const Budget = lazy(() => import("./travel/Budget"));
 const Planner = lazy(() => import("./travel/Planner"));
 
 const positions = new Map();
-if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+if ("scrollRestoration" in window.history)
+  window.history.scrollRestoration = "manual";
 
 function ScrollManager() {
   const action = useNavigationType();
+  const { t } = useTranslation();
   const { key, pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    const section = pathname.split("/")[1];
+    const labels = {
+      places: "destinations",
+      destinations: "destinations",
+      countries: "countries",
+      favorites: "favorites",
+      planner: "planner",
+      budget: "budget",
+      map: "map",
+      about: "about",
+    };
+    const label = section
+      ? labels[section]
+        ? t("nav." + labels[section])
+        : "404"
+      : t("cover.title");
+    document.title = label + " · Voya";
+  }, [pathname, t]);
 
   useLayoutEffect(() => {
     if (hash) {
       const element = document.getElementById(hash.slice(1));
       if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
+        element.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "instant"
+            : "smooth",
+        });
         return;
       }
     }

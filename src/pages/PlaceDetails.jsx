@@ -61,7 +61,7 @@ function PlaceDetails() {
         <section className="place-state">
           <motion.div
             className="place-state-card"
-            initial={{ opacity: 0, y: 24 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
@@ -101,9 +101,9 @@ function PlaceDetails() {
     <main className="place-page">
       <motion.section
         className="place-hero"
-        initial={{ opacity: 0 }}
+        initial={reduceMotion ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 0.3 }}
       >
         {image && (
           <motion.img
@@ -113,9 +113,9 @@ function PlaceDetails() {
               e.currentTarget.hidden = true;
             }}
             alt={placeData.name}
-            initial={{ scale: 1.08 }}
+            initial={reduceMotion ? false : { scale: 1.08 }}
             animate={{ scale: 1 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
+            transition={{ duration: 0.55, ease: "easeOut" }}
           />
         )}
 
@@ -147,9 +147,9 @@ function PlaceDetails() {
 
         <motion.div
           className="place-hero-content"
-          initial={{ opacity: 0, y: 30 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.15 }}
+          transition={{ duration: 0.28 }}
         >
           <h1>{placeData.name}</h1>
 
@@ -182,10 +182,10 @@ function PlaceDetails() {
       <section className="place-body section">
         <motion.div
           className="place-description-block"
-          initial={{ opacity: 0, y: 24 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.3 }}
         >
           <h2>{emphasis(t("place.whyVisit", { name: placeData.name }))}</h2>
 
@@ -201,10 +201,10 @@ function PlaceDetails() {
         <motion.div
           className="place-attractions-block"
           id="itinerary"
-          initial={{ opacity: 0, y: 24 }}
+          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          transition={{ duration: 0.3, delay: 0.1 }}
         >
           <h2>{emphasis(t("place.attractionsTitle"))}</h2>
 
@@ -224,7 +224,7 @@ function PlaceDetails() {
           initial={reduceMotion ? false : { opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.65, ease: "easeOut" }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
         >
           <div className="place-section-head">
             <h2>{t("place.goodToKnow")}</h2>
@@ -288,7 +288,7 @@ function PlaceDetails() {
           initial={reduceMotion ? false : { opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.65, ease: "easeOut" }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
         >
           <div className="place-section-head">
             <h2>{t("place.tips")}</h2>
@@ -324,7 +324,7 @@ function PlaceDetails() {
           initial={reduceMotion ? false : { opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.65, ease: "easeOut" }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
         >
           <div className="place-section-head">
             <h2>{t("place.prices")}</h2>
@@ -366,9 +366,8 @@ function PlaceDetails() {
           </div>
 
           <p className="price-note">
-            {t("common.estimatedNote")} {t("common.source")}:{" "}
-            {priceEstimate.source}. {t("common.updated")}:{" "}
-            {priceEstimate.updated}.
+            {t("price.note")}{" "}
+            <Link to={"/budget?place=" + id}>{t("budget.title")} ↗</Link>
           </p>
         </motion.section>
       )}

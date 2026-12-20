@@ -122,11 +122,11 @@ body
   border-radius: 3px;
 }
 #root > main:not(.landing) {
-  animation: enter-page 0.34s ease-out;
+  animation: enter-page 200ms ease-out;
 }
 @keyframes enter-page {
   from {
-    opacity: 0.15;
+    opacity: 0.85;
     translate: 0 7px;
   }
   to {
@@ -145,7 +145,7 @@ body
   }
 }
 .caption {
-  animation: settle 0.5s ease-out;
+  animation: settle 280ms ease-out;
 }
 .caption h1 {
   margin-top: 12px;
@@ -174,63 +174,75 @@ body
   transform: scaleX(1);
 }
 @media (min-width: 741px) {
-  #root:has(.postcard) .header {
-    position: absolute;
-    width: 100%;
-    background: none;
-    backdrop-filter: none;
-    color: white;
-    --accent: var(--paper);
+
+  .orbit-home .postcard {
+    width: 90%;
+    margin: clamp(18px, 3vh, 38px) auto 0;
+    display: grid;
+    grid-template-columns: 44% 56%;
+    grid-template-rows: 1fr auto;
+    height: clamp(430px, 67svh, 840px);
+    background: transparent;
+    color: var(--text);
+    overflow: visible;
   }
-  #root:has(.postcard)
-    .header
-    :is(
-      .primary-nav,
-      .logo,
-      .header-actions select,
-      .menu-button,
-      .icon-button,
-      .header-button
-    ) {
-    color: white;
+  .postcard:after { display: none; }
+  .cover-frame {
+    position: relative;
+    grid-area: 1 / 2 / 3 / 3;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: clamp(56px, 8vw, 152px) 14px 14px 14px;
+    background: var(--bg-soft);
   }
-  #root:has(.postcard) .header select option {
-    background: #161813;
-    color: white;
-  }
-  #root:has(.postcard)
-    .header
-    :is(.menu-button, .icon-button, .header-button):hover {
-    background: #ffffff26;
-  }
-  #root:has(.postcard) .header .nav {
-    --accent: var(--text);
-  }
-  .postcard {
-    height: clamp(460px, 81svh, 1100px);
-  }
-  .postcard:after {
-    background:
-      linear-gradient(#08100da8, transparent 34%, transparent 47%, #050c0abf),
-      linear-gradient(60deg, #040b09bc, transparent 63%);
+  .cover-frame img {
+    object-position: 61% 50%;
   }
   .postcard .caption {
-    left: 5%;
-    bottom: 8%;
-    width: 70%;
-    text-shadow: 0 2px 16px #0002;
+    position: static;
+    align-self: center;
+    width: 100%;
+    padding: 40px 5% 0 0;
   }
-  .postcard .caption h1 {
-    font-size: min(8.1vw, 13vh, calc(105vw / var(--letters)));
-    margin: 14px 0 16px;
+  .postcard .caption span {
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
   }
-  .postcard .caption a {
-    min-width: 178px;
-    text-shadow: none;
+  .caption span:before { content: ""; width: 32px; height: 1px; background: currentColor; }
+  .landing .postcard .caption h1 {
+    font-size: min(7.2vw, calc(66vw / var(--letters)));
+    margin: 22px 0 18px;
+    letter-spacing: -.048em;
+    line-height: 1.08;
   }
-  .advance {
-    bottom: 8%;
+  .postcard .caption p {
+    display: block;
+    max-width: 34ch;
+    margin: 0 0 28px;
+    color: var(--text-muted);
+    font-size: clamp(16px,1.3vw,22px);
+    font-weight: 450;
+    line-height: 1.58;
+    text-wrap: pretty;
   }
+  .postcard .caption a { border-radius: 30px; padding-inline: 24px; }
+  .landing .postcard .advance {
+    position: static;
+    justify-self: start;
+    padding-bottom: 8px;
+    gap: 18px;
+    font-size: 12px;
+    letter-spacing: .09em;
+  }
+  .landing .postcard .advance button {
+    color: var(--text);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .landing .postcard .advance button:hover { background: var(--accent-soft); }
   .section.catalog .section-heading h1 {
     font-size: clamp(40px, 4.4vw, 72px);
   }
@@ -882,4 +894,78 @@ button.place-back {
   @keyframes card-in {
     from { opacity: 0; transform: translateY(9px); }
   }
+}
+
+/* Travel journal — compact controls, photography and readable figures. */
+:root {
+  --accent: #81501b;
+  --accent-soft: #f6ebd7;
+  --bg: #faf8f2;
+  --bg-soft: #efeee6;
+  --text: #172920;
+  --text-muted: #475b51;
+  --border: #dedfd4;
+  --mint: #ffda85;
+  --paper: #ffda85;
+}
+[data-theme="dark"] {
+  --bg: #101816;
+  --surface: #182320;
+  --surface-2: #22302b;
+  --bg-soft: #202d27;
+  --text: #f8f5eb;
+  --text-muted: #c1ccc5;
+  --border: #35443e;
+  --accent: var(--paper);
+  --accent-soft: #383323;
+}
+.header .logo { letter-spacing: -.045em; }
+.landing .caption a:hover { transform: none; }
+.caption a svg { transition: transform 180ms ease-out; }
+.caption a:hover svg { transform: translate(2px,-2px); }
+.caption a:active, .landing .advance button:active { transform: scale(.97); }
+.discover { margin-top: clamp(20px,4vh,46px); border-top: 1px solid var(--border); }
+.discover-top h2 { font-size: clamp(32px,3.25vw,66px); }
+.discover .finder { background: var(--surface); border: 1px solid var(--border); }
+.destination-grid .destination-info h3 { text-wrap: balance; }
+.destination-card .daily, .trip-book .trip-cover strong, .bill strong { font-variant-numeric: tabular-nums; }
+.price-note a { display: inline-block; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.travel .panel, .place-prices .price-card, .place-essentials .place-essentials-card { border-radius: 16px; }
+.travel .panel:not(.bill) { background: var(--surface); }
+.travel .bill { background: var(--paper); }
+.travel .bill .place-button { margin-top: 18px; }
+.travel .bill strong { font: 500 clamp(30px,3.6vw,64px)/1.15 var(--display); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.travel .fields { row-gap: 18px; }
+.travel .fields input, .travel .fields select { min-height: 46px; }
+.builder > button[aria-pressed="true"] { border-radius: 8px; }
+@media (min-width:741px) and (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline: view()) {
+    .cover-frame img { animation: drift linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    @keyframes drift { from {transform: scale(1.02)} to {transform: translateY(5%) scale(1.11)} }
+  }
+  .postcard .cover-frame img { transition: opacity 220ms ease-out; }
+}
+@media (max-width:740px) {
+  .landing .postcard .caption p {
+    display: block;
+    font: 500 15px/1.45 Manrope, Arial, sans-serif;
+    color: #fff;
+    margin: 0 0 16px;
+    max-width: 37ch;
+    text-wrap: pretty;
+  }
+  .landing .postcard .caption h1 { letter-spacing: -.04em; line-height: 1.06; }
+  .landing .postcard .caption a { border-radius: 28px; min-height: 48px; height: auto; }
+  .postcard .cover-frame { position:absolute; inset:0; z-index:-2; }
+  .postcard .cover-frame img { z-index:0; }
+  .landing .postcard:after { background:linear-gradient(0deg,#081410fc 0%,#081410a8 42%,transparent 88%); }
+  .landing .discover { margin-top: 0; border-top:0; }
+  .phone-tabs { border-top: 1px solid var(--border); }
+  .phone-tabs a.active svg { transform: translateY(-1px); }
+  .destination-grid .destination-info h3 { font-family:var(--display); letter-spacing:-.025em; font-weight: 400; }
+  .landing .postcard .pages button:after { height: 4px; width: 18px; }
+  .landing .postcard .pages button[aria-current="true"]:after { width: 34px; }
+}
+@media (max-width:740px) and (max-height:640px) {
+  .landing .postcard .caption p { display:none; }
 }

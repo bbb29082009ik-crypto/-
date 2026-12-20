@@ -1,5 +1,6 @@
+import { budgetTotal, tripBudgetKey } from "../lib/pricing";
 import { useState, useEffect } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { emphasis } from "../lib/text";
 import { useGuides } from "../lib/usePlaces";
@@ -71,6 +72,7 @@ export default function Budget() {
     i18n: { language: lang },
   } = useTranslation();
   const [params] = useSearchParams();
+  const { state } = useLocation();
   const guides = useGuides();
   const candidate = params.get("place") || params.get("country");
   const target =
@@ -85,9 +87,9 @@ export default function Budget() {
     requestedDays <= 10000;
   const trip = params.get("trip");
   const [form, save, warning] = useSaved(
-    "voya-budget-" +
-      target +
-      (linked ? "-" + (trip || "guide") + "-" + requestedDays : ""),
+    linked
+      ? tripBudgetKey(target, trip || "guide", requestedDays)
+      : "voya-budget-" + target,
     {
       ...defaults(target, "economy"),
       ...(linked ? { days: requestedDays } : {}),
@@ -110,15 +112,8 @@ export default function Budget() {
     }).format(value);
   const travelers = Number(form.travelers),
     days = Number(form.days);
-  const total =
-    (Number(form.daily) * days + Number(form.flightPerPerson)) * travelers +
-    Number(form.extrasTotal);
-  const valid =
-    days >= 1 &&
-    travelers >= 1 &&
-    Number.isInteger(days) &&
-    Number.isInteger(travelers) &&
-    form.daily !== "";
+  const total = budgetTotal(form);
+  const valid = total !== null;
   const update = (field, value) => save({ ...form, [field]: value });
   const input = (field, min = 0) => (
     <label key={field}>
@@ -185,6 +180,7 @@ export default function Budget() {
               {["economy", "comfort", "luxury"].map((k) => (
                 <button
                   className={tier === k ? "chosen" : ""}
+                  aria-pressed={tier === k}
                   key={k}
                   onClick={() =>
                     save({ ...form, tier: k, daily: placeMeta[key].prices[k] })
@@ -215,7 +211,7 @@ export default function Budget() {
             </select>
           </label>
           <span>{t("budget.total")}</span>
-          <strong>
+          <strong aria-live="polite">
             {valid ? money(total * rates[currency], currency) : "—"}
           </strong>
           {valid ? (
@@ -233,19 +229,27 @@ export default function Budget() {
             <p>{t("budget.missing")}</p>
           )}
           {!Number(form.flightPerPerson) && <p>{t("budget.flightWarning")}</p>}
-          <Link
-            className="place-button"
-            to={
-              trip
-                ? "/planner?trip=" + encodeURIComponent(trip)
-                : "/planner?" +
-                  (placeMeta[key] ? "place" : "country") +
-                  "=" +
-                  key
-            }
-          >
-            {t("nav.planner")} ↗
-          </Link>
+          {!trip && days > 90 && <p>{t("budget.long")}</p>}
+          {(trip || (valid && days <= 90)) && (
+            <Link
+              state={
+                trip
+                  ? null
+                  : { budget: form, stops: key === target ? state?.stops : [] }
+              }
+              className="place-button"
+              to={
+                trip
+                  ? "/planner?trip=" + encodeURIComponent(trip)
+                  : "/planner?" +
+                    (placeMeta[key] ? "place" : "country") +
+                    "=" +
+                    key
+              }
+            >
+              {t(trip ? "budget.return" : "budget.plan")} ↗
+            </Link>
+          )}
         </aside>
       </div>
       <section className="panel">

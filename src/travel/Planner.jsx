@@ -1,6 +1,12 @@
+import { budgetTotal, tripBudgetKey, buildDays } from "../lib/pricing";
 import { placeMeta } from "../data/placeMeta";
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Plus, Trash2 } from "lucide-react";
 import countries from "../data/countries.json";
@@ -85,6 +91,20 @@ function Items({ kind, rows, update }) {
   );
 }
 
+function savedTotal(trip) {
+  const key = trip.days[0].target.split("=")[1];
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(tripBudgetKey(key, trip.id, trip.days.length)),
+    );
+    return saved?.key === key && saved.days === trip.days.length
+      ? budgetTotal(saved)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function Planner() {
   const {
     t,
@@ -107,13 +127,28 @@ export default function Planner() {
     trip?.days.map(
       (day) => placeMeta[day.target.split("=")[1]]?.prices.economy,
     ) ?? [];
-  const estimate =
+  const baseline =
     prices.length && prices.every(Number.isFinite)
       ? prices.reduce((a, b) => a + b, 0)
       : null;
   const single = trip?.days.every((day) => day.target === trip.days[0].target);
+  const custom = single ? savedTotal(trip) : null;
+  const estimate = custom ?? baseline;
+  const navigate = useNavigate();
+  const { state } = useLocation();
+  const [budgetWarning, warn] = useState(false);
+  const budget = state?.budget;
+  const draft =
+    target === incoming?.key &&
+    budget?.key === target?.split("=")[1] &&
+    budgetTotal(budget) !== null &&
+    budget.days <= 90
+      ? budget
+      : null;
   const cover = guides.find((p) => "place=" + p.id === trip?.days[0].target);
-  const [creating, setCreating] = useState(!trip || !!incoming);
+  const [creating, setCreating] = useState(
+    !trip || !!incoming || params.has("new"),
+  );
   function create(e) {
     e.preventDefault();
     const title =
@@ -123,12 +158,23 @@ export default function Planner() {
       id: crypto.randomUUID(),
       title,
       start: "",
-      days: [{ target, note: "" }],
+      days: buildDays(target, draft?.days ?? 1, draft ? state.stops : []),
       checklist: [],
       packing: [],
       expenses: [],
     };
+    if (draft) {
+      try {
+        localStorage.setItem(
+          tripBudgetKey(draft.key, next.id, next.days.length),
+          JSON.stringify(draft),
+        );
+      } catch {
+        warn(true);
+      }
+    }
     save([next, ...trips]);
+    navigate("/planner?trip=" + next.id, { replace: true });
     select(next.id);
     setCreating(false);
     choose(next.days[0].target);
@@ -150,7 +196,7 @@ export default function Planner() {
   return (
     <main className="travel trip-book">
       <h1>{emphasis(t("planner.title"))}</h1>
-      {warning && <p role="alert">{t("trip.warning")}</p>}
+      {(warning || budgetWarning) && <p role="alert">{t("trip.warning")}</p>}
       {trip && (
         <button
           className="new-toggle"
@@ -176,6 +222,12 @@ export default function Planner() {
               {choices}
             </select>
           </label>
+          {draft && (
+            <small>
+              {t("planner.days")} · {draft.days} <br />
+              {t("budget.group")} ≈ ${budgetTotal(draft)}
+            </small>
+          )}
           <button className="chosen">{t("planner.create")}</button>
         </form>
       )}
@@ -203,7 +255,11 @@ export default function Planner() {
           <div className="trip-cover">
             {cover && (
               <img
-                src={cover.image}
+                src={
+                  [1, 2, 3, 12, 19].includes(Number(cover.id))
+                    ? "/place" + cover.id + ".webp"
+                    : cover.image
+                }
                 alt=""
                 onError={(e) => {
                   e.currentTarget.hidden = true;
@@ -220,7 +276,9 @@ export default function Planner() {
             <div>
               {estimate !== null && (
                 <>
-                  <small>{t("route.cost")}</small>
+                  <small>
+                    {t(custom === null ? "route.cost" : "budget.group")}
+                  </small>
                   <strong>≈ ${estimate}</strong>
                 </>
               )}
@@ -271,7 +329,7 @@ export default function Planner() {
                       <b>
                         {t("planner.day", { number: i + 1 })}{" "}
                         {date && "· " + date.toLocaleDateString(lang)}{" "}
-                        {prices[i] && (
+                        {custom === null && prices[i] && (
                           <span className="day-rate"> · ≈ ${prices[i]}</span>
                         )}
                       </b>

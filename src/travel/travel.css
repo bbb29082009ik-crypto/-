@@ -94,8 +94,8 @@
     background 0.2s,
     color 0.2s;
 }
-.travel button.chosen,
-.travel button.active,
+.travel button.chosen:not(.leaflet-container button, .favorite-button),
+.travel button.active:not(.leaflet-container button, .favorite-button),
 .tool-links a:hover,
 .travel button:not(.leaflet-container button, .favorite-button):hover {
   background: var(--accent);
