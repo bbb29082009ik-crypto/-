@@ -17,7 +17,7 @@ createRoot(document.getElementById("root")).render(
     <ThemeProvider>
       <ToastProvider>
         <FavoritesProvider>
-          <BrowserRouter>
+          <BrowserRouter useTransitions={false}>
             <App />
           </BrowserRouter>
         </FavoritesProvider>

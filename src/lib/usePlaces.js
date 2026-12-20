@@ -1,25 +1,31 @@
 import { useEffect, useState } from "react";
-import { supabase } from "../supabase";
 import guides from "../data/guides.json";
 import { getLocalizedPlace } from "./placeLocalization";
 import { useTranslation } from "react-i18next";
 
 let catalog = guides;
 let request;
+let updated = 0;
 async function refresh() {
+  const { supabase } = await import("../supabase");
   if (!supabase) return catalog;
   const { data } = await supabase
     .from("places")
     .select("*")
     .order("id")
     .abortSignal(AbortSignal.timeout(8000));
-  if (data?.length) catalog = data;
+  if (data?.length) {
+    catalog = data;
+    updated = Date.now();
+  }
   return catalog;
 }
 
 export function usePlaces() {
   const [places, setPlaces] = useState(catalog);
   useEffect(() => {
+    if (!import.meta.env.VITE_SUPABASE_URL || Date.now() - updated < 60000)
+      return;
     let active = true;
     request ??= refresh()
       .catch(() => catalog)

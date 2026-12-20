@@ -1,11 +1,16 @@
-import { lazy, Suspense, useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { lazy, Suspense, useLayoutEffect } from "react";
+import {
+  Route,
+  Routes,
+  useLocation,
+  useNavigationType,
+} from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
-import PlaceDetails from "./pages/PlaceDetails";
-import Favorites from "./pages/Favorites";
-import About from "./pages/About";
+const PlaceDetails = lazy(() => import("./pages/PlaceDetails"));
+const Favorites = lazy(() => import("./pages/Favorites"));
+const About = lazy(() => import("./pages/About"));
 import NotFound from "./pages/NotFound";
 
 const Atlas = lazy(() => import("./travel/Atlas"));
@@ -13,10 +18,14 @@ const WorldMap = lazy(() => import("./travel/WorldMap"));
 const Budget = lazy(() => import("./travel/Budget"));
 const Planner = lazy(() => import("./travel/Planner"));
 
-function ScrollManager() {
-  const { pathname, hash } = useLocation();
+const positions = new Map();
+if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
 
-  useEffect(() => {
+function ScrollManager() {
+  const action = useNavigationType();
+  const { key, pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
     if (hash) {
       const element = document.getElementById(hash.slice(1));
       if (element) {
@@ -25,8 +34,18 @@ function ScrollManager() {
       }
     }
 
-    window.scrollTo(0, 0);
-  }, [pathname, hash]);
+    const top =
+      action === "POP"
+        ? positions.get(key)
+        : action === "REPLACE"
+          ? window.scrollY
+          : 0;
+    window.scrollTo({ top: top || 0, behavior: "instant" });
+    return () => {
+      positions.set(key, window.scrollY);
+      if (positions.size > 50) positions.delete(positions.keys().next().value);
+    };
+  }, [pathname, hash, key, action]);
 
   return null;
 }

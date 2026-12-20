@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore, useRef } from "react";
+import { lazy, Suspense, useState, useSyncExternalStore, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -11,7 +11,8 @@ import {
 } from "lucide-react";
 import PlaceCard from "./PlaceCard";
 
-import Globe from "./Globe";
+import { matchesPlace, normalizeQuery } from "../lib/placeLocalization";
+const Globe = lazy(() => import("./Globe"));
 
 const phone = window.matchMedia("(max-width:740px)");
 function subscribe(callback) {
@@ -100,12 +101,9 @@ function Finder({ places }) {
   const { t } = useTranslation();
 
   const [value, setValue] = useState("");
-  const q = value.trim().toLowerCase();
-  const matches = q
-    ? places
-        .filter((p) => (p.name + " " + p.country).toLowerCase().includes(q))
-        .slice(0, 3)
-    : [];
+  const [dismissed, setDismissed] = useState(false);
+  const q = dismissed ? "" : normalizeQuery(value);
+  const matches = q ? places.filter((p) => matchesPlace(p, q)).slice(0, 3) : [];
   return (
     <form
       className="finder"
@@ -121,7 +119,17 @@ function Finder({ places }) {
         type="search"
         aria-label={t("hero.searchLabel")}
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onFocus={() => setDismissed(false)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && matches.length) {
+            event.preventDefault();
+            setDismissed(true);
+          }
+        }}
+        onChange={(e) => {
+          setValue(e.target.value);
+          setDismissed(false);
+        }}
         placeholder={t("hero.searchPlaceholder")}
       />
       <button aria-label={t("common.search")}>
@@ -161,7 +169,9 @@ export default function Hero({ places }) {
       <section className="orbit-home" ref={title} tabIndex={-1}>
         {showingGlobe ? (
           <>
-            <Globe />
+            <Suspense fallback={<span className="place-spinner" />}>
+              <Globe />
+            </Suspense>
             <button className="world-toggle" onClick={switchCover}>
               <Images size={19} />
               {t("nav.destinations")}

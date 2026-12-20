@@ -1,6 +1,6 @@
 import RouteBuilder from "../travel/RouteBuilder";
 import { useMemo } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useLocation, useNavigate } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeft,
@@ -18,12 +18,14 @@ import { placeMeta } from "../data/placeMeta";
 import Weather from "../travel/Weather";
 import { useFavorites } from "../context/FavoritesContext";
 import { useToast } from "../context/ToastContext";
-import { getLocalizedPlace } from "../lib/placeLocalization";
+import { getLocalizedPlace } from "../data/placeTranslations";
 import { getPriceEstimate } from "../lib/pricing";
 import { emphasis } from "../lib/text";
 
 function PlaceDetails() {
   const { id } = useParams();
+  const { state } = useLocation();
+  const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const reduceMotion = useReducedMotion();
   const { isFavorite, toggleFavorite } = useFavorites();
@@ -81,7 +83,9 @@ function PlaceDetails() {
   const placeData = localizedPlace;
   const image = [12, 19, 2, 3].includes(place.id)
     ? "/post" + id + ".webp"
-    : placeData.image?.trim();
+    : place.id === 1
+      ? "/place1.webp"
+      : placeData.image?.trim();
   const description = placeData.description?.trim();
   const attractions = Array.isArray(placeData.attractions)
     ? placeData.attractions.filter(Boolean)
@@ -117,10 +121,19 @@ function PlaceDetails() {
 
         <div className="place-hero-overlay" />
 
-        <Link to="/destinations" className="place-back">
-          <ArrowLeft size={18} />
-          {t("place.back")}
-        </Link>
+        {state?.catalog ? (
+          <button
+            type="button"
+            className="place-back"
+            onClick={() => navigate(-1)}
+          >
+            <ArrowLeft size={18} /> {t("nav.destinations")}
+          </button>
+        ) : (
+          <Link to="/destinations" className="place-back">
+            <ArrowLeft size={18} /> {t("place.back")}
+          </Link>
+        )}
 
         <button
           type="button"

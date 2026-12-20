@@ -841,3 +841,45 @@ body
     margin: 0 0 14px;
   }
 }
+
+/* Balance incomplete rows, including filtered collections. */
+@media (min-width: 961px) {
+  .catalog .destination-card:nth-child(5n + 3):nth-last-child(2),
+  .catalog .destination-card:nth-child(5n + 4):last-child {
+    grid-column: span 6;
+  }
+  .catalog .destination-card:is(:nth-child(5n + 1), :nth-child(5n + 3)):last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 960px) {
+  .catalog .destination-card:nth-child(odd):last-child {
+    grid-column: 1 / -1;
+  }
+}
+.catalog .empty-message {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 48px 0;
+}
+.catalog .empty-message button {
+  margin-top: 14px;
+  min-height: 44px;
+}
+button.place-back {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.destination-grid .destination-card-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .destination-grid .destination-card {
+    animation: card-in 320ms ease-out var(--delay, 0ms) backwards;
+  }
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(9px); }
+  }
+}

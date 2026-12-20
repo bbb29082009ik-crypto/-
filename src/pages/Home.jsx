@@ -6,7 +6,11 @@ import { useSearchParams } from "react-router-dom";
 import { placeMeta } from "../data/placeMeta";
 import PlaceCard from "../components/PlaceCard";
 import { usePlaces } from "../lib/usePlaces";
-import { getLocalizedPlace } from "../lib/placeLocalization";
+import {
+  getLocalizedPlace,
+  matchesPlace,
+  normalizeQuery,
+} from "../lib/placeLocalization";
 import { emphasis } from "../lib/text";
 
 const AtlasMatches = lazy(() => import("../components/AtlasMatches"));
@@ -16,13 +20,21 @@ function Home({ catalog = false }) {
   const { t, i18n } = useTranslation();
   const { places } = usePlaces();
   const [expanded, setExpanded] = useState(false);
-  const [sort, setSort] = useState("sortRecommended");
-  const [limit, setLimit] = useState("");
-  const [duration, setDuration] = useState("");
-  const [region, setRegion] = useState("");
-  const [params] = useSearchParams();
-  const [search, setSearch] = useState(params.get("q") || "");
-  const [category, setCategory] = useState("All");
+  const [params, setParams] = useSearchParams();
+  const search = params.get("q") || "";
+  const category = params.get("category") || "All";
+  const sort = params.get("sort") || "sortRecommended";
+  const limit = params.get("limit") || "";
+  const region = params.get("region") || "";
+  const duration = params.get("duration") || "";
+  const update = (key, value) => {
+    const next = new URLSearchParams(params);
+    if (value && value !== "All" && value !== "sortRecommended")
+      next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true, preventScrollReset: true });
+  };
+  const reset = () => setParams({}, { replace: true });
   const localizedPlaces = useMemo(
     () => places.map((place) => getLocalizedPlace(place, i18n.language)),
     [places, i18n.language],
@@ -35,12 +47,12 @@ function Home({ catalog = false }) {
       </main>
     );
 
-  const query = search.trim().toLowerCase();
+  const query = normalizeQuery(search);
   const cost = (p) => placeMeta[p.id]?.prices.economy;
   const filteredDestinations = localizedPlaces.filter((place, index) => {
     const original = places[index];
     const meta = placeMeta[place.id];
-    const names = [place.name, place.country, original.name, original.country];
+
     const days =
       original.recommended_duration?.match(/\d+/g)?.slice(0, 2).map(Number) ||
       [];
@@ -52,7 +64,7 @@ function Home({ catalog = false }) {
           ? days[0] <= 8 && days.at(-1) >= 5
           : days.at(-1) >= 9);
     return (
-      (!query || names.some((name) => name?.toLowerCase().includes(query))) &&
+      (!query || matchesPlace(original, query)) &&
       (category === "All" || place.category === category) &&
       (!region || meta?.continent === region) &&
       (!limit || cost(place) <= Number(limit)) &&
@@ -90,7 +102,7 @@ function Home({ catalog = false }) {
             placeholder={t("hero.searchPlaceholder")}
             aria-label={t("hero.searchLabel")}
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={(event) => update("q", event.target.value)}
           />
         </div>
 
@@ -119,7 +131,7 @@ function Home({ catalog = false }) {
                 type="button"
                 className={category === item ? "filter active" : "filter"}
                 aria-pressed={category === item}
-                onClick={() => setCategory(item)}
+                onClick={() => update("category", item)}
               >
                 {item === "All"
                   ? t("dest.allCategories")
@@ -131,7 +143,7 @@ function Home({ catalog = false }) {
           <select
             aria-label={t("dest.allContinents")}
             value={region}
-            onChange={(e) => setRegion(e.target.value)}
+            onChange={(e) => update("region", e.target.value)}
           >
             <option value="">{t("dest.allContinents")}</option>
             {["Asia", "Europe", "North America"].map((r) => (
@@ -143,7 +155,7 @@ function Home({ catalog = false }) {
           <select
             aria-label={t("dest.anyBudget")}
             value={limit}
-            onChange={(e) => setLimit(e.target.value)}
+            onChange={(e) => update("limit", e.target.value)}
           >
             <option value="">{t("dest.anyBudget")}</option>
             {[50, 80, 120, 160].map((n) => (
@@ -155,7 +167,7 @@ function Home({ catalog = false }) {
           <select
             aria-label={t("dest.anyDuration")}
             value={duration}
-            onChange={(e) => setDuration(e.target.value)}
+            onChange={(e) => update("duration", e.target.value)}
           >
             <option value="">{t("dest.anyDuration")}</option>
             {["Short", "Medium", "Long"].map((d) => (
@@ -167,7 +179,7 @@ function Home({ catalog = false }) {
           <select
             aria-label={t("dest.sortBy")}
             value={sort}
-            onChange={(e) => setSort(e.target.value)}
+            onChange={(e) => update("sort", e.target.value)}
           >
             {[
               "sortRecommended",
@@ -180,17 +192,7 @@ function Home({ catalog = false }) {
               </option>
             ))}
           </select>
-          <button
-            className="filter"
-            onClick={() => {
-              setSearch("");
-              setCategory("All");
-              setDuration("");
-              setRegion("");
-              setLimit("");
-              setSort("sortRecommended");
-            }}
-          >
+          <button className="filter" onClick={reset}>
             {t("dest.reset")}
           </button>
         </div>
@@ -206,7 +208,12 @@ function Home({ catalog = false }) {
         </div>
 
         {filteredDestinations.length === 0 && (
-          <p className="empty-message">{t("dest.noResults")}</p>
+          <div className="empty-message" role="status">
+            <p>{t("dest.noResults")}</p>
+            <button type="button" className="filter" onClick={reset}>
+              {t("dest.reset")}
+            </button>
+          </div>
         )}
       </section>
     </main>

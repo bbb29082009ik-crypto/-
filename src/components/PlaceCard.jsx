@@ -1,5 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Heart, MapPin, MountainSnow } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useFavorites } from "../context/FavoritesContext";
@@ -10,7 +9,7 @@ function PlaceCard({ place, index }) {
   const { t } = useTranslation();
   const { isFavorite, toggleFavorite } = useFavorites();
   const { showToast } = useToast();
-  const reduceMotion = useReducedMotion();
+  const location = useLocation();
   const price = getPriceEstimate(place.id);
   const favorite = isFavorite(place.id);
 
@@ -25,16 +24,14 @@ function PlaceCard({ place, index }) {
   };
 
   return (
-    <motion.article
+    <article
       className="destination-card"
-      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.32, delay: Math.min(index, 3) * 0.055 }}
+      style={{ "--delay": Math.min(index, 3) * 45 + "ms" }}
     >
       <Link
         to={`/places/${place.id}`}
         className="destination-card-link"
+        state={{ catalog: location.pathname === "/destinations" }}
         aria-label={`${t("common.explore")} ${place.name}`}
       >
         <div className="destination-image">
@@ -75,12 +72,16 @@ function PlaceCard({ place, index }) {
         type="button"
         className={`favorite-button ${favorite ? "is-active" : ""}`}
         onClick={handleFavorite}
-        aria-label={favorite ? t("fav.remove") : t("common.favorite")}
+        aria-label={
+          (favorite ? t("fav.remove") : t("common.favorite")) +
+          " · " +
+          place.name
+        }
         aria-pressed={favorite}
       >
         <Heart size={18} fill={favorite ? "currentColor" : "none"} />
       </button>
-    </motion.article>
+    </article>
   );
 }
 
