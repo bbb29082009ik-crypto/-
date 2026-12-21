@@ -7,7 +7,7 @@ const notes = {
     privacy: [
       [
         "Your journal",
-        "You can leave your name blank. This browser stores your name, saved places, itineraries, notes, lists and budgets on this device. It also remembers your language and theme and keeps a copy of exchange rates.",
+        "You can leave your name blank. This browser stores your name, guest favorites, itineraries, notes, lists and budgets on this device. It also remembers your language and theme and keeps a copy of exchange rates.",
       ],
       [
         "Shared devices",
@@ -41,7 +41,7 @@ const notes = {
     privacy: [
       [
         "Ваш дневник",
-        "Имя можно не указывать. Браузер сохраняет на этом устройстве ваше имя, избранное, маршруты, заметки, списки и бюджеты. Здесь же хранятся настройки языка и темы, а также копия курсов валют.",
+        "Имя можно не указывать. Браузер сохраняет на этом устройстве ваше имя, гостевое избранное, маршруты, заметки, списки и бюджеты. Здесь же хранятся настройки языка и темы, а также копия курсов валют.",
       ],
       [
         "Общий доступ",
@@ -75,7 +75,7 @@ const notes = {
     privacy: [
       [
         "Күндөлүгүңүз",
-        "Атыңызды жазбай эле койсоңуз болот. Браузер атыңызды, тандалган жерлерди, маршруттарды, жазууларды, тизмелерди жана бюджеттерди ушул түзмөктө сактайт. Тил жана тема жөндөөлөрү, ошондой эле валюта курстарынын көчүрмөсү да ушул жерде сакталат.",
+        "Атыңызды жазбай эле койсоңуз болот. Браузер атыңызды, конок катары тандалган жерлерди, маршруттарды, жазууларды, тизмелерди жана бюджеттерди ушул түзмөктө сактайт. Тил жана тема жөндөөлөрү, ошондой эле валюта курстарынын көчүрмөсү да ушул жерде сакталат.",
       ],
       [
         "Орток түзмөк",
@@ -115,6 +115,7 @@ export default function Notes({ kind }) {
   return (
     <main className="notes-page">
       <h1>{t("nav." + kind)}</h1>
+      {kind === "privacy" && <section><h2>{t("nav.account")}</h2><p>{t("about.privacyText")}</p></section>}
       {sections.map(([heading, body]) => (
         <section key={heading}>
           <h2>{heading}</h2>

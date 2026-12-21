@@ -1,32 +1,104 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useSaved } from "../travel/useSaved";
+
 
 const FavoritesContext = createContext(null);
 
 export function FavoritesProvider({ children }) {
-  const [ids, save] = useSaved("voya-favorites", []);
-  const isFavorite = (id) => ids.includes(id);
-  const toggleFavorite = (id) => {
-    const added = !isFavorite(id);
-    const saved = save(current => added
-      ? [...new Set([...current, id])]
-      : current.filter(value => value !== id));
-    return saved ? added : null;
-  };
-  const removeFavorite = id => save(current => current.filter(value => value !== id));
+  const [user, setUser] = useState();
+  const [client, setClient] = useState(null);
+  useEffect(() => {
+    let active = true;
+    let subscription;
+    import("../supabase").then(({ supabase }) => {
+      if (!active) return;
+      if (!supabase) return setUser(null);
+      setClient(supabase);
+      subscription = supabase.auth.onAuthStateChange((_, session) => {
+        setUser(session?.user ?? null);
+      }).data.subscription;
+    }).catch(() => { if (active) setUser(null); });
+    return () => {
+      active = false;
+      subscription?.unsubscribe();
+    };
+  }, []);
+  return <SavedPlaces supabase={client} key={user?.id || "guest"} user={user}>{children}</SavedPlaces>;
+}
 
+function SavedPlaces({ user, supabase, children }) {
+  const [guest, save] = useSaved("voya-favorites", []);
+  const [remote, setRemote] = useState([]);
+  const [status, setStatus] = useState(user ? "loading" : "ready");
+  const pending = useRef(new Set());
+  const version = useRef(0);
+  const uid = user?.id;
+  const ids = uid ? remote : guest;
+  const isFavorite = id => ids.includes(id);
+
+  useEffect(() => {
+    if (!uid) return;
+    let active = true;
+    async function refresh() {
+      if (document.hidden || pending.current.size) return;
+      const stamp = ++version.current;
+      const { data, error } = await supabase.from("voya_favorites")
+        .select("place_id").eq("user_id", uid).abortSignal(AbortSignal.timeout(10000));
+      if (!active || stamp !== version.current) return;
+      if (!error) setRemote(data.map(row => row.place_id));
+      setStatus(error ? "error" : "ready");
+    }
+    refresh();
+    const timer = setInterval(refresh, 30000);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      active = false;
+      clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [uid, supabase]);
+
+  async function write(keys, add) {
+    if (status !== "ready" || keys.some(k => pending.current.has(k))) return false;
+    keys.forEach(k => pending.current.add(k));
+    version.current++;
+    try {
+      const table = supabase.from("voya_favorites");
+      const query = add
+        ? table.upsert(keys.map(place_id => ({ user_id: uid, place_id })), { ignoreDuplicates: true })
+        : table.delete().eq("user_id", uid).in("place_id", keys);
+      const { error } = await query.abortSignal(AbortSignal.timeout(10000));
+      if (error) return false;
+      setRemote(old => add ? [...new Set([...old, ...keys])] : old.filter(k => !keys.includes(k)));
+      return true;
+    } finally {
+      keys.forEach(k => pending.current.delete(k));
+    }
+  }
+
+  async function toggleFavorite(id) {
+    if (user === undefined) return null;
+    const added = !isFavorite(id);
+    const saved = uid ? await write([id], added) : save(old => added
+      ? [...new Set([...old, id])] : old.filter(k => k !== id));
+    return saved ? added : null;
+  }
+
+  const missing = guest.filter(k => !remote.includes(k));
   return (
-    <FavoritesContext.Provider value={{ ids, isFavorite, toggleFavorite, removeFavorite }}>
+    <FavoritesContext.Provider value={{
+      user, ids, isFavorite, toggleFavorite, status,
+      canImport: !!uid && status === "ready" && missing.length > 0,
+      importGuest: () => write(missing, true),
+    }}>
       {children}
     </FavoritesContext.Provider>
   );
 }
 
 export function useFavorites() {
-  const context = useContext(FavoritesContext);
-  if (!context) {
-    throw new Error("useFavorites must be used within FavoritesProvider");
-  }
-  return context;
+  return useContext(FavoritesContext);
 }

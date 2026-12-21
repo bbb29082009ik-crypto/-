@@ -12,6 +12,7 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 const PlaceDetails = lazy(() => import("./pages/PlaceDetails"));
 const Favorites = lazy(() => import("./pages/Favorites"));
+const Account = lazy(() => import("./pages/Account"));
 const Notes = lazy(() => import("./pages/Notes"));
 const About = lazy(() => import("./pages/About"));
 import NotFound from "./pages/NotFound";
@@ -31,7 +32,7 @@ function PageHead() {
   useLayoutEffect(() => {
     const path = pathname.replace(/\/$/, "") || "/";
     const section = path.slice(1);
-    const fallback = ["planner", "favorites", "privacy", "terms"].includes(section) ? t("nav." + section) : "404";
+    const fallback = ["account", "planner", "favorites", "privacy", "terms"].includes(section) ? t("nav." + section) : "404";
     const name = document.querySelector("main h1[data-guide]")?.dataset.guide;
     const page = metadata(path, i18n.language, name, fallback);
     document.title = page.title;
@@ -133,6 +134,7 @@ function App() {
           <Route path="/planner" element={<Planner />} />
           <Route path="/" element={<Home />} />
           <Route path="/places/:id" element={<PlaceDetails />} />
+          <Route path="/account" element={<Account />} />
           <Route path="/favorites" element={<Favorites />} />
           <Route path="/about" element={<About />} />
           <Route path="/privacy" element={<Notes kind="privacy" />} />

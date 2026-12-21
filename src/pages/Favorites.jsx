@@ -12,7 +12,7 @@ import { emphasis } from "../lib/text";
 
 function Favorites() {
   const { t, i18n } = useTranslation();
-  const { ids } = useFavorites();
+  const { ids, status } = useFavorites();
   const { places } = usePlaces();
 
   const favoritePlaces = useMemo(() => {
@@ -25,6 +25,8 @@ function Favorites() {
   return (
     <main className="favorites-page">
       <section className="section">
+        <Link className="account-entry" to="/account">{t("nav.account")} ↗</Link>
+        {status !== "ready" && <p role="status">{t(status === "error" ? "account.syncError" : "common.loading")}</p>}
         <Journal places={places} />
         <div className="section-heading">
           <div>
@@ -32,7 +34,7 @@ function Favorites() {
           </div>
         </div>
 
-        {favoritePlaces.length === 0 && (
+        {status === "ready" && favoritePlaces.length === 0 && (
           <div className="place-state-card">
             <Heart size={34} />
             <h1>{t("fav.emptyTitle")}</h1>

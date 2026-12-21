@@ -28,7 +28,7 @@ function PlaceDetails() {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const reduceMotion = useReducedMotion();
-  const { isFavorite, toggleFavorite } = useFavorites();
+  const { isFavorite, toggleFavorite, user } = useFavorites();
   const { showToast } = useToast();
 
   const { places } = usePlaces();
@@ -46,10 +46,10 @@ function PlaceDetails() {
 
   const favorite = place ? isFavorite(place.id) : false;
 
-  const handleFavorite = () => {
+  const handleFavorite = async () => {
     if (!place) return;
-    const added = toggleFavorite(place.id);
-    if (added === null) return showToast(t("trip.warning"), "info");
+    const added = await toggleFavorite(place.id);
+    if (added === null) return showToast(t(user === null ? "trip.warning" : "account.syncError"), "info");
     showToast(
       added ? t("fav.added") : t("fav.removed"),
       added ? "success" : "info",

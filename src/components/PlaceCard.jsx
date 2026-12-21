@@ -7,17 +7,17 @@ import { useToast } from "../context/ToastContext";
 
 function PlaceCard({ place, index, editorial = false }) {
   const { t } = useTranslation();
-  const { isFavorite, toggleFavorite } = useFavorites();
+  const { isFavorite, toggleFavorite, user } = useFavorites();
   const { showToast } = useToast();
   const location = useLocation();
   const price = getPriceEstimate(place.id);
   const favorite = isFavorite(place.id);
 
-  const handleFavorite = (event) => {
+  const handleFavorite = async (event) => {
     event.preventDefault();
     event.stopPropagation();
-    const added = toggleFavorite(place.id);
-    if (added === null) return showToast(t("trip.warning"), "info");
+    const added = await toggleFavorite(place.id);
+    if (added === null) return showToast(t(user === null ? "trip.warning" : "account.syncError"), "info");
     showToast(
       added ? t("fav.added") : t("fav.removed"),
       added ? "success" : "info",

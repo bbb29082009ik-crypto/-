@@ -1,4 +1,4 @@
-export const origin = "https://pro-x-0.vercel.app";
+export const origin = "https://voya-atlas.vercel.app";
 
 const copy = {
   en: {

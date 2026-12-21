@@ -111,6 +111,7 @@ function Header() {
           >
             {t("nav.favorites")}
           </NavLink>
+          <NavLink to="/account" onClick={closeMenu}>{t("nav.account")}</NavLink>
           <NavLink to="/about" onClick={closeMenu}>
             {t("nav.about")}
           </NavLink>
