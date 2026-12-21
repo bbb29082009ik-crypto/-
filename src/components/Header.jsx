@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import {
   Heart,
@@ -20,16 +20,21 @@ function Header() {
   const { t, i18n } = useTranslation();
   const { resolvedTheme, toggleTheme } = useTheme();
 
+  const trigger = useRef(null);
+  const panel = useRef(null);
   const closeMenu = () => setOpenedAt(null);
 
   useEffect(() => {
     if (!menuOpen) return;
+    const links = [...panel.current.querySelectorAll("a, select, button")].filter(el => el.getClientRects().length);
+    links[0]?.focus({preventScroll:true});
     const dismiss = (event) => {
       if (
         event.key === "Escape" ||
         (event.type === "pointerdown" && !event.target.closest(".header"))
       ) {
         setOpenedAt(null);
+        if (event.key === "Escape") trigger.current?.focus();
       }
     };
     document.addEventListener("pointerdown", dismiss);
@@ -71,6 +76,7 @@ function Header() {
           </NavLink>
         </nav>
         <nav
+          ref={panel}
           id="site-nav"
           className={menuOpen ? "nav nav-open" : "nav"}
           aria-label={t("nav.main")}
@@ -150,7 +156,11 @@ function Header() {
 
         <button
           type="button"
+          ref={trigger}
           className="menu-button"
+          onKeyDown={event => {
+            if (menuOpen && event.key === "Tab" && !event.shiftKey) closeMenu();
+          }}
           aria-controls="site-nav"
           aria-expanded={menuOpen}
           onClick={() => setOpenedAt(menuOpen ? null : location.key)}

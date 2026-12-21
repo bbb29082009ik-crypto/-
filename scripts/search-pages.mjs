@@ -25,7 +25,7 @@ await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<ur
 await writeFile("dist/robots.txt","User-agent: *\nAllow: /\nSitemap: "+origin+"/sitemap.xml\n");
 
 // Personal pages have no public canonical URL, even before React starts.
-for (const [slug, title] of [["planner", "Trip planner"], ["favorites", "Saved trips and favorites"], ["404", "Page not found"]]) {
+for (const [slug, title] of [["planner", "Trip planner"], ["favorites", "Saved trips and favorites"], ["privacy", "Privacy"], ["terms", "Terms of use"], ["404", "Page not found"]]) {
   const head = '<title>' + title + ' · Voya</title>\n    <meta name="robots" content="noindex">';
   await writeFile("dist/" + slug + ".html", template.replace("<title>Voya</title>", head));
 }

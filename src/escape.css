@@ -207,8 +207,7 @@
 .finder input::placeholder {
   color: var(--text-muted);
 }
-.finder button,
-.caption a {
+.finder button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -219,8 +218,7 @@
   color: #041c19;
   transition: transform 0.2s;
 }
-.finder button:hover,
-.caption a:hover {
+.finder button:hover {
   transform: scale(1.04);
 }
 .suggestions {
@@ -300,88 +298,6 @@
     padding: 0 12px 5px;
     min-height: 0;
     display: block;
-  }
-  .postcard {
-    height: max(
-      380px,
-      calc(100svh - var(--bar-height) - var(--tabs-height) - 144px)
-    );
-    overflow: hidden;
-    position: relative;
-    border-radius: 26px;
-    isolation: isolate;
-    color: white;
-    background: #0e212a;
-    touch-action: pan-y pinch-zoom;
-  }
-  .postcard img,
-  .postcard:after {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -2;
-    animation: appear 0.32s ease-out;
-  }
-  .postcard:after {
-    content: "";
-    z-index: -1;
-    background: linear-gradient(transparent 24%, #0002 43%, #021017f5);
-    animation: none;
-  }
-  .caption {
-    position: absolute;
-    bottom: 56px;
-    inset-inline: 6%;
-  }
-  .caption span {
-    font-size: 13px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    font-weight: 700;
-  }
-  .caption h1 {
-    font-size: clamp(30px, 8.2vw, 52px);
-    letter-spacing: -0.055em;
-    line-height: 1.12;
-    margin: 9px 0;
-    overflow-wrap: anywhere;
-  }
-  .caption p {
-    font-size: 16px;
-  }
-  .caption a {
-    width: 100%;
-    gap: 14px;
-    margin-top: 24px;
-    font-weight: 750;
-  }
-  .pages {
-    position: absolute;
-    bottom: 5px;
-    display: flex;
-    justify-content: center;
-    width: 100%;
-  }
-  .pages button {
-    width: 42px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    background: transparent;
-  }
-  .pages button:after {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 10px;
-    background: #fff7;
-    transition: width 0.22s;
-  }
-  .pages button[aria-current="true"]:after {
-    width: 29px;
-    background: var(--mint);
   }
   .phone-tabs {
     background: var(--bg);
@@ -552,63 +468,10 @@
 }
 
 /* Full-bleed travel covers */
-.orbit-home:has(.postcard) {
-  min-height: 0;
-  display: block;
-}
-.orbit-home .postcard {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: #17231e;
-  color: #fff;
-}
-.cover-frame img,
-.postcard:after {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.cover-frame img {
-  object-fit: cover;
-  z-index: -2;
-  animation: focus-photo 480ms ease-out both;
-}
-.postcard:after {
-  content: "";
-  z-index: -1;
-  background:
-    linear-gradient(0deg, #080e0de6, transparent 68%),
-    linear-gradient(90deg, #07110f65, transparent 68%);
-}
-@keyframes focus-photo {
-  from {
-    transform: scale(1.035);
-    opacity: 0.65;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-.caption h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 400;
-  letter-spacing: -0.045em;
-  line-height: 1.02;
-}
-.caption a,
 .finder button {
   color: #181710;
 }
-.caption a {
-  border-radius: 5px;
-  font-weight: 700;
-}
-.world-toggle,
-.advance button {
+.world-toggle {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -635,66 +498,11 @@
   color: var(--text);
   border-color: var(--border);
 }
-.advance button:hover,
 .world-toggle:hover {
   background: #181813;
   color: #fff;
 }
-.advance,
-.advance span {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-.advance {
-  position: absolute;
-  right: 5%;
-  bottom: 9%;
-  font:
-    500 14px Manrope,
-    sans-serif;
-  font-variant-numeric: tabular-nums;
-}
-.advance i {
-  width: 50px;
-  height: 1px;
-  background: #ffffffa0;
-}
 @media (min-width: 741px) {
-  .postcard {
-    height: max(530px, calc(100svh - var(--bar-height)));
-  }
-  .caption {
-    position: absolute;
-    left: 6%;
-    bottom: 9%;
-    width: 78%;
-  }
-  .caption span {
-    text-transform: uppercase;
-    font:
-      650 15px Manrope,
-      sans-serif;
-    letter-spacing: 0.2em;
-  }
-  .caption h1 {
-    font-size: min(10vw, 18vh, calc(116vw / var(--letters)));
-    margin: 12px 0 22px;
-  }
-  .caption p {
-    font-size: 18px;
-    font-weight: 600;
-    display: inline-block;
-    vertical-align: middle;
-    margin-right: 28px;
-  }
-  .caption a {
-    display: inline-flex;
-    vertical-align: middle;
-    gap: 18px;
-    width: auto;
-    padding: 0 22px;
-  }
   .catalog .phone-filter-bar {
     display: flex;
     align-items: center;
@@ -790,19 +598,5 @@
   }
   .catalog .filter {
     padding: 10px 14px;
-  }
-}
-@media (max-width: 740px) {
-  .orbit-home .postcard {
-    border-radius: 14px;
-  }
-  .postcard:after {
-    background: linear-gradient(0deg, #080e0df5, transparent 74%);
-  }
-  .caption h1 {
-    font-size: clamp(32px, 10vw, 62px);
-  }
-  .caption a {
-    border-radius: 8px;
   }
 }

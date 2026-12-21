@@ -6,6 +6,7 @@ import "./travel/travel.css";
 import "./mobile.css";
 import "./escape.css";
 import "./journal.css";
+import "./edition.css";
 import App from "./App.jsx";
 import "./translt.js";
 import { ThemeProvider } from "./context/ThemeContext";

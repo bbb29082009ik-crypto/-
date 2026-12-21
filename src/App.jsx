@@ -12,6 +12,7 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 const PlaceDetails = lazy(() => import("./pages/PlaceDetails"));
 const Favorites = lazy(() => import("./pages/Favorites"));
+const Notes = lazy(() => import("./pages/Notes"));
 const About = lazy(() => import("./pages/About"));
 import NotFound from "./pages/NotFound";
 
@@ -30,7 +31,7 @@ function PageHead() {
   useLayoutEffect(() => {
     const path = pathname.replace(/\/$/, "") || "/";
     const section = path.slice(1);
-    const fallback = ["planner", "favorites"].includes(section) ? t("nav." + section) : "404";
+    const fallback = ["planner", "favorites", "privacy", "terms"].includes(section) ? t("nav." + section) : "404";
     const name = document.querySelector("main h1[data-guide]")?.dataset.guide;
     const page = metadata(path, i18n.language, name, fallback);
     document.title = page.title;
@@ -116,8 +117,8 @@ function App() {
       <PageBoundary key={pathname} t={t}>
       <Suspense
         fallback={
-          <div className="place-loading">
-            <span className="place-spinner" />
+          <div className="page-placeholder" role="status" aria-label={t("common.loading")}>
+            <i /><i /><i />
           </div>
         }
       >
@@ -134,6 +135,8 @@ function App() {
           <Route path="/places/:id" element={<PlaceDetails />} />
           <Route path="/favorites" element={<Favorites />} />
           <Route path="/about" element={<About />} />
+          <Route path="/privacy" element={<Notes kind="privacy" />} />
+          <Route path="/terms" element={<Notes kind="terms" />} />
           <Route path="/404" element={<NotFound />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

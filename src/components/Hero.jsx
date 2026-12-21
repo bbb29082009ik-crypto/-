@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, useSyncExternalStore, useRef } from "react";
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -28,7 +28,7 @@ function Postcards({ places, small }) {
   const start = useRef(null);
   const decoded = useRef(null);
   const [previous, setPrevious] = useState(null);
-  const cards = (small ? [19, 1, 2, 3, 12] : [12, 2, 19, 3])
+  const cards = [2, 19, 12, 3, 1]
     .map((id) => places.find((p) => p.id === id))
     .filter(Boolean);
   if (!cards.length)
@@ -36,7 +36,7 @@ function Postcards({ places, small }) {
   const place = cards[index % cards.length];
   const current = cards.indexOf(place);
   const price = getPriceEstimate(place.id)?.economy;
-  const photo = (small ? "/place" : "/post") + place.id + ".webp";
+  const photo = (small || place.id === 1 ? "/place" : "/post") + place.id + ".webp";
   function selectCard(next) {
     if (next === current) return;
     setPrevious(decoded.current);
@@ -45,7 +45,7 @@ function Postcards({ places, small }) {
   const step = (delta) => selectCard((current + delta + cards.length) % cards.length);
   return (
     <article
-      className="postcard"
+      className="front-cover"
       data-place={place.id}
       tabIndex={0}
       aria-label={t("nav.destinations")}
@@ -69,7 +69,7 @@ function Postcards({ places, small }) {
         start.current = null;
       }}
     >
-      <div className="cover-frame" onPointerMove={(event) => {
+      <div className="front-photo" onPointerMove={(event) => {
         if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         const frame = event.currentTarget;
         const box = frame.getBoundingClientRect();
@@ -93,13 +93,13 @@ function Postcards({ places, small }) {
           fetchPriority="high"
         />
       </div>
-      <div className="caption" key={"copy" + place.id} aria-live="polite">
+      <div className="front-copy" aria-live="polite" aria-atomic="true">
         <span>
           {place.country === place.name ? t("area.Europe") : place.country}
         </span>
-        <h1 style={{ "--letters": place.name.length }}>{place.name}</h1>
+        <h1 key={place.id} style={{ "--letters": place.name.length }}>{place.name}</h1>
         <p>{t("cover." + place.id)}</p>
-        <div className="guide-actions">
+        <div className="front-links">
           <Link to={"/places/" + place.id}>
             {t("cover.open")} <ArrowUpRight size={21} />
           </Link>
@@ -110,19 +110,19 @@ function Postcards({ places, small }) {
         </div>
       </div>
       {!small ? (
-        <div className="advance">
+        <div className="front-controls">
           <button aria-label={t("escape.prev")} onClick={() => step(-1)}>
             <ArrowLeft />
           </button>
           <span aria-hidden="true">
-            0{current + 1} / 0{cards.length}
+            0{current + 1} <i /> 0{cards.length}
           </span>
           <button aria-label={t("escape.next")} onClick={() => step(1)}>
             <ArrowRight />
           </button>
         </div>
       ) : (
-        <div className="pages">
+        <div className="front-tabs">
           {cards.map((p, i) => (
             <button
               key={p.id}
@@ -143,10 +143,32 @@ function Finder({ places }) {
 
   const [value, setValue] = useState("");
   const [dismissed, setDismissed] = useState(false);
+  const finder = useRef(null);
   const q = dismissed ? "" : normalizeQuery(value);
   const matches = q ? places.filter((p) => matchesPlace(p, q)).slice(0, 3) : [];
+  const hasMatches = matches.length > 0;
+  useEffect(() => {
+    if (!hasMatches) return;
+    const form = finder.current;
+    function reveal() {
+      if (!phone.matches || !form.matches(":focus-within")) return;
+      const bottom = form.querySelector(".suggestions").getBoundingClientRect().bottom;
+      const viewport = window.visualViewport;
+      const visible = viewport ? viewport.height + viewport.offsetTop : window.innerHeight;
+      const tabs = document.querySelector(".phone-tabs")?.getBoundingClientRect();
+      const limit = Math.min(visible, tabs?.height ? tabs.top : visible) - 12;
+      if (bottom > limit) window.scrollBy({top: bottom - limit, behavior: "instant"});
+    }
+    const frame = requestAnimationFrame(reveal);
+    window.visualViewport?.addEventListener("resize", reveal);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.visualViewport?.removeEventListener("resize", reveal);
+    };
+  }, [hasMatches, matches.length]);
   return (
     <form
+      ref={finder}
       className="finder"
       role="search"
       onBlur={event => {
@@ -209,7 +231,7 @@ export default function Hero({ places }) {
   const { t } = useTranslation();
   const [world, setWorld] = useState(false);
   const showingGlobe = world && !small;
-  const picks = [1, 2, 3]
+  const picks = [1, 12, 3]
     .map((id) => places.find((place) => place.id === id))
     .filter(Boolean);
   const title = useRef(null);
@@ -222,7 +244,7 @@ export default function Hero({ places }) {
   }
   return (
     <>
-      <section className="orbit-home" ref={title} tabIndex={-1}>
+      <section className={showingGlobe ? "orbit-home" : "cover-section"} ref={title} tabIndex={-1}>
         {showingGlobe ? (
           <>
             <Suspense fallback={<span className="place-spinner" />}>
@@ -255,9 +277,9 @@ export default function Hero({ places }) {
           <h2 id="discover-title">{t("nav.destinations")}</h2>
           {!showingGlobe && <Finder places={places} />}
         </div>
-        <div className="destination-grid">
+        <div className="photo-index">
           {picks.map((place, index) => (
-            <PlaceCard place={place} key={place.id} index={index} />
+            <PlaceCard editorial place={place} key={place.id} index={index} />
           ))}
         </div>
         <div className="discover-links">

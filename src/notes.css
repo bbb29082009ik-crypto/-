@@ -1,0 +1,44 @@
+.notes-page {
+  width: min(90%, 940px);
+  margin: clamp(44px, 7vw, 104px) auto;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.notes-page h1,
+.notes-page h2 {
+  font: 400 clamp(25px, 3vw, 34px)/1.12 var(--display);
+  letter-spacing: -0.03em;
+}
+.notes-page h1 {
+  font-size: clamp(25px, 8vw, 78px);
+  margin: 0 0 clamp(32px, 5vw, 64px);
+}
+.notes-page section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4vw;
+  padding-block: clamp(24px, 4vw, 42px);
+  border-top: 1px solid var(--border);
+}
+.notes-page p {
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+.notes-page nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+.notes-page a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 720px) {
+  .notes-page section {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

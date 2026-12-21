@@ -17,7 +17,10 @@ export default function Journal({ places }) {
           onChange={(e) => rename(e.target.value)}
           placeholder={t("journal.name")}
         />
-        <p>{t(warning ? "trip.warning" : "journal.local")}</p>
+        <p>
+          {t(warning ? "trip.warning" : "journal.local")}{" "}
+          <Link to="/privacy"><u>{t("nav.privacy")}</u></Link>
+        </p>
       </div>
       <div>
         <div className="shelf-head">
