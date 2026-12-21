@@ -1,17 +1,10 @@
 import { useTranslation } from "react-i18next";
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useSaved } from "./useSaved";
 export default function Journal({ places }) {
   const { t } = useTranslation();
-  const [trips] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("voya-trips-v1") || "[]");
-    } catch {
-      return [];
-    }
-  });
+  const [trips] = useSaved("voya-trips-v1", []);
   const [name, rename, warning] = useSaved("voya-name", "");
   return (
     <section className="journal">

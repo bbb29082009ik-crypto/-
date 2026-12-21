@@ -21,7 +21,7 @@ function Home({ catalog = false }) {
   const { places } = usePlaces();
   const [expanded, setExpanded] = useState(false);
   const [params, setParams] = useSearchParams();
-  const search = params.get("q") || "";
+  const search = (params.get("q") || "").slice(0, 120);
   const category = params.get("category") || "All";
   const sort = params.get("sort") || "sortRecommended";
   const limit = params.get("limit") || "";
@@ -97,12 +97,12 @@ function Home({ catalog = false }) {
 
         <div className="search-box">
           <Search size={20} />
-          <input
+          <input maxLength={120}
             type="search"
             placeholder={t("hero.searchPlaceholder")}
             aria-label={t("hero.searchLabel")}
             value={search}
-            onChange={(event) => update("q", event.target.value)}
+            onChange={(event) => update("q", event.target.value.slice(0, 120))}
           />
         </div>
 

@@ -49,6 +49,7 @@ function PlaceDetails() {
   const handleFavorite = () => {
     if (!place) return;
     const added = toggleFavorite(place.id);
+    if (added === null) return showToast(t("trip.warning"), "info");
     showToast(
       added ? t("fav.added") : t("fav.removed"),
       added ? "success" : "info",

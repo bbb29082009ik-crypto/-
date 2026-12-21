@@ -8,6 +8,12 @@ import countries from "../data/countries.json";
 import { placeMeta } from "../data/placeMeta";
 import { useSaved } from "./useSaved";
 
+function validRates(rates, date) {
+  return Number.isFinite(date) && date > 0 && date <= Date.now() + 86400000 &&
+    rates?.USD === 1 && rates.KGS > 0 && Object.entries(rates).every(([code, rate]) =>
+      /^[A-Z]{3}$/.test(code) && Number.isFinite(rate) && rate > 0);
+}
+
 function useRates() {
   const [state, setState] = useState({ rates: { USD: 1 } });
   useEffect(() => {
@@ -16,6 +22,8 @@ function useRates() {
       let cached;
       try {
         cached = JSON.parse(localStorage.getItem("voya-fx"));
+        if (!validRates(cached?.rates, cached?.date) || !Number.isFinite(cached.saved)
+            || cached.saved > Date.now()) cached = null;
       } catch {
         /* private mode */
       }
@@ -23,8 +31,8 @@ function useRates() {
         if (!cached || Date.now() - cached.saved > 86400000) {
           const data = await fetch("https://open.er-api.com/v6/latest/USD", {
             signal: AbortSignal.timeout(9000),
-          }).then((r) => r.json());
-          if (data.result !== "success" || data.rates?.USD !== 1) throw Error();
+          }).then((r) => r.ok ? r.json() : null);
+          if (data.result !== "success" || !validRates(data.rates, data.time_last_update_unix * 1000)) throw Error();
           cached = {
             saved: Date.now(),
             date: data.time_last_update_unix * 1000,

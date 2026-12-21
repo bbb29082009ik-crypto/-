@@ -3,6 +3,14 @@ import guides from "../data/guides.json";
 import { getLocalizedPlace } from "./placeLocalization";
 import { useTranslation } from "react-i18next";
 
+function validGuide(row) {
+  return Number.isSafeInteger(row?.id) && row.id > 0 &&
+    ["name","country","category","image"].every(k => typeof row[k] === "string" && row[k].trim()) &&
+    ["description","best_time","recommended_duration","cuisine"].every(k =>
+      row[k] == null || typeof row[k] === "string") &&
+    ["attractions","tips"].every(k => Array.isArray(row[k]) && row[k].every(x => typeof x === "string"));
+}
+
 let catalog = guides;
 let request;
 let updated = 0;
@@ -11,10 +19,11 @@ async function refresh() {
   if (!supabase) return catalog;
   const { data } = await supabase
     .from("places")
-    .select("*")
+    .select("id,name,country,category,image,description,attractions,best_time,recommended_duration,cuisine,tips")
     .order("id")
     .abortSignal(AbortSignal.timeout(8000));
-  if (data?.length) {
+  if (Array.isArray(data) && data.length &&
+      data.every(validGuide) && new Set(data.map(row => row.id)).size === data.length) {
     catalog = data;
     updated = Date.now();
   }

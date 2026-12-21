@@ -1,3 +1,4 @@
+import { useSaved } from "./useSaved";
 import { buildDays } from "../lib/pricing";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -10,7 +11,7 @@ export default function RouteBuilder({ place, stops }) {
   const { t } = useTranslation();
   const [picked, setPicked] = useState([]);
   const [length, setLength] = useState(3);
-  const [warning, warn] = useState(false);
+  const [, save, warning] = useSaved("voya-trips-v1", []);
   const navigate = useNavigate();
   const daily = placeMeta[place.id]?.prices.economy;
   function toggle(i) {
@@ -30,14 +31,7 @@ export default function RouteBuilder({ place, stops }) {
       packing: [],
       expenses: [],
     };
-    try {
-      const trips = JSON.parse(localStorage.getItem("voya-trips-v1") || "[]");
-      const next = [trip, ...trips];
-      localStorage.setItem("voya-trips-v1", JSON.stringify(next));
-    } catch {
-      warn(true);
-      return;
-    }
+    if (!save(current => [trip, ...current])) return;
     navigate("/planner?trip=" + trip.id);
   }
   return (

@@ -1,40 +1,20 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext } from "react";
+import { useSaved } from "../travel/useSaved";
 
 const FavoritesContext = createContext(null);
 
 export function FavoritesProvider({ children }) {
-  const [ids, setIds] = useState(() => {
-    try {
-      const stored = localStorage.getItem("voya-favorites");
-      return stored ? JSON.parse(stored) : [];
-    } catch {
-      return [];
-    }
-  });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("voya-favorites", JSON.stringify(ids));
-    } catch {
-      // ignore storage errors
-    }
-  }, [ids]);
-
+  const [ids, save] = useSaved("voya-favorites", []);
   const isFavorite = (id) => ids.includes(id);
-
   const toggleFavorite = (id) => {
-    const added = !ids.includes(id);
-    setIds((prev) => {
-      if (prev.includes(id)) {
-        return prev.filter((item) => item !== id);
-      }
-      return [...prev, id];
-    });
-    return added;
+    const added = !isFavorite(id);
+    const saved = save(current => added
+      ? [...new Set([...current, id])]
+      : current.filter(value => value !== id));
+    return saved ? added : null;
   };
-
-  const removeFavorite = (id) => setIds((prev) => prev.filter((item) => item !== id));
+  const removeFavorite = id => save(current => current.filter(value => value !== id));
 
   return (
     <FavoritesContext.Provider value={{ ids, isFavorite, toggleFavorite, removeFavorite }}>

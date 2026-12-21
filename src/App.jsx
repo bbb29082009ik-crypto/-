@@ -1,4 +1,4 @@
-import { lazy, Suspense, useLayoutEffect } from "react";
+import { Component, lazy, Suspense, useLayoutEffect } from "react";
 import {
   Route,
   Routes,
@@ -84,11 +84,36 @@ function ScrollManager() {
   return null;
 }
 
+class PageBoundary extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    const { t } = this.props;
+    return (
+      <main className="place-state" role="alert">
+        <section className="place-state-card">
+          <h1>{t("common.error")}</h1>
+          <button className="place-button" onClick={() => window.location.reload()}>
+            {t("common.retry")}
+          </button>
+          <a href="/" className="place-button">{t("nav.home")}</a>
+        </section>
+      </main>
+    );
+  }
+}
+
 function App() {
+  const { pathname } = useLocation();
+  const { t } = useTranslation();
   return (
     <>
       <Header />
       <ScrollManager />
+      <PageBoundary key={pathname} t={t}>
       <Suspense
         fallback={
           <div className="place-loading">
@@ -114,6 +139,7 @@ function App() {
         </Routes>
         <PageHead />
       </Suspense>
+      </PageBoundary>
       <Footer />
     </>
   );

@@ -58,7 +58,7 @@ function Items({ kind, rows, update }) {
       ))}
       <form className="bar" onSubmit={add}>
         <input
-          name="label"
+          name="label" maxLength={300}
           required
           aria-label={t("planner." + kind)}
           placeholder={t(
@@ -119,10 +119,11 @@ export default function Planner() {
   const incoming = options.find((o) => o.key === params.toString());
   const [target, choose] = useState(incoming?.key || options[0]?.key);
   const [trips, save, warning] = useSaved("voya-trips-v1", []);
-  const [id, select] = useState(
+  const [selectedId, select] = useState(
     trips.find((x) => x.id === params.get("trip"))?.id ?? trips[0]?.id,
   );
-  const trip = trips.find((item) => item.id === id);
+  const trip = trips.find((item) => item.id === selectedId) ?? trips[0];
+  const id = trip?.id;
   const prices =
     trip?.days.map(
       (day) => placeMeta[day.target.split("=")[1]]?.prices.economy,
@@ -173,7 +174,7 @@ export default function Planner() {
         warn(true);
       }
     }
-    save([next, ...trips]);
+    save(current => [next, ...current]);
     navigate("/planner?trip=" + next.id, { replace: true });
     select(next.id);
     setCreating(false);
@@ -181,13 +182,17 @@ export default function Planner() {
     e.currentTarget.elements.namedItem("title").value = "";
   }
   function change(patch) {
-    save(trips.map((item) => (item.id === id ? { ...item, ...patch } : item)));
+    save(current => current.map(item => {
+      if (item.id !== id) return item;
+      return { ...item, ...(typeof patch === "function" ? patch(item) : patch) };
+    }));
   }
   function editDay(i, patch) {
-    change({
-      days: trip.days.map((d, j) => (i === j ? { ...d, ...patch } : d)),
-    });
+    change(current => ({
+      days: current.days.map((d, j) => (i === j ? { ...d, ...patch } : d)),
+    }));
   }
+  const [activeDay, activate] = useState(null);
   const choices = options.map((o) => (
     <option value={o.key} key={o.key}>
       {o.name}
@@ -212,7 +217,7 @@ export default function Planner() {
           <label>
             {t("planner.newTrip")}
             <input
-              name="title"
+              name="title" maxLength={500}
               placeholder={t("planner.tripTitlePlaceholder")}
             />
           </label>
@@ -304,7 +309,7 @@ export default function Planner() {
                 <label>
                   {t("planner.tripTitle")}
                   <input
-                    value={trip.title}
+                    maxLength={500} value={trip.title}
                     onChange={(e) => change({ title: e.target.value })}
                   />
                 </label>
@@ -347,15 +352,20 @@ export default function Planner() {
                     </div>
                     <select
                       aria-label={t("planner.choosePlace")}
+                      onPointerDown={() => activate(i)}
+                      onFocus={() => activate(i)}
+                      onBlur={() => activate(null)}
                       value={day.target}
                       onChange={(e) => editDay(i, { target: e.target.value })}
                     >
-                      {choices}
+                      {activeDay === i || trip.days.length <= 10 ? choices : (
+                        <option value={day.target}>{options.find(o => o.key === day.target)?.name}</option>
+                      )}
                     </select>
                     <textarea
                       aria-label={t("planner.dayTitle")}
                       rows={3}
-                      value={day.note}
+                      maxLength={5000} value={day.note}
                       placeholder={t("planner.itemPlaceholder")}
                       onChange={(e) => editDay(i, { note: e.target.value })}
                     />
@@ -393,7 +403,7 @@ export default function Planner() {
                 onClick={() => {
                   if (window.confirm(t("planner.deleteConfirm"))) {
                     const rest = trips.filter((x) => x.id !== id);
-                    save(rest);
+                    save(current => current.filter(x => x.id !== id));
                     select(rest[0]?.id);
                   }
                 }}

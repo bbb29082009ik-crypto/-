@@ -12,6 +12,9 @@ import { ThemeProvider } from "./context/ThemeContext";
 import { ToastProvider } from "./context/ToastContext";
 import { FavoritesProvider } from "./context/FavoritesContext";
 
+const font = document.getElementById("voya-font");
+if (font) font.media = "all";
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <ThemeProvider>

@@ -27,9 +27,13 @@ export default function Weather({ coords }) {
       "&current=temperature_2m,weather_code&timezone=auto";
     let active = true;
     fetch(url, { signal: abort.signal })
-      .then((res) => res.json())
+      .then((res) => res.ok ? res.json() : null)
       .then((data) => {
-        if (active) setCurrent(data.current ?? false);
+        const value = data?.current;
+        const valid = typeof value?.time === "string" && Number.isFinite(Date.parse(value.time))
+          && Number.isFinite(value.temperature_2m) && Number.isInteger(value.weather_code)
+          && value.weather_code >= 0 && value.weather_code <= 99;
+        if (active) setCurrent(valid ? value : false);
       })
       .catch(() => {
         if (active) setCurrent(false);

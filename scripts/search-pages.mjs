@@ -23,3 +23,9 @@ for (const [path,name] of pages) {
 const urls = [...pages.keys()].map(path=>'<url><loc>'+origin+path+'</loc></url>');
 await writeFile("dist/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.join("\n")+'\n</urlset>');
 await writeFile("dist/robots.txt","User-agent: *\nAllow: /\nSitemap: "+origin+"/sitemap.xml\n");
+
+// Personal pages have no public canonical URL, even before React starts.
+for (const [slug, title] of [["planner", "Trip planner"], ["favorites", "Saved trips and favorites"], ["404", "Page not found"]]) {
+  const head = '<title>' + title + ' · Voya</title>\n    <meta name="robots" content="noindex">';
+  await writeFile("dist/" + slug + ".html", template.replace("<title>Voya</title>", head));
+}

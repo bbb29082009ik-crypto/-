@@ -84,6 +84,11 @@ function Postcards({ places, small }) {
             decoded.current = photo;
             event.currentTarget.classList.add("ready");
           }}
+          onError={event => {
+            event.currentTarget.hidden = true;
+            decoded.current = null;
+            setPrevious(null);
+          }}
           src={photo}
           fetchPriority="high"
         />
@@ -161,12 +166,12 @@ function Finder({ places }) {
       action="/destinations"
       onSubmit={(event) => {
         event.preventDefault();
-        navigate("/destinations?q=" + encodeURIComponent(value.trim()));
+        navigate("/destinations?" + new URLSearchParams({ q: value.trim() }));
       }}
     >
       <Search size={22} />
       <input
-        type="search"
+        type="search" maxLength={120}
         aria-label={t("hero.searchLabel")}
         value={value}
         onFocus={() => setDismissed(false)}
@@ -177,7 +182,7 @@ function Finder({ places }) {
           }
         }}
         onChange={(e) => {
-          setValue(e.target.value);
+          setValue(e.target.value.slice(0, 120));
           setDismissed(false);
         }}
         placeholder={t("hero.searchPlaceholder")}

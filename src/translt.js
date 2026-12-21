@@ -6,7 +6,8 @@ import ky from "./locales/ky.js";
 
 const storedLanguage = (() => {
   try {
-    return localStorage.getItem("voya-language");
+    const lang = localStorage.getItem("voya-language");
+    return ["en", "ru", "ky"].includes(lang) ? lang : null;
   } catch {
     return null;
   }

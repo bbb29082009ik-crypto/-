@@ -17,6 +17,7 @@ function PlaceCard({ place, index }) {
     event.preventDefault();
     event.stopPropagation();
     const added = toggleFavorite(place.id);
+    if (added === null) return showToast(t("trip.warning"), "info");
     showToast(
       added ? t("fav.added") : t("fav.removed"),
       added ? "success" : "info",
