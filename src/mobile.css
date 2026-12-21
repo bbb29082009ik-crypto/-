@@ -1,4 +1,4 @@
-.phone-tabs,.phone-filter-bar,.phone-dots {display:none}
+.phone-tabs,.phone-filter-bar {display:none}
 
 @media(max-width:740px) {
   :root {
@@ -35,10 +35,10 @@
   .toast {margin:auto;min-height:50px;pointer-events:auto}
   .toast button {width:40px;height:40px}
 
-  .travel,.section.catalog,.section,.about-section {padding:28px var(--side);width:100%;margin:0}
+  .travel,.section.catalog,.section {padding:28px var(--side);width:100%;margin:0}
   .section-heading {gap:12px;margin-bottom:20px}
   .section-heading>p,.catalog .eyebrow,.destinations .eyebrow {display:none}
-  .section-heading h2,.section.catalog h1,.travel h1,.about-section h2,.place-body h2,.place-section-head h2 {font-size:clamp(27px,7.5vw,38px);line-height:1.15;margin:0;overflow-wrap:anywhere}
+  .section-heading h2,.section.catalog h1,.travel h1,.place-body h2,.place-section-head h2 {font-size:clamp(27px,7.5vw,38px);line-height:1.15;margin:0;overflow-wrap:anywhere}
   .travel h1 {margin:8px 0 18px}
   .section .search-box {max-width:100%;margin-bottom:12px;padding:13px 15px;border-radius:16px}
   .search-box input {font-size:16px;min-width:0}

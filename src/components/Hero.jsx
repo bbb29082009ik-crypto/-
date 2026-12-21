@@ -53,7 +53,7 @@ function Postcards({ places, small }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.resolvedLanguage;
   const column = lang === "ru" ? 2 : lang === "ky" ? 3 : 4;
-  const label = {ru:"Один день", ky:"Бир күн", en:"One day"}[lang] || "One day";
+  const label = t("cover.day");
 
   const [index, setIndex] = useState(0);
   const start = useRef(null);

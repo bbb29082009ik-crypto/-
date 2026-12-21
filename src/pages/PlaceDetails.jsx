@@ -82,11 +82,10 @@ function PlaceDetails() {
   }
 
   const placeData = localizedPlace;
-  const image = [12, 19, 2, 3].includes(place.id)
-    ? "/post" + id + ".webp"
-    : place.id === 1
-      ? "/place1.webp"
-      : placeData.image?.trim();
+  const hasLargePhoto = [12, 19, 2, 3].includes(place.id);
+  const image = hasLargePhoto || place.id === 1
+    ? `/place${place.id}.webp`
+    : placeData.image?.trim();
   const description = placeData.description?.trim();
   const attractions = Array.isArray(placeData.attractions)
     ? placeData.attractions.filter(Boolean)
@@ -110,6 +109,9 @@ function PlaceDetails() {
           <motion.img
             className="place-hero-image"
             src={image}
+            srcSet={hasLargePhoto ? `${image} 800w, /post${place.id}.webp 1800w` : undefined}
+            sizes={hasLargePhoto ? "100vw" : undefined}
+            fetchPriority="high"
             onError={(e) => {
               e.currentTarget.hidden = true;
             }}

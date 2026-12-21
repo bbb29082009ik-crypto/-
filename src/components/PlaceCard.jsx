@@ -40,13 +40,12 @@ function PlaceCard({ place, index, editorial = false }) {
           <img
             key={place.image}
             src={
-              editorial && index === 0 && place.id !== 1 ? "/post" + place.id + ".webp" :
               [1, 2, 3, 12, 19].includes(place.id)
                 ? "/place" + place.id + ".webp"
                 : place.image?.trim()
             }
             alt={place.name}
-            loading={editorial || index < 2 ? "eager" : "lazy"}
+            loading={!editorial && index < 2 ? "eager" : "lazy"}
             decoding="async"
             onLoad={(e) => e.currentTarget.classList.add("photo-ready")}
             onError={(event) => {
