@@ -4,36 +4,6 @@
 #root .logo { font-weight:800; letter-spacing:-.065em; font-size:30px }
 #root .nav.nav-open { border-radius:6px; box-shadow:0 10px 35px #0002 }
 .cover-section { outline:none; margin-inline:var(--gutter) }
-.front-cover {
-  position:relative; isolation:isolate; display:flex; align-items:flex-end;
-  justify-content:space-between; gap:22px; color:var(--cream);
-  padding:clamp(36px,4vw,92px); min-height:clamp(470px,69svh,920px);
-  background:#172927; touch-action:pan-y pinch-zoom;
-}
-.front-photo,.front-photo img,.front-photo:after { position:absolute; inset:0; width:100%; height:100% }
-.front-photo { z-index:-1; overflow:hidden }
-.front-photo img { object-fit:cover; object-position:50% 52%; pointer-events:none }
-.front-cover[data-place="2"] img { object-position:50% 42% }
-.front-photo:after {
-  content:""; background:linear-gradient(90deg,#0c131935,transparent 72%),linear-gradient(0deg,#060d11ad,transparent 68%);
-}
-.front-photo .next-shot:not(.ready) {opacity:0}
-.front-copy { min-width:0; }
-.front-copy > span {display:flex;align-items:center;gap:12px; font-size:13px; font-weight:650;letter-spacing:.19em;text-transform:uppercase}
-.front-copy > span:before {content:""; width:10px;height:10px;border-radius:50%;background:#ffb46b}
-.front-copy h1 { font:400 min(11vw,calc(113vw / var(--letters)),195px)/1.04 var(--display); letter-spacing:-.027em; margin:12px 0 18px; overflow-wrap:anywhere }
-.front-copy p {max-width:40ch;font-size:clamp(16px,1.33vw,23px);line-height:1.5;text-wrap:pretty; font-weight:500}
-.front-links,.front-controls,.front-controls span,.front-links a {display:flex;align-items:center}
-.front-links {gap:clamp(16px,2vw,34px);margin-top:30px;flex-wrap:wrap}
-.front-links a {min-height:48px;gap:22px;font-size:15px;font-weight:650;white-space:nowrap}
-.front-links a:first-child {padding:0 24px;background:var(--cream);color:#172720;border-radius:3px}
-.front-links a:first-child:hover {background:#ffe4b1}
-.front-links .guide-rate {font-weight:500; text-decoration:underline; text-underline-offset:5px; text-decoration-color:#fff7}
-.front-controls {gap:18px}
-.front-controls span {font:500 13px/1 Manrope,Arial,sans-serif;gap:12px;font-variant-numeric:tabular-nums}
-.front-controls i {height:1px;width:52px;background:#fffa}
-.front-controls button {display:grid;place-items:center;width:48px;height:48px;color:inherit;background:none;border-radius:50%;border:1px solid #fff9}
-.front-controls button:hover {background:var(--cream);color:var(--ink)}
 .landing .discover {border:0;margin:0 auto;padding:clamp(40px,5vw,98px) 0 44px}
 .discover .discover-top {margin-bottom:clamp(25px,3vw,55px)}
 .discover .discover-top h2 {font-size:clamp(38px,4.6vw,84px);letter-spacing:-.028em}
@@ -77,9 +47,6 @@
 #root .destination-grid .destination-card, #root .travel .panel, #root .about-card, #root .price-card, #root .place-essentials-card {border-radius:5px;box-shadow:none}
 #root .destination-grid .favorite-button {backdrop-filter:none;background:#101917a8;width:44px;height:44px;border:0}
 @media(min-width:741px) and (max-width:1060px){
- .front-controls {gap:8px}
- .front-controls i {width:24px}
- .front-copy h1 {font-size:min(11vw,calc(90vw / var(--letters)))}
  .photo-index {gap:20px}
  .index-link {gap:14px}
  .index-info p {font-size:14px}
@@ -87,19 +54,6 @@
 @media(max-width:740px){
  :root { --gutter:var(--side) }
  #root .logo {font-size:24px}
- .front-cover {min-height:clamp(390px,calc(100svh - var(--bar-height) - var(--tabs-height) - 134px),810px);padding:52px 5% 60px}
- .front-copy {width:100%}
- .front-copy > span {font-size:11px;gap:8px}
- .front-copy > span:before {width:7px;height:7px}
- .front-copy h1 {font-size:min(17vw,calc(139vw / var(--letters)));line-height:1.1;margin:9px 0 12px}
- .front-copy p {font-size:15px;line-height:1.42}
- .front-links {gap:12px;margin-top:20px;justify-content:space-between}
- .front-links a {font-size:clamp(12px,3.4vw,15px);gap:8px;min-height:44px}
- .front-links a:first-child {padding:0 14px}
- .front-tabs {position:absolute;left:5%;right:5%;bottom:5px;display:flex;gap:5px}
- .front-tabs button {height:44px;flex:1;background:transparent}
- .front-tabs button:after {content:"";display:block;height:2px;background:#ffffff61}
- .front-tabs button[aria-current=true]:after {background:var(--cream)}
  .landing .discover {width:auto;margin-inline:var(--gutter);padding:26px 0 22px}
  .discover .discover-top {gap:10px}
  .discover .discover-top h2 {font-size:35px}
@@ -121,11 +75,6 @@
  .imprint a:last-child {grid-area:1/2}
  .landscape-type {margin:24px 0}
 }
-@media(max-width:740px) and (orientation:landscape) and (max-height:480px){
- .front-cover {min-height:280px;padding:26px 5% 45px}
- .front-copy p{display:none}
- .front-copy h1 {font-size:46px}
-}
 @media(prefers-reduced-motion:no-preference){
  .front-photo img {transition:opacity .42s ease-out,translate .45s ease;translate:var(--pan,0%) 0;scale:1.02}
  .front-copy h1 {animation:guide-enter .35s ease-out both}
@@ -134,15 +83,52 @@
   @keyframes passage {from{transform:translateY(-55px)}to{transform:translateY(55px)}}
  }
 }
-@media(max-width:365px){
- .front-links a:first-child {padding-inline:10px;gap:5px}
- .front-links a:first-child svg {width:17px}
-}
 .finder .suggestions {border-radius:4px}
 .finder .suggestions a {border-radius:2px}
 @media(max-width:740px){
  .front-cover[data-place="12"] img {object-position:68% center}
- .front-cover .front-photo:after {background:linear-gradient(0deg,#041313eb,#07131675 43%,transparent 75%)}
  .finder .suggestions {max-height:154px;overflow-y:auto;padding:4px}
  .finder .suggestions a {padding:6px;min-height:46px}
+}
+
+/* A day in the city */
+.front-cover {
+  --stamp:#b73519;
+  display:grid;grid-template-columns:56% 1fr;column-gap:5vw;
+  position:relative;touch-action:pan-y pinch-zoom;color:var(--text);
+}
+[data-theme="dark"] .front-cover {--stamp:#ff956e}
+.front-photo {position:relative;overflow:hidden;background:var(--surface-2);min-height:clamp(440px,41vw,75svh)}
+.front-photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.front-photo .next-shot:not(.ready) {opacity:0}
+.front-copy {align-self:center;min-width:0;padding:32px 0}
+.front-copy>span,.front-controls span,.front-copy time {font:500 14px/1.3 'Courier New',monospace}
+.front-copy>span {color:var(--stamp);font-weight:bold;text-transform:uppercase;letter-spacing:.075em}
+.front-copy h1 {font:750 min(7vw,calc(52vw / var(--letters)))/1.12 Manrope,Arial,sans-serif;letter-spacing:-.065em;margin:12px 0 2.6vw}
+.front-copy ol {padding:0;list-style:none;margin:0;border-bottom:1px solid var(--border)}
+.front-copy li {border-top:1px solid var(--border)}
+.front-copy li a {display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1.6vw;padding:1.25em 0;line-height:1.35;font-size:clamp(15px,1.25vw,22px)}
+.front-copy time {color:var(--text-muted)}
+.front-copy li a:hover,.front-links a:hover {color:var(--stamp)}
+.front-links {display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin-top:2.5vw}
+.front-links a {display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;min-height:44px}
+.front-links .guide-rate {color:var(--text-muted);font-size:14px;font-weight:500}
+.front-controls {position:absolute;left:0;bottom:0;background:var(--bg);display:flex;align-items:center;gap:8px}
+.front-controls button {width:52px;height:52px;background:none;color:inherit;display:grid;place-items:center}
+.front-controls button:hover {color:var(--stamp)}
+@media(max-width:980px) {
+ .front-cover {grid-template-columns:49% 1fr;gap:3vw}
+ .front-links a {font-size:14px;gap:6px}
+ .front-copy li a {padding:15px 0}
+}
+@media(max-width:740px){
+ .front-cover {display:block}
+ .front-photo {height:clamp(210px,40svh,420px);min-height:0}
+ .front-controls {bottom:auto;top:clamp(210px,40svh,420px);transform:translateY(-100%);gap:2px}
+ .front-controls button {width:44px;height:44px}
+ .front-controls span,.front-copy>span {font-size:12px}
+ .front-copy {padding:20px 0 0;display:flex;flex-direction:column}
+ .front-copy h1 {font-size:min(14vw,calc(132vw / var(--letters)));margin:6px 0 18px}
+ .front-copy li a {gap:14px;padding:13px 0}
+ .front-links {margin-top:10px}
 }

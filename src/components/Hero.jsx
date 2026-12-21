@@ -21,8 +21,39 @@ function subscribe(callback) {
   return () => phone.removeEventListener("change", callback);
 }
 
+const days = {
+  2: [
+    ["08:00","Fushimi Inari Taisha","Ворота Фусими Инари","Фусими Инари дарбазалары","Fushimi Inari gates"],
+    ["13:00","Nishiki Market","Обед на рынке Нисики","Нисики базарында түшкү тамак","Lunch at Nishiki Market"],
+    ["18:00","Hanamikoji Street Kyoto","Фонари на Ханамикодзи","Ханамикодзи көчөсүндөгү чырактар","Lanterns on Hanamikoji Street"]
+  ],
+  19: [
+    ["09:00","Interlaken Ost","Вокзал Интерлакен-Ост","Интерлакен-Ост бекети","Interlaken Ost station"],
+    ["11:00","Lauterbrunnen","Долина Лаутербруннен","Лаутербруннен өрөөнү","Lauterbrunnen valley"],
+    ["15:00","Staubbach Falls","Водопад Штауббах","Штауббах шаркыратмасы","Staubbach Falls"]
+  ],
+  12: [
+    ["06:00","Goreme Sunrise Point","Рассвет над Гёреме","Гөремеде таңдын атышы","Sunrise over Göreme"],
+    ["10:00","Goreme Open Air Museum","Скальные церкви Гёреме","Гөремедеги аска чиркөөлөрү","Rock churches of Göreme"],
+    ["16:00","Uchisar Castle","Крепость Учхисар","Учхисар чеби","Uçhisar Castle"]
+  ],
+  3: [
+    ["08:30","Ortisei Seceda","Подъёмник в Ортизеи","Ортизейдеги асма жол","Cable car in Ortisei"],
+    ["11:00","Seceda","Вид с хребта Сечеда","Сечедадан көрүнгөн тоолор","Views from Seceda ridge"],
+    ["16:00","Piazza Sant Antonio Ortisei","Кофе в центре Ортизеи","Ортизейдин борборунда кофе","Coffee in Ortisei"]
+  ],
+  1: [
+    ["08:00","Ulun Danu Beratan","Храм Улун-Дану","Улун-Дану храмы","Ulun Danu temple"],
+    ["11:00","Candikuning Market","Фрукты на рынке Чандикунинг","Чандикунинг базарындагы жемиштер","Fruit at Candikuning market"],
+    ["14:00","Bali Botanic Garden","Ботанический сад Бали","Балинин ботаникалык багы","Bali Botanic Garden"]
+  ]
+};
+
 function Postcards({ places, small }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.resolvedLanguage;
+  const column = lang === "ru" ? 2 : lang === "ky" ? 3 : 4;
+  const label = {ru:"Один день", ky:"Бир күн", en:"One day"}[lang] || "One day";
 
   const [index, setIndex] = useState(0);
   const start = useRef(null);
@@ -78,7 +109,7 @@ function Postcards({ places, small }) {
         {previous && previous !== photo && <img className="last-shot" src={previous} alt="" />}
         <img
           key={photo}
-          alt=""
+          alt={place.name}
           className={previous ? "next-shot" : ""}
           onLoad={event => {
             decoded.current = photo;
@@ -94,11 +125,20 @@ function Postcards({ places, small }) {
         />
       </div>
       <div className="front-copy" aria-live="polite" aria-atomic="true">
-        <span>
-          {place.country === place.name ? t("area.Europe") : place.country}
-        </span>
+        <span>{label} / {place.country === place.name ? t("area.Europe") : place.country}</span>
         <h1 key={place.id} style={{ "--letters": place.name.length }}>{place.name}</h1>
-        <p>{t("cover." + place.id)}</p>
+        <ol>
+          {days[place.id].map(stop => (
+            <li key={stop[0]}>
+              <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(stop[1])}
+                 target="_blank" rel="noopener noreferrer">
+                <time>{stop[0]}</time>
+                {stop[column]}
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ol>
         <div className="front-links">
           <Link to={"/places/" + place.id}>
             {t("cover.open")} <ArrowUpRight size={21} />
@@ -109,30 +149,11 @@ function Postcards({ places, small }) {
           </Link>}
         </div>
       </div>
-      {!small ? (
-        <div className="front-controls">
-          <button aria-label={t("escape.prev")} onClick={() => step(-1)}>
-            <ArrowLeft />
-          </button>
-          <span aria-hidden="true">
-            0{current + 1} <i /> 0{cards.length}
-          </span>
-          <button aria-label={t("escape.next")} onClick={() => step(1)}>
-            <ArrowRight />
-          </button>
-        </div>
-      ) : (
-        <div className="front-tabs">
-          {cards.map((p, i) => (
-            <button
-              key={p.id}
-              aria-label={p.name}
-              aria-current={p === place}
-              onClick={() => selectCard(i)}
-            />
-          ))}
-        </div>
-      )}
+      <div className="front-controls">
+        <button aria-label={t("escape.prev")} onClick={() => step(-1)}><ArrowLeft /></button>
+        <span aria-hidden="true">0{current+1} / 0{cards.length}</span>
+        <button aria-label={t("escape.next")} onClick={() => step(1)}><ArrowRight /></button>
+      </div>
     </article>
   );
 }
