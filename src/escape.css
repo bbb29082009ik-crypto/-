@@ -1,5 +1,4 @@
 :root {
-  --mint: #ffe184;
   --bar-height: 82px;
   color-scheme: light;
 }
@@ -39,7 +38,7 @@
 .header-actions {
   gap: 6px;
 }
-.header :is(.menu-button, .icon-button, .header-button, .header-actions select), .spin {
+.header :is(.menu-button, .icon-button, .header-button), .spin {
   display: grid;
   place-items: center;
   width: 44px;
@@ -50,13 +49,6 @@
   color: var(--text);
   padding: 0;
   transition: background 0.22s;
-}
-.header .header-actions select {
-  width: 70px;
-  border-radius: 24px;
-  padding-inline: 12px 6px;
-  font-size: 14px;
-  cursor: pointer;
 }
 .header :is(.menu-button, .icon-button, .header-button):hover,
 .spin:hover {
@@ -214,8 +206,8 @@
   border-radius: 50px;
   width: 51px;
   height: 51px;
-  background: var(--mint);
-  color: #041c19;
+  background: var(--highlight);
+  color: var(--ink);
   transition: transform 0.2s;
 }
 .finder button:hover {
@@ -282,11 +274,6 @@
   }
   .header .logo svg {
     width: 23px;
-  }
-  .header .header-actions select {
-    width: 60px;
-    font-size: 14px;
-    padding-left: 8px;
   }
   .header .nav.nav-open {
     max-height: calc(100dvh - var(--bar-height) - var(--tabs-height));
@@ -368,7 +355,7 @@
   overflow-wrap: anywhere;
 }
 .destination-grid .destination-info .daily {
-  color: var(--mint);
+  color: var(--highlight);
   margin: 6px 0;
 }
 .destination-grid .destination-card > .favorite-button {
@@ -379,8 +366,8 @@
   z-index: 3;
 }
 .destination-grid .destination-card > .favorite-button.is-active {
-  color: var(--mint);
-  background: #041b20cf;
+  color: var(--highlight);
+  background: #0c1426df;
 }
 .travel :is(.panel, .atlas-grid article, .facts > div),
 .about-card,
@@ -392,10 +379,6 @@
 .travel .atlas-grid article:hover {
   border-color: var(--accent);
   background: var(--bg-soft);
-}
-.travel .bill {
-  border: none;
-  color: white;
 }
 .travel .day {
   border-left: 3px solid var(--accent);
@@ -468,9 +451,6 @@
 }
 
 /* Full-bleed travel covers */
-.finder button {
-  color: #181710;
-}
 .world-toggle {
   display: flex;
   align-items: center;

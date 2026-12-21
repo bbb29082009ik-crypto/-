@@ -100,12 +100,7 @@ function Postcards({ places, small }) {
         start.current = null;
       }}
     >
-      <div className="front-photo" onPointerMove={(event) => {
-        if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        const frame = event.currentTarget;
-        const box = frame.getBoundingClientRect();
-        frame.style.setProperty("--pan", (0.5-(event.clientX-box.left)/box.width)*1.6 + "%");
-      }} onPointerLeave={event => event.currentTarget.style.removeProperty("--pan")}>
+      <div className="front-photo">
         {previous && previous !== photo && <img className="last-shot" src={previous} alt="" />}
         <img
           key={photo}
@@ -134,7 +129,6 @@ function Postcards({ places, small }) {
                  target="_blank" rel="noopener noreferrer">
                 <time>{stop[0]}</time>
                 {stop[column]}
-                <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </li>
           ))}

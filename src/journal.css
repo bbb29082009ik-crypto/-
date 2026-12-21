@@ -1,9 +1,6 @@
 /* Printed headings, quiet controls and a continuous photographic cover. */
 :root {
-  --ink: #151710;
-  --paper: #ffe184;
   --display: Georgia, "Times New Roman", serif;
-  --radius: 10px;
 }
 body {
   font-family: Manrope, Arial, sans-serif;
@@ -68,7 +65,7 @@ body
   box-shadow: none;
 }
 .travel .bill {
-  background: var(--paper);
+  background: var(--highlight);
   color: var(--ink);
 }
 .travel .bill :is(p, span, label, strong) {
@@ -345,7 +342,7 @@ body
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 20px;
-  background: #283128;
+  background: #17243d;
   color: white;
   padding: clamp(22px, 4vw, 60px);
   border-radius: 12px;
@@ -383,7 +380,7 @@ body
   margin: 0 0 5px;
 }
 .trip-cover a {
-  color: var(--paper);
+  color: var(--highlight);
 }
 .journal {
   display: grid;
@@ -473,14 +470,14 @@ body
   font-variant-numeric: tabular-nums;
 }
 .destination-grid .destination-image {
-  background: linear-gradient(135deg, #294642, #19282d);
+  background: linear-gradient(135deg, #253967, #131e37);
   display: grid;
   place-items: center;
 }
 .destination-grid .destination-image .photo-icon {
   display: block;
   opacity: 0.55;
-  color: #f7e9bc;
+  color: #d6e5ff;
   position: absolute;
   top: 30%;
   left: calc(50% - 16px);
@@ -722,30 +719,6 @@ button.place-back {
   }
 }
 
-/* Travel journal — compact controls, photography and readable figures. */
-:root {
-  --accent: #81501b;
-  --accent-soft: #f6ebd7;
-  --bg: #faf8f2;
-  --bg-soft: #efeee6;
-  --text: #172920;
-  --text-muted: #475b51;
-  --border: #dedfd4;
-  --mint: #ffda85;
-  --paper: #ffda85;
-}
-[data-theme="dark"] {
-  --bg: #101816;
-  --surface: #182320;
-  --surface-2: #22302b;
-  --bg-soft: #202d27;
-  --text: #f8f5eb;
-  --text-muted: #c1ccc5;
-  --border: #35443e;
-  --accent: var(--paper);
-  --accent-soft: #383323;
-}
-.header .logo { letter-spacing: -.045em; }
 .discover { margin-top: clamp(20px,4vh,46px); border-top: 1px solid var(--border); }
 .discover-top h2 { font-size: clamp(32px,3.25vw,66px); }
 .discover .finder { background: var(--surface); border: 1px solid var(--border); }
@@ -754,7 +727,6 @@ button.place-back {
 .price-note a { display: inline-block; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .travel .panel, .place-prices .price-card, .place-essentials .place-essentials-card { border-radius: 16px; }
 .travel .panel:not(.bill) { background: var(--surface); }
-.travel .bill { background: var(--paper); }
 .travel .bill .place-button { margin-top: 18px; }
 .travel .bill strong { font: 500 clamp(30px,3.6vw,64px)/1.15 var(--display); letter-spacing: -.035em; overflow-wrap: anywhere; }
 .travel .fields { row-gap: 18px; }
