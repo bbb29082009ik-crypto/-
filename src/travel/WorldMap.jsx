@@ -89,11 +89,8 @@ export default function WorldMap() {
       label.textContent = p.name;
       L.circleMarker(p.pos, {
         radius: p.id === selected ? 12 : (L.Browser.touch ? 9 : 6),
-        fillColor: p.fav
-          ? "#c84656"
-          : p.id === selected
-            ? "#be6200"
-            : "#145845",
+        fillColor: p.id === selected ? "#ed800f" : p.fav ? "#c82356" : "#214cd2",
+        className: p.id === selected ? "map-selected" : p.fav ? "map-saved" : "map-pin",
         color: "white",
         weight: 2,
         fillOpacity: 1,
@@ -114,11 +111,12 @@ export default function WorldMap() {
   return (
     <main className="travel">
       <h1>{t("map.eyebrow")}</h1>
-      <div className="catalog-tools">
+      <div className="catalog-tools map-controls">
         {["destinations", "countries", "favorites"].map((k) => (
           <button
             className={"filter " + (mode === k ? "active" : "")}
             key={k}
+            aria-pressed={mode === k}
             onClick={() => {
               setMode(k);
               setSelected(null);

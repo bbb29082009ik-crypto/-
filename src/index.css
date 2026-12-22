@@ -48,7 +48,6 @@ html, body, #root {
 }
 
 body {
-  min-width: 320px;
   font-family: "Manrope", sans-serif;
   color: var(--text);
   background: var(--bg);

@@ -128,6 +128,7 @@ export default function Budget() {
       {t("budget." + field)}
       <input
         type="number"
+        inputMode={min ? "numeric" : "decimal"}
         step={min ? 1 : "0.01"}
         min={min}
         value={form[field]}
@@ -184,7 +185,7 @@ export default function Budget() {
             </select>
           </label>
           {placeMeta[key] && (
-            <div className="bar">
+            <div className="bar budget-levels">
               {["economy", "comfort", "luxury"].map((k) => (
                 <button
                   className={tier === k ? "chosen" : ""}
@@ -266,6 +267,7 @@ export default function Budget() {
           <div className="catalog-tools">
             <input
               type="number"
+              inputMode="decimal"
               min="0"
               aria-label={t("trip.amount")}
               value={amount}

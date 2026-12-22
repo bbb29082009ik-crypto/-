@@ -39,11 +39,7 @@ function PlaceCard({ place, index, editorial = false }) {
           <MountainSnow aria-hidden="true" className="photo-icon" size={32} />
           <img
             key={place.image}
-            src={
-              [1, 2, 3, 12, 19].includes(place.id)
-                ? "/place" + place.id + ".webp"
-                : place.image?.trim()
-            }
+            src={place.image}
             alt={place.name}
             loading={!editorial && index < 2 ? "eager" : "lazy"}
             decoding="async"

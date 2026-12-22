@@ -231,7 +231,7 @@ function Finder({ places }) {
         <div className="suggestions">
           {matches.map((p) => (
             <Link key={p.id} to={"/places/" + p.id}>
-              {[1, 2, 3, 12, 19].includes(p.id) && <img src={"/place"+p.id+".webp"} width="42" height="42" alt="" />}
+              {p.image && <img src={p.image} width="42" height="42" alt="" />}
               <span>{p.name} · {p.country}</span> <ArrowUpRight size={16} />
             </Link>
           ))}
@@ -280,7 +280,10 @@ export default function Hero({ places }) {
             </div>
           </>
         ) : (
-          <Postcards places={places} small={small} />
+          <>
+            {small && <Finder places={places} />}
+            <Postcards places={places} small={small} />
+          </>
         )}
       </section>
       <section
@@ -290,7 +293,7 @@ export default function Hero({ places }) {
       >
         <div className="discover-top">
           <h2 id="discover-title">{t("nav.destinations")}</h2>
-          {!showingGlobe && <Finder places={places} />}
+          {!small && !showingGlobe && <Finder places={places} />}
         </div>
         <div className="photo-index">
           {picks.map((place, index) => (

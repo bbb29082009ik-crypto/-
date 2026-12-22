@@ -115,13 +115,214 @@
  .front-copy li a {padding:15px 0}
 }
 @media(max-width:740px){
- .front-cover {display:block}
- .front-photo {height:clamp(210px,40svh,420px);min-height:0}
- .front-controls {bottom:auto;top:clamp(210px,40svh,420px);transform:translateY(-100%);gap:2px}
+ .front-cover {display:block;--cover-height:clamp(150px,28svh,310px)}
+ .front-photo {height:var(--cover-height);min-height:0}
+ .front-controls {bottom:auto;top:var(--cover-height);transform:translateY(-100%);gap:2px}
  .front-controls button {width:44px;height:44px}
  .front-controls span,.front-copy>span {font-size:12px}
  .front-copy {padding:20px 0 0;display:flex;flex-direction:column}
  .front-copy h1 {font-size:min(14vw,calc(124vw / var(--letters)));margin:6px 0 18px}
  .front-copy li a {gap:14px;padding:13px 0}
  .front-links {margin-top:10px}
+}
+
+/* Interface headings use the cover typeface. Place names retain the editorial serif. */
+#root :is(.travel h1, .section.catalog h1, .discover-top h2, .favorites-page .section-heading h2,
+  .account h1, .about-hero h1, .notes-page h1) {
+  font-family: Manrope, Arial, sans-serif;
+  font-weight: 750;
+  letter-spacing: -.055em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+#root input::placeholder, #root textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+.trip-start {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 22px 0;
+}
+.trip-preview {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  padding: clamp(18px, 3vw, 48px);
+  color: white;
+  background: var(--ink);
+}
+.trip-preview img, .trip-preview::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.trip-preview::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(transparent 25%, #071123cf), linear-gradient(220deg,#07112366,transparent 50%);
+}
+.trip-preview svg { position: absolute; right: 5%; top: 10%; width: 34%; max-width: 180px; }
+.trip-preview strong { font: 400 clamp(28px, 4vw, 64px)/1.1 var(--display); }
+.trip-create {
+  display: grid;
+  gap: 18px;
+  padding: clamp(22px, 4vw, 72px);
+  align-content: center;
+}
+.trip-start > *, .trip-create > * { min-width: 0; }
+.trip-create label { display: grid; gap: 7px; font-size: 14px; font-weight: 650; }
+.trip-book .trip-create p { margin: 0; font-size: 16px; line-height: 1.5; }
+#root .trip-create :is(input, select, button) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  border-radius: 7px;
+  font-size: 16px;
+}
+#root .trip-create :is(input, select) { background: var(--bg); }
+#root .trip-create button:hover { background: var(--accent-hover); }
+@media (max-width: 740px) {
+  .cover-section > .finder {
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 0 0 0 14px;
+    gap: 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    z-index: 5;
+  }
+  .cover-section > .finder input { font-size: 16px; }
+  .cover-section > .finder button {
+    height: 44px;
+    width: 44px;
+    color: var(--accent);
+    background: transparent;
+  }
+  .cover-section .suggestions { max-height: min(42svh, 270px); }
+  .front-copy { padding-top: 16px; }
+  .front-copy h1 { margin-bottom: 12px; }
+  .front-copy li a { min-height: 44px; padding: 11px 0; }
+  #root .phone-tabs a { font-size: clamp(11px, 3.2vw, 13px); letter-spacing: -.02em; }
+  #root .phone-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #root .destination-grid .destination-info :is(p, span) { font-size: 13px; }
+  #root .destination-grid .destination-card .destination-info { padding: 12px; }
+  .trip-start { grid-template-columns: minmax(0, 1fr); margin: 16px 0; }
+  .trip-preview { min-height: clamp(120px, 20svh, 200px); }
+  .trip-preview strong { max-width: 80%; }
+  .trip-create { gap: 14px; padding: 18px; }
+  .trip-book .trip-create p { font-size: 15px; }
+  #root .trip-book { padding-top: 16px; }
+}
+@media (max-width: 355px) {
+  #root .destination-grid { grid-template-columns: minmax(0, 1fr); }
+  #root .trip-create { padding: 14px; }
+  #root .phone-tabs a { font-size: 11px; }
+}
+.trip-preview:not(:has(img)) {
+  background: repeating-radial-gradient(ellipse at 12% 110%, transparent 0 18px, #adcaff24 19px 20px),
+              linear-gradient(120deg, #142443, #39578c);
+}
+
+/* Readable controls on both the paper and night palettes. */
+:root:not([data-theme="dark"]) {
+  --border: #c8d2e4;
+  --bg-soft: #eaf0fc;
+}
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+#root :is(input:not([type=checkbox]), select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#root .finder:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+#root .finder input:focus-visible { outline: 0; }
+#root .notes-page h1 { font-size: clamp(21px, 7.2vw, 68px); }
+#root .notes-page h2, #root .account h1 { text-wrap: balance; }
+.notes-page a, .account a { display: inline-flex; align-items: center; min-height: 44px; }
+.account form {
+  padding: clamp(16px, 3vw, 28px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.account form input { background: var(--bg); }
+.account form label { font-weight: 650; font-size: 14px; }
+.account form input { font-weight: 450; }
+.account form > *, .account > * { min-width: 0; }
+#root .money-page .budget-levels {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  gap: 5px;
+}
+#root .budget-levels button, #root .map-controls button {
+  padding: 10px 6px;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 8px;
+}
+#root .money-page .bar:first-child { gap: 6px; }
+.money-page .bar > b { color: var(--text-muted); font-size: 14px; }
+#root .money-page .bill {
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface) 74%);
+}
+#root .money-page .bill strong {
+  color: var(--accent);
+  font-family: Manrope, Arial, sans-serif;
+  font-weight: 750;
+}
+#root .map-controls button { padding-inline: 16px; }
+[data-theme="dark"] .world .map-pin { fill: #a5c6ff; stroke: #102449; }
+[data-theme="dark"] .world .map-saved { fill: #ff92ae; stroke: #501b34; }
+.world .map-selected { stroke: #452009; stroke-width: 3; }
+.world .leaflet-control-attribution { color: #243250; background: #fffffff0; }
+.world .leaflet-control-attribution a { color: #144299; }
+#root .travel .atlas-grid article:has(input:checked) { background: var(--accent-soft); }
+.travel .atlas-grid input { accent-color: var(--accent); }
+@media (max-width: 740px) {
+  #root .account { margin: 24px auto 48px; width: min(440px, 90%); gap: 16px; }
+  #root .account h1 { font-size: clamp(26px, 8vw, 36px); }
+  #root .notes-page { margin-block: 28px 44px; }
+  .notes-page nav { gap: 4px 18px; }
+  .notes-page section p { line-height: 1.6; }
+  #root .travel .map-controls, #root .travel .atlas-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #root .map-controls button { padding-inline: 4px; }
+  .atlas-controls :is(input,select) { grid-column: 1 / -1; width: 100%; }
+  .atlas-controls b { font-size: 14px; }
+  .atlas-controls .place-button { justify-content: center; }
+  #root .travel .atlas-grid article {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px 6px 6px;
+  }
+  #root .travel .atlas-grid label { margin-top: 6px; font-size: 14px; }
+  #root .travel .atlas-grid article p { font-size: 14px; line-height: 1.45; }
+  #root .travel .panel small, #root .conditions small { font-size: 14px; line-height: 1.5; }
+  #root .money-page .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+  .money-page .fields label:nth-child(n+3) { grid-column: 1 / -1; }
+  .money-page .fields label { min-width: 0; }
+  #root .money-page .bar:first-child h2 { font-size: clamp(20px, 5.8vw, 26px); }
+  #root .travel :is(input:not([type=checkbox]),select,textarea) { font-size: 16px; }
+}
+@media (max-width: 355px) {
+  #root .money-page .fields { grid-template-columns: minmax(0, 1fr); }
+  #root .budget-levels button { padding-inline: 2px; font-size: 12px; }
+  #root .travel .atlas-grid { grid-template-columns: minmax(0, 1fr); }
+  #root .travel .atlas-grid article { padding-inline: 12px; }
 }

@@ -146,6 +146,7 @@ export default function Planner() {
     budget.days <= 90
       ? budget
       : null;
+  const preview = guides.find(p => "place=" + p.id === target);
   const cover = guides.find((p) => "place=" + p.id === trip?.days[0].target);
   const [creating, setCreating] = useState(
     !trip || !!incoming || params.has("new"),
@@ -213,32 +214,42 @@ export default function Planner() {
         </button>
       )}
       {(creating || !trip) && (
-        <form className="panel bar" onSubmit={create}>
-          <label>
-            {t("planner.newTrip")}
-            <input
-              name="title" maxLength={500}
-              placeholder={t("planner.tripTitlePlaceholder")}
-            />
-          </label>
-          <label>
-            {t("nav.destinations")}
-            <select value={target} onChange={(e) => choose(e.target.value)}>
-              {choices}
-            </select>
-          </label>
-          {draft && (
-            <small>
-              {t("planner.days")} · {draft.days} <br />
-              {t("budget.group")} ≈ ${budgetTotal(draft)}
-            </small>
-          )}
-          <button className="chosen">{t("planner.create")}</button>
-        </form>
+        <section className="trip-start">
+          <div className="trip-preview" aria-hidden="true">
+            {preview && <img src={preview.image} alt="" />}
+            <svg viewBox="0 0 170 70" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="8" cy="58" r="5" />
+              <path d="M14 58 C65 58 53 6 80 23 S121 56 148 15" strokeDasharray="5 5" />
+              <path d="M140 10 164 3 154 27 150 15Z" fill="currentColor" />
+            </svg>
+            <strong>{options.find(o => o.key === target)?.name}</strong>
+          </div>
+          <form className="trip-create" onSubmit={create}>
+            {!trip && <p>{t("planner.noTripsText")}</p>}
+            <label>
+              {t("planner.newTrip")}
+              <input
+                name="title" maxLength={500}
+                placeholder={t("planner.tripTitlePlaceholder")}
+              />
+            </label>
+            <label>
+              {t("nav.destinations")}
+              <select value={target} onChange={(e) => choose(e.target.value)}>
+                {choices}
+              </select>
+            </label>
+            {draft && (
+              <small>
+                {t("planner.days")} · {draft.days} <br />
+                {t("budget.group")} ≈ ${budgetTotal(draft)}
+              </small>
+            )}
+            <button className="chosen">{t("planner.create")}</button>
+          </form>
+        </section>
       )}
-      {!trip ? (
-        <p>{t("planner.noTripsText")}</p>
-      ) : (
+      {trip && (
         <>
           {trips.length > 1 && (
             <div className="tool-links">
@@ -260,11 +271,7 @@ export default function Planner() {
           <div className="trip-cover">
             {cover && (
               <img
-                src={
-                  [1, 2, 3, 12, 19].includes(Number(cover.id))
-                    ? "/place" + cover.id + ".webp"
-                    : cover.image
-                }
+                src={cover.image}
                 alt=""
                 onError={(e) => {
                   e.currentTarget.hidden = true;

@@ -105,7 +105,7 @@ export default function Atlas() {
   return (
     <main className="travel">
       <h1>{emphasis(t("countries.title"))}</h1>
-      <div className="catalog-tools">
+      <div className="catalog-tools atlas-controls">
         <input
           type="search"
           placeholder={t("countries.search")}
