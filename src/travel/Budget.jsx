@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { budgetTotal, tripBudgetKey } from "../lib/pricing";
 import { useState, useEffect } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
@@ -219,21 +220,23 @@ export default function Budget() {
               {options}
             </select>
           </label>
-          <span>{t("budget.total")}</span>
-          <strong aria-live="polite">
-            {valid ? money(total * rates[currency], currency) : "—"}
-          </strong>
+          <div className="bill-total">
+            <span>{t("budget.total")}</span>
+            <strong aria-live="polite">
+              {valid ? money(total * rates[currency], currency) : "—"}
+            </strong>
+          </div>
           {valid ? (
-            <>
-              <p>
-                {t("budget.perPerson")} ·{" "}
-                {money((total * rates[currency]) / travelers, currency)}
-              </p>
-              <p>
-                {t("budget.perDay")} ·{" "}
-                {money((total * rates[currency]) / days, currency)}
-              </p>
-            </>
+            <dl className="bill-breakdown">
+              <div>
+                <dt>{t("budget.perPerson")}</dt>
+                <dd>{money((total * rates[currency]) / travelers, currency)}</dd>
+              </div>
+              <div>
+                <dt>{t("budget.perDay")}</dt>
+                <dd>{money((total * rates[currency]) / days, currency)}</dd>
+              </div>
+            </dl>
           ) : (
             <p>{t("budget.missing")}</p>
           )}
@@ -256,7 +259,7 @@ export default function Budget() {
                     key
               }
             >
-              {t(trip ? "budget.return" : "budget.plan")} ↗
+              {t(trip ? "budget.return" : "budget.plan")} <ArrowRight size={18} aria-hidden="true" />
             </Link>
           )}
         </aside>

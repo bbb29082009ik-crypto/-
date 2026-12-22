@@ -292,13 +292,7 @@ img {
   padding: 9px;
   border-radius: var(--radius);
   overflow: hidden;
-  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
-}
 
-.destination-card:hover {
-  transform: translateY(-8px);
-  box-shadow: var(--shadow);
-  border-color: var(--accent-soft);
 }
 
 .destination-image {
@@ -314,11 +308,11 @@ img {
   height: 100%;
   display: block;
   object-fit: cover;
-  transition: transform 0.6s;
 }
 
-.destination-card:hover .destination-image img {
-  transform: scale(1.08);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .destination-image img { transition: transform 220ms ease-out; }
+  .destination-card-link:hover img { transform: scale(1.025); }
 }
 
 .favorite-button {
@@ -389,53 +383,35 @@ img {
 
 /* ABOUT */
 
-.about-page .about-hero {
-  text-align: center;
+.about-page {
+  width: min(90%, 960px);
+  margin: clamp(32px, 6vw, 96px) auto 64px;
 }
-
-.about-page .about-hero h1 {
-  font-size: clamp(40px, 5vw, 64px);
-}
-
+#root .about-page .section { padding: 0; width: 100%; margin: 0; }
+.about-page .about-hero h1 { font-size: clamp(36px, 5vw, 64px); }
 .about-lead {
-  max-width: 720px;
-  margin: 24px auto 0;
+  margin: 16px 0 40px;
   color: var(--text-muted);
-  line-height: 1.8;
-  font-size: 16px;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.5;
+  text-wrap: balance;
 }
-
-.about-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
 .about-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 32px;
-  box-shadow: var(--shadow-soft);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 12px 48px;
 }
-
 .about-card h2 {
-  font-family: "Manrope", sans-serif;
-  font-size: 26px;
-  color: var(--text);
-  margin-bottom: 12px;
+  font: 400 clamp(24px, 2.5vw, 32px)/1.2 var(--display);
+  grid-row: 1;
 }
-
-.about-card p {
-  color: var(--text-muted);
-  line-height: 1.8;
-  font-size: 14px;
-  margin-bottom: 10px;
-}
-
-.about-cta {
-  display: flex;
-  justify-content: center;
+.about-card p { grid-column: 2; color: var(--text-muted); line-height: 1.65; }
+.about-card a { text-decoration: underline; text-underline-offset: 4px; }
+.about-cta { display: flex; }
+@media (max-width: 740px) {
+  .about-card { grid-template-columns: minmax(0, 1fr); }
+  .about-card p { grid-column: 1; }
+  .about-lead { margin-bottom: 24px; }
 }
 
 /* PLACE DETAILS */

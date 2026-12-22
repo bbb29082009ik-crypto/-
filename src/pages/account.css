@@ -1,9 +1,9 @@
 .account {
   width: min(440px, 88%);
-  margin: clamp(48px, 9vh, 112px) auto 120px;
+  margin: clamp(40px, 8vh, 96px) auto 96px;
   overflow-wrap: anywhere;
 }
-.account, .account form, .account label { display: grid; gap: 20px; }
+.account, .account form, .account label { display: grid; gap: 16px; }
 .account h1 { font: 500 clamp(32px, 5vw, 50px)/1.1 Georgia, serif; }
 .account p, .account small { color: var(--text-muted); line-height: 1.55; }
 .account label { gap: 8px; }

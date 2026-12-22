@@ -34,12 +34,12 @@ body {
 .about-hero .eyebrow,
 .journal .eyebrow {
   font:
-    600 11px/1.4 Manrope,
+    600 14px/1.4 Manrope,
     Arial,
     sans-serif;
-  letter-spacing: 0.16em;
+  letter-spacing: normal;
   color: var(--accent);
-  text-transform: uppercase;
+  text-transform: none;
 }
 body
   :is(
@@ -65,26 +65,34 @@ body
   box-shadow: none;
 }
 .travel .bill {
-  background: var(--highlight);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
 }
-.travel .bill :is(p, span, label, strong) {
-  color: var(--ink);
-}
-.travel .bill .place-button {
-  color: white;
-  background: var(--ink);
-}
-.travel .bill select {
-  color: white;
-  background: var(--ink);
-}
+.travel .bill :is(p, span) { color: var(--text-muted); }
+.travel .bill select { background: var(--bg); }
 .travel .day {
+  position: relative;
+  border: 0;
+  border-left: 1px solid var(--border);
   border-radius: 0;
-  border-left: 1px solid var(--accent);
-  padding: 18px;
-  margin-block: 18px;
+  background: transparent;
+  padding: 0 0 24px 20px;
+  margin: 0 0 0 4px;
+  gap: 12px;
 }
+.travel .day::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg);
+}
+.travel .day .bar { min-height: 40px; }
+.travel .day .day-rate { color: var(--text-muted); font-weight: 500; }
 .travel .day button {
   background: none !important;
   color: var(--text-muted) !important;
@@ -709,14 +717,6 @@ button.place-back {
 .destination-grid .destination-card-link:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: -4px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .destination-grid .destination-card {
-    animation: card-in 320ms ease-out var(--delay, 0ms) backwards;
-  }
-  @keyframes card-in {
-    from { opacity: 0; transform: translateY(9px); }
-  }
 }
 
 .discover { margin-top: clamp(20px,4vh,46px); border-top: 1px solid var(--border); }

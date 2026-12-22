@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Heart, MapPin, MountainSnow } from "lucide-react";
+import { Heart, MountainSnow } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useFavorites } from "../context/FavoritesContext";
 import { getPriceEstimate } from "../lib/pricing";
@@ -27,7 +27,6 @@ function PlaceCard({ place, index, editorial = false }) {
   return (
     <article
       className={editorial ? "index-entry" : "destination-card"}
-      style={{ "--delay": Math.min(index, 3) * 45 + "ms" }}
     >
       <Link
         to={`/places/${place.id}`}
@@ -59,10 +58,7 @@ function PlaceCard({ place, index, editorial = false }) {
                 ≈ ${price.economy} {t("common.perDay")}
               </b>
             )}
-            <span>
-              {!editorial && <MapPin size={14} />}
-              {place.country}
-            </span>
+            {place.country !== place.name && <span>{place.country}</span>}
           </div>
         </div>
       </Link>

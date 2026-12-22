@@ -120,7 +120,7 @@ function Postcards({ places, small }) {
         />
       </div>
       <div className="front-copy" aria-live="polite" aria-atomic="true">
-        <span>{label} / {place.country === place.name ? t("area.Europe") : place.country}</span>
+        <span>{label} · {place.country === place.name ? t("area.Europe") : place.country}</span>
         <h1 key={place.id} style={{ "--letters": place.name.length }}>{place.name}</h1>
         <ol>
           {days[place.id].map(stop => (
@@ -128,14 +128,15 @@ function Postcards({ places, small }) {
               <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(stop[1])}
                  target="_blank" rel="noopener noreferrer">
                 <time>{stop[0]}</time>
-                {stop[column]}
+                <span>{stop[column]}</span>
+                <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.6} />
               </a>
             </li>
           ))}
         </ol>
         <div className="front-links">
           <Link to={"/places/" + place.id}>
-            {t("cover.open")} <ArrowUpRight size={21} />
+            {t("cover.open")} <ArrowRight aria-hidden="true" size={18} />
           </Link>
           {price && <Link className="guide-rate" to={"/budget?place="+place.id} state={{fromCover:true}}
             aria-label={t("nav.budget")+" · "+place.name+" ≈ $"+price+" "+t("common.perDay")}>
@@ -144,9 +145,9 @@ function Postcards({ places, small }) {
         </div>
       </div>
       <div className="front-controls">
-        <button aria-label={t("escape.prev")} onClick={() => step(-1)}><ArrowLeft /></button>
+        <button aria-label={t("escape.prev")} onClick={() => step(-1)}><ArrowLeft size={18} /></button>
         <span aria-hidden="true">0{current+1} / 0{cards.length}</span>
-        <button aria-label={t("escape.next")} onClick={() => step(1)}><ArrowRight /></button>
+        <button aria-label={t("escape.next")} onClick={() => step(1)}><ArrowRight size={18} /></button>
       </div>
     </article>
   );
@@ -225,7 +226,7 @@ function Finder({ places }) {
         placeholder={t("hero.searchPlaceholder")}
       />
       <button aria-label={t("common.search")}>
-        <ArrowRight />
+        <ArrowRight size={18} />
       </button>
       {matches.length > 0 && (
         <div className="suggestions">
