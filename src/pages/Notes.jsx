@@ -6,12 +6,12 @@ const notes = {
   en: {
     privacy: [
       [
-        "Your journal",
-        "You can leave your name blank. This browser stores your name, guest favorites, itineraries, notes, lists and budgets on this device. It also remembers your language and theme and keeps a copy of exchange rates.",
+        "cloud.guest",
+        "journal.local",
       ],
       [
         "Shared devices",
-        "Anyone using the same browser profile can open your journal. Keep passport numbers and card details out of your notes. Your plans don’t sync across devices.",
+        "cloud.shared",
       ],
       [
         "Outside services",
@@ -19,7 +19,7 @@ const notes = {
       ],
       [
         "Clearing your data",
-        "To remove your name, erase it in the journal. To delete all saved plans and settings, close Voya and clear this site’s data in your browser settings. Save a copy of anything you need first.",
+        "cloud.clear",
       ],
     ],
     terms: [
@@ -40,12 +40,12 @@ const notes = {
   ru: {
     privacy: [
       [
-        "Ваш дневник",
-        "Имя можно не указывать. Браузер сохраняет на этом устройстве ваше имя, гостевое избранное, маршруты, заметки, списки и бюджеты. Здесь же хранятся настройки языка и темы, а также копия курсов валют.",
+        "cloud.guest",
+        "journal.local",
       ],
       [
         "Общий доступ",
-        "Любой, кто пользуется тем же профилем браузера, может открыть ваш дневник. Не записывайте в нём паспортные данные и номера карт. Планы не синхронизируются между устройствами.",
+        "cloud.shared",
       ],
       [
         "Внешние сервисы",
@@ -53,7 +53,7 @@ const notes = {
       ],
       [
         "Как удалить данные",
-        "Чтобы убрать имя, сотрите его в дневнике. Чтобы удалить все планы и настройки, закройте Voya и очистите данные этого сайта в настройках браузера. Заранее скопируйте всё, что хотите оставить.",
+        "cloud.clear",
       ],
     ],
     terms: [
@@ -74,12 +74,12 @@ const notes = {
   ky: {
     privacy: [
       [
-        "Күндөлүгүңүз",
-        "Атыңызды жазбай эле койсоңуз болот. Браузер атыңызды, конок катары тандалган жерлерди, маршруттарды, жазууларды, тизмелерди жана бюджеттерди ушул түзмөктө сактайт. Тил жана тема жөндөөлөрү, ошондой эле валюта курстарынын көчүрмөсү да ушул жерде сакталат.",
+        "cloud.guest",
+        "journal.local",
       ],
       [
         "Орток түзмөк",
-        "Браузердеги бир эле профилди колдонгон ар бир адам күндөлүгүңүздү ача алат. Паспорттун жана банк картасынын номерлерин жазбаңыз. Пландарыңыз башка түзмөктөргө автоматтык түрдө көчүрүлбөйт.",
+        "cloud.shared",
       ],
       [
         "Тышкы кызматтар",
@@ -87,7 +87,7 @@ const notes = {
       ],
       [
         "Маалыматты өчүрүү",
-        "Атыңызды күндөлүктөн өчүрө аласыз. Бардык пландарды жана жөндөөлөрдү өчүрүү үчүн Voya сайтын жаап, браузердин жөндөөлөрүнөн ушул сайттын дайындарын тазалаңыз. Керектүү маалыматты алдын ала көчүрүп алыңыз.",
+        "cloud.clear",
       ],
     ],
     terms: [
@@ -118,8 +118,8 @@ export default function Notes({ kind }) {
       {kind === "privacy" && <section><h2>{t("nav.account")}</h2><p>{t("about.privacyText")}</p></section>}
       {sections.map(([heading, body]) => (
         <section key={heading}>
-          <h2>{heading}</h2>
-          <p>{body}</p>
+          <h2>{heading === "cloud.guest" ? t(heading) : heading}</h2>
+          <p>{body.startsWith("cloud.") || body === "journal.local" ? t(body) : body}</p>
         </section>
       ))}
       <nav>

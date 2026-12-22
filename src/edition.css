@@ -326,3 +326,32 @@
   #root .travel .atlas-grid { grid-template-columns: minmax(0, 1fr); }
   #root .travel .atlas-grid article { padding-inline: 12px; }
 }
+
+.sync-banner {
+  position: fixed;
+  bottom: calc(var(--tabs-height, 0px) + 16px);
+  inset-inline: 0;
+  margin: auto;
+  width: fit-content;
+  max-width: min(92vw, 540px);
+  max-height: 55svh;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 12px 16px;
+  border-radius: 12px;
+  z-index: 100;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.sync-banner button {
+  display: block;
+  min-height: 44px;
+  width: 100%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-top: 8px;
+  border-radius: 8px;
+}

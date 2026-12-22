@@ -1,9 +1,11 @@
+import { useContext } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { useSaved } from "./useSaved";
+import { JournalContext, useSaved } from "./useSaved";
 export default function Journal({ places }) {
   const { t } = useTranslation();
+  const cloud = useContext(JournalContext);
   const [trips] = useSaved("voya-trips-v1", []);
   const [name, rename, warning] = useSaved("voya-name", "");
   return (
@@ -18,7 +20,7 @@ export default function Journal({ places }) {
           placeholder={t("journal.name")}
         />
         <p>
-          {t(warning ? "trip.warning" : "journal.local")}{" "}
+          {t(warning ? "trip.warning" : cloud ? "cloud." + cloud.status : "journal.local")}{" "}
           <Link to="/privacy"><u>{t("nav.privacy")}</u></Link>
         </p>
       </div>

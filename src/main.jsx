@@ -20,11 +20,11 @@ createRoot(document.getElementById("root")).render(
   <StrictMode>
     <ThemeProvider>
       <ToastProvider>
-        <FavoritesProvider>
-          <BrowserRouter useTransitions={false}>
+        <BrowserRouter useTransitions={false}>
+          <FavoritesProvider>
             <App />
-          </BrowserRouter>
-        </FavoritesProvider>
+          </FavoritesProvider>
+        </BrowserRouter>
       </ToastProvider>
     </ThemeProvider>
   </StrictMode>,

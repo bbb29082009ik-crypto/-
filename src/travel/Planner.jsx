@@ -12,7 +12,7 @@ import { Plus, Trash2 } from "lucide-react";
 import countries from "../data/countries.json";
 import { useGuides } from "../lib/usePlaces";
 import { emphasis } from "../lib/text";
-import { useSaved } from "./useSaved";
+import { useBudgetStorage, useSaved } from "./useSaved";
 
 function Items({ kind, rows, update }) {
   const { t } = useTranslation();
@@ -91,12 +91,10 @@ function Items({ kind, rows, update }) {
   );
 }
 
-function savedTotal(trip) {
+function savedTotal(trip, storage) {
   const key = trip.days[0].target.split("=")[1];
   try {
-    const saved = JSON.parse(
-      localStorage.getItem(tripBudgetKey(key, trip.id, trip.days.length)),
-    );
+    const saved = storage.get(tripBudgetKey(key, trip.id, trip.days.length));
     return saved?.key === key && saved.days === trip.days.length
       ? budgetTotal(saved)
       : null;
@@ -133,7 +131,8 @@ export default function Planner() {
       ? prices.reduce((a, b) => a + b, 0)
       : null;
   const single = trip?.days.every((day) => day.target === trip.days[0].target);
-  const custom = single ? savedTotal(trip) : null;
+  const storage = useBudgetStorage();
+  const custom = single ? savedTotal(trip, storage) : null;
   const estimate = custom ?? baseline;
   const navigate = useNavigate();
   const { state } = useLocation();
@@ -165,16 +164,7 @@ export default function Planner() {
       packing: [],
       expenses: [],
     };
-    if (draft) {
-      try {
-        localStorage.setItem(
-          tripBudgetKey(draft.key, next.id, next.days.length),
-          JSON.stringify(draft),
-        );
-      } catch {
-        warn(true);
-      }
-    }
+    if (draft) warn(!storage.set(tripBudgetKey(draft.key, next.id, next.days.length), draft));
     save(current => [next, ...current]);
     navigate("/planner?trip=" + next.id, { replace: true });
     select(next.id);

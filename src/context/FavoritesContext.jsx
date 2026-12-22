@@ -1,5 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import JournalProvider from "./JournalProvider";
 import { useSaved } from "../travel/useSaved";
 
 
@@ -7,6 +9,8 @@ const FavoritesContext = createContext(null);
 
 export function FavoritesProvider({ children }) {
   const [user, setUser] = useState();
+  const navigate = useNavigate();
+  const [recovery, setRecovery] = useState(false);
   const [client, setClient] = useState(null);
   useEffect(() => {
     let active = true;
@@ -15,7 +19,11 @@ export function FavoritesProvider({ children }) {
       if (!active) return;
       if (!supabase) return setUser(null);
       setClient(supabase);
-      subscription = supabase.auth.onAuthStateChange((_, session) => {
+      subscription = supabase.auth.onAuthStateChange((event, session) => {
+        if (event === "PASSWORD_RECOVERY") {
+          setRecovery(true);
+        }
+        if (!session) setRecovery(false);
         setUser(session?.user ?? null);
       }).data.subscription;
     }).catch(() => { if (active) setUser(null); });
@@ -24,10 +32,16 @@ export function FavoritesProvider({ children }) {
       subscription?.unsubscribe();
     };
   }, []);
-  return <SavedPlaces supabase={client} key={user?.id || "guest"} user={user}>{children}</SavedPlaces>;
+  const handled = useRef(false);
+  useEffect(() => {
+    if (recovery && !handled.current) navigate("/account", { replace: true });
+    handled.current = recovery;
+  }, [recovery, navigate]);
+  if (user === undefined) return <div className="page-placeholder" role="status"><i /><i /><i /></div>;
+  return <SavedPlaces recovery={recovery} supabase={client} key={user?.id || "guest"} user={user}>{children}</SavedPlaces>;
 }
 
-function SavedPlaces({ user, supabase, children }) {
+function SavedPlaces({ recovery, user, supabase, children }) {
   const [guest, save] = useSaved("voya-favorites", []);
   const [remote, setRemote] = useState([]);
   const [status, setStatus] = useState(user ? "loading" : "ready");
@@ -90,11 +104,11 @@ function SavedPlaces({ user, supabase, children }) {
   const missing = guest.filter(k => !remote.includes(k));
   return (
     <FavoritesContext.Provider value={{
-      user, ids, isFavorite, toggleFavorite, status,
+      user, recovery, ids, isFavorite, toggleFavorite, status,
       canImport: !!uid && status === "ready" && missing.length > 0,
       importGuest: () => write(missing, true),
     }}>
-      {children}
+      {uid ? <JournalProvider uid={uid} client={supabase}>{children}</JournalProvider> : children}
     </FavoritesContext.Provider>
   );
 }
